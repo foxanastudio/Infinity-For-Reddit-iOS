@@ -143,5 +143,8 @@ struct TabVideoView: View {
         .onChange(of: isToolbarVisible) { _, newValue in
             videoFullScreenViewModel.isShowingController = newValue
         }
+        .onChange(of: videoFullScreenViewModel.isShowingController) { _, newValue in
+            isToolbarVisible = newValue
+        }
     }
 }
