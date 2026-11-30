@@ -13,6 +13,7 @@ struct GalleryFullScreenView: View {
     @ObservedObject private var galleryScrollState: GalleryScrollState
     @State private var sheetGalleryItem: GalleryItem?
     @State private var dismissStarted: Bool = false
+    @State private var isToolbarVisible: Bool = true
     @State private var childViewHasZoomed: Bool = false
     
     let post: Post?
@@ -32,6 +33,7 @@ struct GalleryFullScreenView: View {
             ForEach(Array(items.enumerated()), id: \.offset) { index, item in
                 if item.mediaType != .video {
                     GalleryImageView(
+                        isToolbarVisible: $isToolbarVisible,
                         childViewHasZoomed: $childViewHasZoomed,
                         index: index,
                         item: item,
@@ -57,6 +59,7 @@ struct GalleryFullScreenView: View {
                         isSelected: galleryScrollState.scrollId == index,
                         tabViewDismissalViewModel: tabViewDismissalViewModel,
                         hasDescription: !item.caption.isEmpty || !item.captionUrl.isEmpty,
+                        isToolbarVisible: $isToolbarVisible,
                         childViewHasZoomed: $childViewHasZoomed,
                         onShowDescription: {
                             sheetGalleryItem = item
@@ -85,7 +88,7 @@ struct GalleryFullScreenView: View {
 }
 
 struct GalleryImageView: View {
-    @State private var isToolbarVisible: Bool = true
+    @Binding var isToolbarVisible: Bool
     
     @Binding var childViewHasZoomed: Bool
     

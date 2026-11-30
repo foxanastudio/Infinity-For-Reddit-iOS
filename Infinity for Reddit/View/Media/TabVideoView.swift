@@ -13,6 +13,7 @@ struct TabVideoView: View {
     
     @ObservedObject var tabViewDismissalViewModel: TabViewDismissalViewModel
     
+    @Binding var isToolbarVisible: Bool
     @Binding var childViewHasZoomed: Bool
     
     let urlString: String
@@ -39,6 +40,7 @@ struct TabVideoView: View {
          isSelected: Bool,
          tabViewDismissalViewModel: TabViewDismissalViewModel,
          hasDescription: Bool,
+         isToolbarVisible: Binding<Bool>,
          childViewHasZoomed: Binding<Bool>,
          onShowDescription: @escaping () -> Void,
          onDismiss: @escaping () -> Void
@@ -54,6 +56,7 @@ struct TabVideoView: View {
         )
         self.isSelected = isSelected
         self.hasDescription = hasDescription
+        self._isToolbarVisible = isToolbarVisible
         self._childViewHasZoomed = childViewHasZoomed
         self.onShowDescription = onShowDescription
         self.tabViewDismissalViewModel = tabViewDismissalViewModel
@@ -121,6 +124,9 @@ struct TabVideoView: View {
         .tabItemMediaGesture(
             childViewHasZoomed: $childViewHasZoomed
         )
+        .onAppear {
+            videoFullScreenViewModel.isShowingController = isToolbarVisible
+        }
         .onChange(of: isSelected) { _, newValue in
             videoFullScreenViewModel.setCanPlay(to: newValue)
             if newValue {
@@ -133,6 +139,9 @@ struct TabVideoView: View {
             if newValue {
                 videoFullScreenViewModel.resetState()
             }
+        }
+        .onChange(of: isToolbarVisible) { _, newValue in
+            videoFullScreenViewModel.isShowingController = newValue
         }
     }
 }

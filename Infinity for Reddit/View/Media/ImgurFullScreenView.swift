@@ -14,6 +14,7 @@ struct ImgurFullScreenView: View {
     @State private var selectedTab: Int = 0
     @State private var sheetImgurMediaItem: ImgurMediaItem?
     @State private var dismissStarted: Bool = false
+    @State private var isToolbarVisible: Bool = true
     @State private var childViewHasZoomed: Bool = false
     
     let post: Post?
@@ -37,6 +38,7 @@ struct ImgurFullScreenView: View {
                     ForEach(Array(imgurMedia.images.enumerated()), id: \.offset) { index, item in
                         if item.mediaType != .video {
                             ImgurImageView(
+                                isToolbarVisible: $isToolbarVisible,
                                 childViewHasZoomed: $childViewHasZoomed,
                                 index: index,
                                 imgurMediaItem: item,
@@ -62,6 +64,7 @@ struct ImgurFullScreenView: View {
                                 isSelected: selectedTab == index,
                                 tabViewDismissalViewModel: tabViewDismissalViewModel,
                                 hasDescription: !item.title.isEmpty || !item.description.isEmpty,
+                                isToolbarVisible: $isToolbarVisible,
                                 childViewHasZoomed: $childViewHasZoomed,
                                 onShowDescription: {
                                     sheetImgurMediaItem = item
@@ -147,8 +150,7 @@ struct ImgurFullScreenView: View {
 }
 
 struct ImgurImageView: View {
-    @State private var isToolbarVisible: Bool = true
-    
+    @Binding var isToolbarVisible: Bool
     @Binding var childViewHasZoomed: Bool
     
     let index: Int

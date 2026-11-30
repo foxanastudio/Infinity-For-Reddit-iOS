@@ -19,7 +19,8 @@ struct ChangelogsSheet: View {
                         .primaryText(.f22)
                     
                     Markdown("""
-                        Fixed an issue that caused a blank screen when tapping the Home tab.
+                        Updated the gallery view. Hiding or showing the toolbar on an individual media item now applies to all media items in the gallery simultaneously.
+                        This keeps the toolbar visibility consistent when swiping between media.
                         """)
                         .themedMarkdown()
                 }
