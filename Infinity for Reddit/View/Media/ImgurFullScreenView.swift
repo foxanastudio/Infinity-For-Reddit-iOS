@@ -252,7 +252,7 @@ struct ImgurImageToolbar: View {
                     
                     Spacer()
                     
-                    Text("\(index + 1)/\(imgurMedia.imagesCount ?? 1)")
+                    Text("\(index + 1)/\(imgurMedia.images.count)")
                         .padding(10)
                         .foregroundColor(Color.white)
                         .customFont()
