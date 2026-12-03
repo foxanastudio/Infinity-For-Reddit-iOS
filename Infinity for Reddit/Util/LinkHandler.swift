@@ -129,7 +129,13 @@ class LinkHandler {
     }
     
     private func handleImgurURL(path: String, segments: [String], url: URL) -> LinkDestination {
-        if path.matches("/gallery/\\w+/?") {
+        if path.hasSuffix(".gifv") || path.hasSuffix(".mp4") {
+            var videoURL = url.absoluteString
+            if path.hasSuffix(".gifv") {
+                videoURL = videoURL.replacingOccurrences(of: ".gifv", with: ".mp4")
+            }
+            return LinkDestination.fullScreenMedia(FullScreenMediaType.video(urlString: videoURL, videoType: .direct))
+        } else if path.matches("/gallery/\\w+/?") {
             printInDebugOnly("Open Imgur gallery: \(segments[1])")
             return LinkDestination.fullScreenMedia(FullScreenMediaType.imgurGallery(imgurId: segments[1].components(separatedBy: "-").last ?? segments[1]))
         } else if path.matches("/(album|a)/\\w+/?") {
@@ -139,12 +145,6 @@ class LinkHandler {
             printInDebugOnly("Open Imgur image: \(path.dropFirst())")
             let potentialId = path.dropFirst()
             return LinkDestination.fullScreenMedia(FullScreenMediaType.imgurImage(imgurId: String(potentialId.components(separatedBy: "-").last ?? String(potentialId))))
-        } else if path.hasSuffix(".gifv") || path.hasSuffix(".mp4") {
-            var videoURL = url.absoluteString
-            if path.hasSuffix(".gifv") {
-                videoURL = videoURL.replacingOccurrences(of: ".gifv", with: ".mp4")
-            }
-            return LinkDestination.fullScreenMedia(FullScreenMediaType.video(urlString: url.absoluteString, videoType: .direct))
         } else {
             return LinkDestination.openInBrowser(url)
         }
