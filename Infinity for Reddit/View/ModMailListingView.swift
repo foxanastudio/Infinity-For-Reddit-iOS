@@ -65,16 +65,21 @@ struct ModMailListingView: View {
                             }
                         )
                         .limitedWidth()
+                        .listPlainItemNoInsets()
                     }
                     if modMailListingViewModel.hasMorePages {
-                        ProgressIndicator()
-                            .task {
-                                guard !modMailListingViewModel.isPullToRefreshing else {
-                                    return
+                        HStack {
+                            ProgressIndicator()
+                                .task {
+                                    guard !modMailListingViewModel.isPullToRefreshing else {
+                                        return
+                                    }
+                                    await modMailListingViewModel.loadModMailListing()
                                 }
-                                await modMailListingViewModel.loadModMailListing()
-                            }
-                            .listPlainItem()
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(16)
+                        .listPlainItemNoInsets()
                     }
                 }
                 .scrollBounceBehavior(.always)
@@ -222,6 +227,5 @@ struct ModMailConversationItemView: View {
             
             CustomDivider()
         }
-        .listPlainItemNoInsets()
     }
 }
