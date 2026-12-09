@@ -31,26 +31,31 @@ struct TabVideoView: View {
     
     // downloadMediaType is not used here as the download is handled by VideoFullScreenViewModel.
     // We need FullScreenMediaToolbarViewModel to handle downloading all media.
-    init(urlString: String,
-         imgurMedia: ImgurMedia? = nil,
-         galleryItems: [GalleryItem]? = nil,
-         post: Post?,
-         videoType: VideoType,
-         downloadMediaType: DownloadMediaType,
-         isSelected: Bool,
-         tabViewDismissalViewModel: TabViewDismissalViewModel,
-         hasDescription: Bool,
-         isToolbarVisible: Binding<Bool>,
-         childViewHasZoomed: Binding<Bool>,
-         onShowDescription: @escaping () -> Void,
-         onDismiss: @escaping () -> Void
+    init(
+        urlString: String,
+        imgurMedia: ImgurMedia? = nil,
+        galleryItems: [GalleryItem]? = nil,
+        post: Post?,
+        videoType: VideoType,
+        downloadMediaType: DownloadMediaType,
+        isSelected: Bool,
+        tabViewDismissalViewModel: TabViewDismissalViewModel,
+        hasDescription: Bool,
+        isToolbarVisible: Binding<Bool>,
+        childViewHasZoomed: Binding<Bool>,
+        onShowDescription: @escaping () -> Void,
+        onDismiss: @escaping () -> Void
     ) {
         self.urlString = urlString
         self.imgurMedia = imgurMedia
         self.galleryItems = galleryItems
         self.post = post
         self.videoType = videoType
-        self._videoFullScreenViewModel = StateObject(wrappedValue: .init())
+        self._videoFullScreenViewModel = StateObject(
+            wrappedValue: VideoFullScreenViewModel(
+                id: urlString
+            )
+        )
         self._fullScreenMediaToolbarViewModel = StateObject(
             wrappedValue: FullScreenMediaToolbarViewModel(downloadMediaType: downloadMediaType)
         )

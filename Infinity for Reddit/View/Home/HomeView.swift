@@ -73,7 +73,7 @@ struct HomeView: View {
         _tab5SnackbarManager = StateObject(wrappedValue: SnackbarManager())
         
         _homeViewModel = StateObject(wrappedValue: HomeViewModel(homeRepository: HomeRepository()))
-        _videoFullScreenViewModel = StateObject(wrappedValue: VideoFullScreenViewModel())
+        _videoFullScreenViewModel = StateObject(wrappedValue: VideoFullScreenViewModel(id: "full_screen_video_player"))
     }
     
     var body: some View {

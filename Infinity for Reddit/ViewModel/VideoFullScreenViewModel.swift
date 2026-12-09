@@ -35,7 +35,11 @@ class VideoFullScreenViewModel: ObservableObject {
     private var playbackTimeToSeekToInitially: Double?
     private var timer: Timer?
     
-    let id: String = "full_screen_video_player"
+    let id: String
+    
+    init(id: String) {
+        self.id = id
+    }
     
     enum VideoPlayerError: LocalizedError {
         case invalidURL
