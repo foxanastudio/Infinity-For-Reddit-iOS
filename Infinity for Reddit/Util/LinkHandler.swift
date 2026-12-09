@@ -129,18 +129,18 @@ class LinkHandler {
     }
     
     private func handleImgurURL(path: String, segments: [String], url: URL) -> LinkDestination {
-        if path.hasSuffix(".gifv") || path.hasSuffix(".mp4") {
-            var videoURL = url.absoluteString
-            if path.hasSuffix(".gifv") {
-                videoURL = videoURL.replacingOccurrences(of: ".gifv", with: ".mp4")
-            }
-            return LinkDestination.fullScreenMedia(FullScreenMediaType.video(urlString: videoURL, videoType: .direct))
-        } else if path.matches("/gallery/\\w+/?") {
+        if path.matches("/gallery/\\w+/?") {
             printInDebugOnly("Open Imgur gallery: \(segments[1])")
             return LinkDestination.fullScreenMedia(FullScreenMediaType.imgurGallery(imgurId: segments[1].components(separatedBy: "-").last ?? segments[1]))
         } else if path.matches("/(album|a)/\\w+/?") {
             printInDebugOnly("Open Imgur album: \(segments[1])")
             return LinkDestination.fullScreenMedia(FullScreenMediaType.imgurAlbum(imgurId: segments[1].components(separatedBy: "-").last ?? segments[1]))
+        } else if path.hasSuffix(".gifv") || path.hasSuffix(".mp4") {
+            var videoURL = url.absoluteString
+            if path.hasSuffix(".gifv") {
+                videoURL = videoURL.replacingOccurrences(of: ".gifv", with: ".mp4")
+            }
+            return LinkDestination.fullScreenMedia(FullScreenMediaType.video(urlString: videoURL, videoType: .direct))
         } else if path.matches("/\\w+/?") {
             printInDebugOnly("Open Imgur image: \(path.dropFirst())")
             let potentialId = path.dropFirst()
