@@ -74,7 +74,7 @@ class CreateModMailConversationRepository: CreateModMailConversationRepositoryPr
             if !explanation.isEmpty {
                 throw APIError.invalidResponse(explanation.capitalizedFirst)
             }
-            throw APIError.networkError("Mod mail conversation creation failed with status code \(statusCode)")
+            throw APIError.networkError("Failed to create the mod mail conversation. Status code: \(statusCode)")
         }
         
         if let error = response.error {
@@ -82,7 +82,7 @@ class CreateModMailConversationRepository: CreateModMailConversationRepositoryPr
         }
         
         guard let data = response.data else {
-            throw APIError.networkError("Mod mail conversation creation failed. No data available.")
+            throw APIError.networkError("Failed to create the mod mail conversation.")
         }
         
         try Task.checkCancellation()

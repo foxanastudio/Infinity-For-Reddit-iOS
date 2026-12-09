@@ -15,6 +15,7 @@ struct ModMailListingView: View {
     @StateObject var modMailListingViewModel: ModMailListingViewModel
     @State private var navigationBarMenuKey: UUID?
     @State private var showModMailStateSheet: Bool = false
+    @State private var showModMailSortSheet: Bool = false
     @State private var showConversationOptionsSheet: Bool = false
     @State private var conversationForOptionsSheet: ModMailConversation?
     
@@ -106,6 +107,11 @@ struct ModMailListingView: View {
                 modMailListingViewModel.changeModMailState(modMailState)
             }
         }
+        .wrapContentSheet(isPresented: $showModMailSortSheet) {
+            ModMailSortSheet(currentModMailSort: modMailListingViewModel.modMailSort) { modMailSort in
+                modMailListingViewModel.changeModMailSort(modMailSort)
+            }
+        }
         .wrapContentSheet(isPresented: $showConversationOptionsSheet) {
             if let conversationForOptionsSheet {
                 ModMailConversationOptionsSheet(
@@ -132,6 +138,9 @@ struct ModMailListingView: View {
             },
             NavigationBarMenuItem(title: "Filter Mod Mail") {
                 showModMailStateSheet = true
+            },
+            NavigationBarMenuItem(title: "Sort") {
+                showModMailSortSheet = true
             },
             NavigationBarMenuItem(title: "Mark All as Read") {
                 Task {

@@ -19,6 +19,8 @@ public class ModMailListingViewModel: ObservableObject {
     @Published var error: Error?
     @Published var hasMarkedAllAsRead: Bool = false
     
+    var modMailSort: ModMailSort = .recent
+    
     private var messages: [String: ModMailMessage] = [:]
     private var conversationIds: Set<String> = []
     private var after: String? = nil
@@ -74,7 +76,7 @@ public class ModMailListingViewModel: ObservableObject {
                 queries: [
                     "after": isRefreshWithContinuation ? "" : (after ?? ""),
                     "state": modMailState.rawValue,
-                    "sort": "recent"
+                    "sort": modMailSort.rawValue
                 ],
                 interceptor: nil
             )
@@ -166,6 +168,13 @@ public class ModMailListingViewModel: ObservableObject {
     func changeModMailState(_ modMailState: ModMailState) {
         if modMailState != self.modMailState {
             self.modMailState = modMailState
+            refreshModMailListing()
+        }
+    }
+    
+    func changeModMailSort(_ modMailSort: ModMailSort) {
+        if modMailSort != self.modMailSort {
+            self.modMailSort = modMailSort
             refreshModMailListing()
         }
     }
