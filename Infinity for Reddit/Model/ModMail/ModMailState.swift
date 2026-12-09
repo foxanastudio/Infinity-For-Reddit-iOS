@@ -23,7 +23,7 @@ enum ModMailState: String, CaseIterable {
     var title: String {
         switch self {
         case .all:
-            return "Mod Mail"
+            return "All"
         case .new:
             return "New"
         case .inProgress:

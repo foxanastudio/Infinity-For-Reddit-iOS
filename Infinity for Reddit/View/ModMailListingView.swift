@@ -88,7 +88,9 @@ struct ModMailListingView: View {
         .task(id: modMailListingViewModel.loadModMailFlag) {
             await modMailListingViewModel.initialLoadModMailListing()
         }
-        .addTitleToInlineNavigationBar(modMailListingViewModel.modMailState.title)
+        .addTitleToInlineNavigationBar(
+            "\(modMailListingViewModel.modMailState.title) - \(modMailListingViewModel.modMailSort.title)",
+        )
         .toolbar {
             NavigationBarMenu()
         }
