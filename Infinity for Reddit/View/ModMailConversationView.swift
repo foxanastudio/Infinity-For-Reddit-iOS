@@ -76,11 +76,24 @@ struct ModMailConversationView: View {
                                         .rotationEffect(.degrees(180))
                                         .id(modMailMessage.id)
                                     case let modMailAction as ModMailAction:
-                                        Text(modMailAction.actionType.getDescription(author: modMailAction.author.name))
-                                            .primaryText()
-                                            .listPlainItemNoInsets()
-                                            .rotationEffect(.degrees(180))
-                                            .id(modMailAction.id)
+                                        VStack(spacing: 0) {
+                                            HStack(spacing: 16) {
+                                                Text(modMailAction.actionType.getDescription(author: modMailAction.author.name))
+                                                    .primaryText()
+                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                
+                                                TimeText(timeUTCInSeconds: modMailAction.dateUTC, forceShowElapsedTime: true)
+                                                    .secondaryText()
+                                                    .fixedSize(horizontal: true, vertical: false)
+                                            }
+                                            .padding(16)
+                                            
+                                            CustomDivider()
+                                        }
+                                        .frame(maxWidth: .infinity)
+                                        .listPlainItemNoInsets()
+                                        .rotationEffect(.degrees(180))
+                                        .id(modMailAction.id)
                                     default:
                                         EmptyView()
                                     }

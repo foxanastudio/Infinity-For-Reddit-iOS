@@ -330,15 +330,7 @@ public class ModMailAction: NSObject, ModMailItem {
     let id: String
     let author: ModMailAuthor
 
-    private var _dateUTC: Int64?
-
-    var dateUTC: Int64 {
-        if let cachedDate = _dateUTC {
-            return cachedDate
-        }
-
-        return date.toEpochMilliForModMail()
-    }
+    var dateUTC: Int64
     
     init(fromJson json: JSON!) throws {
         if json.isEmpty {
@@ -352,6 +344,8 @@ public class ModMailAction: NSObject, ModMailItem {
         actionType = ModMailActionType.fromCode(actionTypeCode)
         
         author = try ModMailAuthor(fromJson: json["author"])
+        
+        dateUTC = date.toEpochMilliForModMail()
     }
 
     enum CodingKeys: String, CodingKey {
@@ -379,7 +373,7 @@ enum ModMailActionType: Int, Codable {
     case unknown = -1
 
     func getDescription(author: String?) -> String {
-        let author = author ?? "Unknown User"
+        let author = author == nil ? "Unknown User" : "u/\(author!)"
         switch self {
         case .highlight:
             return "Highlighted by \(author)."
