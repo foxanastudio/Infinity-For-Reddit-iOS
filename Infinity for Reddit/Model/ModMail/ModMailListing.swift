@@ -39,6 +39,10 @@ public class ModMailListing: NSObject {
             }
         }
         
+        conversations = conversations.sorted {
+            $0.lastUpdatedUtc > $1.lastUpdatedUtc
+        }
+        
 //        for (messageId, messageJson):(String, JSON) in json["messages"] {
 //            do {
 //                messages[messageId] = try ModMailMessage(fromJson: messageJson)
