@@ -148,7 +148,7 @@ class PullNotificationBackgroundTaskManager {
                     continue
                 }
 
-                let conversations = modMailListing.orderedConversations
+                let conversations = modMailListing.conversations
                     .sorted { $0.lastUpdatedUtc > $1.lastUpdatedUtc }
                     .prefix(20)
 
@@ -159,7 +159,7 @@ class PullNotificationBackgroundTaskManager {
                     }
 
                     let (title, subtitle) = getTitleAndSubtitle(conversation)
-                    let body = modMailListing.getLatestMessagePreview(for: conversation)
+                    let body = conversation.getLatestMessagePreview()
                     let conversationId = conversation.id ?? Utils.randomString()
                     let notificationId = "com.foxanastudio.infinity-modmail-\(account.username)-\(conversationId)"
                     let threadId = "modmail.\(account.username.lowercased())"

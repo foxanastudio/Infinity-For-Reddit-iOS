@@ -98,9 +98,9 @@ class ModMailConversationViewModel: ObservableObject {
         self.isLoading = false
     }
     
-    func sendMessage(message: String, authorName: String, isAuthorHidden: Bool, isInternal: Bool) async {
+    func sendMessage(message: String, authorName: String, isAuthorHidden: Bool, isInternal: Bool) async -> Bool {
         guard let conversation else {
-            return
+            return false
         }
         
         sendMessageError = nil
@@ -138,10 +138,13 @@ class ModMailConversationViewModel: ObservableObject {
 //            }
 //            
 //            return modMailConversationDetail
+            return true
         } catch {
             self.sendMessageError = error
             
             printInDebugOnly("Error sending message: \(error)")
+            
+            return false
         }
     }
     
@@ -256,6 +259,7 @@ class ModMailConversationViewModel: ObservableObject {
         isLoading = false
         //modMailConversationDetail = nil
         //modMailConversationDisplayMessages = nil
+        conversation?.isUpdated = false
         loadConversationFlag.toggle()
     }
     

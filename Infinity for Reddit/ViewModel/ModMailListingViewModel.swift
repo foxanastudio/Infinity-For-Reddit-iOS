@@ -21,7 +21,7 @@ public class ModMailListingViewModel: ObservableObject {
     
     var modMailSort: ModMailSort = .recent
     
-    private var messages: [String: ModMailMessage] = [:]
+    //private var messages: [String: ModMailMessage] = [:]
     private var conversationIds: Set<String> = []
     private var after: String? = nil
     //private var loadGeneration: Int = 0
@@ -88,12 +88,12 @@ public class ModMailListingViewModel: ObservableObject {
 //            }
             
             let existingConversationIds = isRefreshWithContinuation ? Set<String>() : conversationIds
-            let newConversations = modMailListing.orderedConversations.filter {
+            let newConversations = modMailListing.conversations.filter {
                 !existingConversationIds.contains($0.id)
             }
             
             if isRefreshWithContinuation {
-                self.messages.removeAll()
+                //self.messages.removeAll()
                 self.conversationIds.removeAll()
                 self.conversations.removeAll()
             }
@@ -101,7 +101,7 @@ public class ModMailListingViewModel: ObservableObject {
             if (newConversations.isEmpty) {
                 self.after = nil
             } else {
-                self.messages.merge(modMailListing.messages) { _, new in new }
+                //self.messages.merge(modMailListing.messages) { _, new in new }
                 self.conversationIds.formUnion(newConversations.map(\.id))
                 
                 postProcessConversations(newConversations)
@@ -138,7 +138,7 @@ public class ModMailListingViewModel: ObservableObject {
     
     private func postProcessConversations(_ conversations: [ModMailConversation]) {
         conversations.forEach { conversation in
-            conversation.latestMessagePreview = getLatestMessagePreview(for: conversation)
+            conversation.latestMessagePreview = conversation.getLatestMessagePreview()
         }
     }
     
@@ -158,7 +158,7 @@ public class ModMailListingViewModel: ObservableObject {
         
         if refreshModMailListingContinuation == nil {
             after = nil
-            messages.removeAll()
+            //messages.removeAll()
             conversationIds.removeAll()
             conversations.removeAll()
         }
@@ -253,9 +253,9 @@ public class ModMailListingViewModel: ObservableObject {
         }
     }
     
-    func getLatestMessagePreview(for conversation: ModMailConversation) -> String {
-        ModMailListing.getLatestMessagePreview(for: conversation, messages: messages)
-    }
+//    func getLatestMessagePreview(for conversation: ModMailConversation) -> String {
+//        ModMailListing.getLatestMessagePreview(for: conversation, messages: messages)
+//    }
     
     func updateConversation(_ updatedConversation: ModMailConversation) {
         //conversation.refreshConversationMetadata()

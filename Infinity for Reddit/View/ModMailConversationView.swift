@@ -33,7 +33,7 @@ struct ModMailConversationView: View {
     
     var body: some View {
         RootView {
-            if let conversation = modMailConversationViewModel.conversation, conversation.isUpdated {
+            if let conversation = modMailConversationViewModel.conversation {
                 VStack(spacing: 0) {
                     if conversation.modMailItems.isEmpty {
                         Spacer()
@@ -43,6 +43,14 @@ struct ModMailConversationView: View {
                         
                         Spacer()
                     } else {
+                        if modMailConversationViewModel.isLoading {
+                            HStack {
+                                ProgressIndicator()
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(16)
+                        }
+                        
                         ScrollViewReader { proxy in
                             List {
                                 ForEach(Array(conversation.modMailItems.enumerated()), id: \.element.id) { index, modMailItem in
@@ -171,6 +179,10 @@ struct ModMailConversationView: View {
             }
         }
         .task(id: modMailConversationViewModel.loadConversationFlag) {
+            if let conversation = modMailConversationViewModel.conversation, conversation.isUpdated {
+                return
+            }
+            
             await modMailConversationViewModel.loadModMailConversation()
             if let conversation = modMailConversationViewModel.conversation {
                 modMailShareableViewModel.updatedConversation = conversation
@@ -226,20 +238,20 @@ struct ModMailConversationView: View {
             subredditName: subredditName
         )
         sendMessageTask = Task {
-            await modMailConversationViewModel.sendMessage(
+            if await modMailConversationViewModel.sendMessage(
                 message: messageToSend,
                 authorName: authorName,
                 isAuthorHidden: selectedReplyAsOption.isAuthorHidden,
                 isInternal: selectedReplyAsOption.isInternal
-            )
+            ) {
+                modMailConversationViewModel.refreshModMailConversation()
+            }
             
 //            if let detail {
 //                modMailShareableViewModel.updatedConversationDetail = detail
 //                self.messageText = ""
 //            }
             self.sendMessageTask = nil
-            
-            modMailConversationViewModel.refreshModMailConversation()
         }
     }
     

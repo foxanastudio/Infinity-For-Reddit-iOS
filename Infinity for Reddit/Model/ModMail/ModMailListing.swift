@@ -12,8 +12,9 @@ public class ModMailListing: NSObject {
     var viewerId: String!
     var after: String!
     var conversationIds: [String] = []
-    var conversations: [String: ModMailConversation] = [:]
-    var messages: [String: ModMailMessage] = [:]
+    //var conversations: [String: ModMailConversation] = [:]
+    var conversations: [ModMailConversation] = []
+    //var messages: [String: ModMailMessage] = [:]
     
     init(fromJson json: JSON!) throws {
         if json.isEmpty {
@@ -27,45 +28,50 @@ public class ModMailListing: NSObject {
         
         for (conversationId, conversationJson):(String, JSON) in json["conversations"] {
             do {
-                conversations[conversationId] = try ModMailConversation(fromJson: conversationJson)
+                //conversations[conversationId] = try ModMailConversation(fromJson: conversationJson)
+                conversations.append(try ModMailConversation.parseConversation(
+                    conversationJson: conversationJson,
+                    messagesJSONObject: json["messages"],
+                    modActionsJSONObject: "modActions"
+                ))
             } catch {
                 printInDebugOnly("Error parsing ModMailConversation: \(error.localizedDescription)")
             }
         }
         
-        for (messageId, messageJson):(String, JSON) in json["messages"] {
-            do {
-                messages[messageId] = try ModMailMessage(fromJson: messageJson)
-            } catch {
-                printInDebugOnly("Error parsing ModMailMessage: \(error.localizedDescription)")
-            }
-        }
+//        for (messageId, messageJson):(String, JSON) in json["messages"] {
+//            do {
+//                messages[messageId] = try ModMailMessage(fromJson: messageJson)
+//            } catch {
+//                printInDebugOnly("Error parsing ModMailMessage: \(error.localizedDescription)")
+//            }
+//        }
     }
     
-    var orderedConversations: [ModMailConversation] {
-        conversationIds.compactMap { conversations[$0] }
-    }
+//    var orderedConversations: [ModMailConversation] {
+//        conversationIds.compactMap { conversations[$0] }
+//    }
     
-    func getLatestMessagePreview(for conversation: ModMailConversation) -> String {
-        ModMailListing.getLatestMessagePreview(for: conversation, messages: messages)
-    }
-    
-    static func getLatestMessagePreview(for conversation: ModMailConversation, messages: [String: ModMailMessage]) -> String {
-        for objectId in conversation.objIds.reversed() {
-            guard objectId.key == "messages", let message = messages[objectId.id] else {
-                continue
-            }
-            
-            let bodyMarkdown = message.bodyMarkdown.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !bodyMarkdown.isEmpty {
-                return bodyMarkdown
-            }
-            
-            return message.body.trimmingCharacters(in: .whitespacesAndNewlines)
-        }
-        
-        return ""
-    }
+//    func getLatestMessagePreview(for conversation: ModMailConversation) -> String {
+//        ModMailListing.getLatestMessagePreview(for: conversation, messages: messages)
+//    }
+//    
+//    static func getLatestMessagePreview(for conversation: ModMailConversation, messages: [String: ModMailMessage]) -> String {
+//        for objectId in conversation.objIds.reversed() {
+//            guard objectId.key == "messages", let message = messages[objectId.id] else {
+//                continue
+//            }
+//            
+//            let bodyMarkdown = message.bodyMarkdown.trimmingCharacters(in: .whitespacesAndNewlines)
+//            if !bodyMarkdown.isEmpty {
+//                return bodyMarkdown
+//            }
+//            
+//            return message.body.trimmingCharacters(in: .whitespacesAndNewlines)
+//        }
+//        
+//        return ""
+//    }
 }
 
 public class ModMailConversation: NSObject, Identifiable {
@@ -150,6 +156,29 @@ public class ModMailConversation: NSObject, Identifiable {
         isArchived = false
     }
     
+    var participantDisplayNames: [ModMailParticipantDisplayName] {
+        var participantDisplayNames: [ModMailParticipantDisplayName] = []
+        if (participant.name ?? "").isEmpty, let subredditName = participantSubredditName {
+            participantDisplayNames.append(ModMailParticipantDisplayName(name: "r/\(subredditName)", isSubreddit: true, isModerator: false))
+        }
+        
+        for author in authors.filter({ $0.isOp == true }) + authors.filter({ $0.isOp != true }) {
+            guard let name = author.name, !name.isEmpty, !participantDisplayNames.contains(where: { $0.name == "u/\(name)" }) else {
+                continue
+            }
+            participantDisplayNames.append(ModMailParticipantDisplayName(name: "u/\(name)", isSubreddit: false, isModerator: author.isMod == true && author.isParticipant != true))
+        }
+        
+        return participantDisplayNames
+    }
+    
+    var participantSubredditName: String? {
+        guard let subredditName = participantSubreddit?["name"].string, !subredditName.isEmpty else {
+            return nil
+        }
+        return subredditName
+    }
+    
     static func parseConversation(
         conversationJson: JSON,
         messagesJSONObject: JSON,
@@ -185,27 +214,37 @@ public class ModMailConversation: NSObject, Identifiable {
         return conversation
     }
     
-    var participantDisplayNames: [ModMailParticipantDisplayName] {
-        var participantDisplayNames: [ModMailParticipantDisplayName] = []
-        if (participant.name ?? "").isEmpty, let subredditName = participantSubredditName {
-            participantDisplayNames.append(ModMailParticipantDisplayName(name: "r/\(subredditName)", isSubreddit: true, isModerator: false))
-        }
-        
-        for author in authors.filter({ $0.isOp == true }) + authors.filter({ $0.isOp != true }) {
-            guard let name = author.name, !name.isEmpty, !participantDisplayNames.contains(where: { $0.name == "u/\(name)" }) else {
-                continue
-            }
-            participantDisplayNames.append(ModMailParticipantDisplayName(name: "u/\(name)", isSubreddit: false, isModerator: author.isMod == true && author.isParticipant != true))
-        }
-        
-        return participantDisplayNames
+    func getLatestMessagePreview() -> String {
+        ModMailConversation.getLatestMessagePreview(for: self)
     }
     
-    var participantSubredditName: String? {
-        guard let subredditName = participantSubreddit?["name"].string, !subredditName.isEmpty else {
-            return nil
+    static func getLatestMessagePreview(for conversation: ModMailConversation) -> String {
+        guard !conversation.modMailItems.isEmpty else {
+            return ""
         }
-        return subredditName
+        
+        switch conversation.modMailItems.last {
+        case let modMailMessage as ModMailMessage:
+            return modMailMessage.bodyMarkdown
+        case let modMailAction as ModMailAction:
+            return modMailAction.actionType.getDescription(author: AccountViewModel.shared.account.username)
+        default:
+            return ""
+        }
+//        for objectId in conversation.objIds.reversed() {
+//            guard objectId.key == "messages", let message = messages[objectId.id] else {
+//                continue
+//            }
+//            
+//            let bodyMarkdown = message.bodyMarkdown.trimmingCharacters(in: .whitespacesAndNewlines)
+//            if !bodyMarkdown.isEmpty {
+//                return bodyMarkdown
+//            }
+//            
+//            return message.body.trimmingCharacters(in: .whitespacesAndNewlines)
+//        }
+//        
+//        return ""
     }
 }
 
