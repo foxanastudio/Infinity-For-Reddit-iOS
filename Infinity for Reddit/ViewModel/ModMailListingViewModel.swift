@@ -24,7 +24,7 @@ public class ModMailListingViewModel: ObservableObject {
     private var messages: [String: ModMailMessage] = [:]
     private var conversationIds: Set<String> = []
     private var after: String? = nil
-    private var loadGeneration: Int = 0
+    //private var loadGeneration: Int = 0
     private var refreshModMailListingContinuation: CheckedContinuation<Void, Never>?
     
     public let modMailListingRepository: ModMailListingRepositoryProtocol
@@ -55,7 +55,7 @@ public class ModMailListingViewModel: ObservableObject {
         }
         
         let isInitialLoadCopy = isInitialLoad
-        let generation = loadGeneration
+        //let generation = loadGeneration
         
         if conversations.isEmpty || isRefreshWithContinuation {
             isInitialLoading = true
@@ -83,28 +83,29 @@ public class ModMailListingViewModel: ObservableObject {
             
             try Task.checkCancellation()
             
-            guard generation == loadGeneration else {
-                return
-            }
+//            guard generation == loadGeneration else {
+//                return
+//            }
             
             let existingConversationIds = isRefreshWithContinuation ? Set<String>() : conversationIds
-            let newConversations = modMailListing.orderedConversations.filter { !existingConversationIds.contains($0.id) }
+            let newConversations = modMailListing.orderedConversations.filter {
+                !existingConversationIds.contains($0.id)
+            }
+            
+            if isRefreshWithContinuation {
+                self.messages.removeAll()
+                self.conversationIds.removeAll()
+                self.conversations.removeAll()
+            }
+            
             if (newConversations.isEmpty) {
-                if isRefreshWithContinuation {
-                    self.messages.removeAll()
-                    self.conversationIds.removeAll()
-                    self.conversations.removeAll()
-                }
                 self.after = nil
             } else {
-                if isRefreshWithContinuation {
-                    self.messages.removeAll()
-                    self.conversationIds.removeAll()
-                    self.conversations.removeAll()
-                }
                 self.messages.merge(modMailListing.messages) { _, new in new }
                 self.conversationIds.formUnion(newConversations.map(\.id))
+                
                 postProcessConversations(newConversations)
+                
                 self.conversations.append(contentsOf: newConversations)
                 self.after = modMailListing.after
             }
@@ -116,9 +117,9 @@ public class ModMailListingViewModel: ObservableObject {
             self.isInitialLoading = false
             self.isLoadingMore = false
         } catch {
-            guard generation == loadGeneration else {
-                return
-            }
+//            guard generation == loadGeneration else {
+//                return
+//            }
             
             if !(error is CancellationError) {
                 self.error = error
@@ -149,7 +150,7 @@ public class ModMailListingViewModel: ObservableObject {
     }
     
     func refreshModMailListing() {
-        loadGeneration += 1
+        //loadGeneration += 1
         isInitialLoad = true
         isInitialLoading = false
         isLoadingMore = false
@@ -239,35 +240,48 @@ public class ModMailListingViewModel: ObservableObject {
         }
     }
     
+    func toggleReadConversation(_ conversation: ModMailConversation) {
+        Task {
+            do {
+                try await modMailListingRepository.toggleReadConversation(conversation)
+                
+                conversation.isRead.toggle()
+                conversations[id: conversation.id] = conversation
+            } catch {
+                self.error = error
+            }
+        }
+    }
+    
     func getLatestMessagePreview(for conversation: ModMailConversation) -> String {
         ModMailListing.getLatestMessagePreview(for: conversation, messages: messages)
     }
     
-    func updateConversation(_ detail: ModMailConversationDetail) {
-        detail.refreshConversationMetadata()
+    func updateConversation(_ updatedConversation: ModMailConversation) {
+        //conversation.refreshConversationMetadata()
         
-        let updatedConversation = detail.conversation
-        let conversationId = updatedConversation.id ?? ""
+        //let updatedConversation = conversation.conversation
+//        let conversationId = updatedConversation.id ?? ""
+//
+//        guard !updatedConversation.id.isEmpty else {
+//            return
+//        }
         
-        guard !conversationId.isEmpty else {
-            return
-        }
-        
-        let existingIndex = conversations.firstIndex(where: { $0.id == conversationId})
+        let existingIndex = conversations.firstIndex(where: { $0.id == updatedConversation.id})
         
         guard existingIndex != nil || modMailState.contains(updatedConversation) else {
             return
         }
         
-        messages.merge(detail.messages) { _, new in new }
+        //messages.merge(conversation.messages) { _, new in new }
         
         if let existingIndex {
             conversations.remove(at: existingIndex)
         }
         
-        updatedConversation.lastUnread = nil
-        updatedConversation.latestMessagePreview = getLatestMessagePreview(for: updatedConversation)
-        conversationIds.insert(conversationId)
+        //updatedConversation.lastUnread = nil
+        //updatedConversation.latestMessagePreview = getLatestMessagePreview(for: updatedConversation)
+        conversationIds.insert(updatedConversation.id)
         if let existingIndex {
             conversations.insert(updatedConversation, at: existingIndex)
         } else {

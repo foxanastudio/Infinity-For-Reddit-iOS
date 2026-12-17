@@ -9,11 +9,11 @@ import Foundation
 
 @MainActor
 class ModMailShareableViewModel: ObservableObject {
-    @Published var updatedConversationDetail: ModMailConversationDetail?
+    @Published var updatedConversation: ModMailConversation?
     
-    func consumeUpdatedConversationDetail() -> ModMailConversationDetail? {
-        let detail = updatedConversationDetail
-        updatedConversationDetail = nil
-        return detail
+    func consumeUpdatedConversation() -> ModMailConversation? {
+        let conversation = updatedConversation
+        updatedConversation = nil
+        return conversation
     }
 }

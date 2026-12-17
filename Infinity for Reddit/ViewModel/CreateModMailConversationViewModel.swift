@@ -22,7 +22,7 @@ class CreateModMailConversationViewModel: ObservableObject {
     @Published var subject: String = ""
     @Published var content: String = ""
     @Published var createConversationTask: Task<Void, Never>?
-    @Published var createdConversationDetail: ModMailConversationDetail?
+    @Published var createdConversation: ModMailConversation?
     @Published var error: Error? = nil
     
     private let createModMailConversationRepository: CreateModMailConversationRepositoryProtocol
@@ -67,11 +67,10 @@ class CreateModMailConversationViewModel: ObservableObject {
             to = "r/\(recipientName)"
         }
         
-        createdConversationDetail = nil
-        
+        createConversationTask?.cancel()
         createConversationTask = Task {
             do {
-                createdConversationDetail = try await createModMailConversationRepository.createConversation(
+                createdConversation = try await createModMailConversationRepository.createConversation(
                     subredditName: selectedSubreddit.name,
                     subject: subject,
                     body: content,

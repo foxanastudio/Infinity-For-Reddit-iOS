@@ -14,5 +14,5 @@ protocol CreateModMailConversationRepositoryProtocol {
         body: String,
         to: String?,
         isAuthorHidden: Bool
-    ) async throws -> ModMailConversationDetail
+    ) async throws -> ModMailConversation
 }

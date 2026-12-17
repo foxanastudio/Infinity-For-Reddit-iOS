@@ -54,6 +54,9 @@
     "Apply" : {
 
     },
+    "Archive" : {
+
+    },
     "As" : {
 
     },
@@ -214,6 +217,9 @@
 
     },
     "Hide Subscribed Subreddits Section" : {
+
+    },
+    "Highlight" : {
 
     },
     "Home" : {
@@ -2075,7 +2081,13 @@
     "Unable to load users. Tap to retry. Error: %@" : {
 
     },
+    "Unarchive" : {
+
+    },
     "Unfollow" : {
+
+    },
+    "Unhighlight" : {
 
     },
     "Unsave" : {

@@ -122,4 +122,17 @@ public class ModMailListingRepository: ModMailListingRepositoryProtocol {
         .serializingData(automaticallyCancelling: true)
         .value
     }
+    
+    public func toggleReadConversation(_ conversation: ModMailConversation) async throws {
+        try Task.checkCancellation()
+        
+        _ = try await self.session.request(
+            conversation.isRead
+            ? RedditOAuthAPI.unreadModMailConversation(params: ["conversationIds": conversation.id])
+            : RedditOAuthAPI.readModMailConversation(params: ["conversationIds": conversation.id])
+        )
+        .validate()
+        .serializingData(automaticallyCancelling: true)
+        .value
+    }
 }

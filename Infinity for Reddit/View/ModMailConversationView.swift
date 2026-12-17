@@ -33,10 +33,9 @@ struct ModMailConversationView: View {
     
     var body: some View {
         RootView {
-            if let modMailConversationDetail = modMailConversationViewModel.modMailConversationDetail,
-               let modMailMessages = modMailConversationViewModel.modMailConversationDisplayMessages {
+            if let conversation = modMailConversationViewModel.conversation, conversation.isUpdated {
                 VStack(spacing: 0) {
-                    if modMailMessages.isEmpty {
+                    if conversation.modMailItems.isEmpty {
                         Spacer()
                         
                         Text("No message")
@@ -46,24 +45,45 @@ struct ModMailConversationView: View {
                     } else {
                         ScrollViewReader { proxy in
                             List {
-                                ForEach(Array(modMailMessages.enumerated()), id: \.element.id) { index, modMailMessage in
-                                    ModMailMessageBubble(
-                                        isSentMessage: modMailMessage.isSentMessage,
-                                        shouldShowTail: index == 0 || modMailMessages[index - 1].message.author.name != modMailMessage.message.author.name || modMailMessages[index - 1].isInternal != modMailMessage.isInternal,
-                                        modMailSenderLabel: modMailMessage.modMailSenderLabel,
-                                        isInternal: modMailMessage.isInternal
-                                    ) {
-                                        Markdown(modMailMessage.message.displayBody)
-                                            .themedChatMessageMarkdown(
-                                                isSentMessage: modMailMessage.isSentMessage
-                                            )
-                                            .markdownLinkHandler { url in
-                                                navigationManager.openLink(url)
-                                            }
+                                ForEach(Array(conversation.modMailItems.enumerated()), id: \.element.id) { index, modMailItem in
+                                    switch modMailItem {
+                                    case let modMailMessage as ModMailMessage:
+                                        let lastMessage = index == 0 ? nil : conversation.modMailItems[index - 1] as? ModMailMessage
+                                        let isSentMessage = modMailMessage.author.name == AccountViewModel.shared.account.username
+                                        ModMailMessageBubble(
+                                            //isSentMessage: modMailMessage.isSentMessage,
+                                            isSentMessage: isSentMessage,
+//                                            shouldShowTail: index == 0
+//                                            || conversation.modMailItems[index - 1].message.author.name != modMailMessage.message.author.name
+//                                            || conversation.modMailItems[index - 1].isInternal != modMailMessage.isInternal,
+                                            shouldShowTail: index == 0
+                                            || lastMessage?.author.name != modMailMessage.author.name
+                                            || lastMessage?.isInternal != modMailMessage.isInternal,
+                                            modMailSenderLabel: modMailConversationViewModel.getModMailSenderLabelContent(
+                                                modMailMessage: modMailMessage, isSentMessage: modMailMessage.author.name == AccountViewModel.shared.account.username
+                                            ),
+                                            isInternal: modMailMessage.isInternal
+                                        ) {
+                                            Markdown(modMailMessage.bodyMarkdown)
+                                                .themedChatMessageMarkdown(
+                                                    isSentMessage: isSentMessage
+                                                )
+                                                .markdownLinkHandler { url in
+                                                    navigationManager.openLink(url)
+                                                }
+                                        }
+                                        .listPlainItemNoInsets()
+                                        .rotationEffect(.degrees(180))
+                                        .id(modMailMessage.id)
+                                    case let modMailAction as ModMailAction:
+                                        Text(modMailAction.actionType.getDescription(author: modMailAction.author.name))
+                                            .primaryText()
+                                            .listPlainItemNoInsets()
+                                            .rotationEffect(.degrees(180))
+                                            .id(modMailAction.id)
+                                    default:
+                                        EmptyView()
                                     }
-                                    .listPlainItemNoInsets()
-                                    .rotationEffect(.degrees(180))
-                                    .id(modMailMessage.id)
                                 }
                             }
                             .rotationEffect(.degrees(180))
@@ -80,11 +100,11 @@ struct ModMailConversationView: View {
                         }
                     }
                     
-                    if modMailConversationDetail.conversation.isRepliable {
+                    if conversation.isRepliable {
                         VStack(spacing: 12) {
                             ModMailReplyAsPicker(
                                 selectedReplyAsOption: $modMailConversationViewModel.selectedReplyAsOption,
-                                subredditName: modMailConversationViewModel.conversation.owner.displayName,
+                                subredditName: conversation.owner.displayName,
                                 isInternalConversation: modMailConversationViewModel.isInternalConversation
                             )
                             
@@ -139,8 +159,8 @@ struct ModMailConversationView: View {
         }
         .task(id: modMailConversationViewModel.loadConversationFlag) {
             await modMailConversationViewModel.loadModMailConversation()
-            if let detail = modMailConversationViewModel.modMailConversationDetail {
-                modMailShareableViewModel.updatedConversationDetail = detail
+            if let conversation = modMailConversationViewModel.conversation {
+                modMailShareableViewModel.updatedConversation = conversation
             }
         }
         .themedNavigationBar()
@@ -172,7 +192,7 @@ struct ModMailConversationView: View {
             menuItems.append(NavigationBarMenuItem(title: "View Profile") {
                 navigationManager.append(AppNavigation.userDetails(username: participantUsername))
             })
-        } else if let subredditName = modMailConversationViewModel.conversation.participantSubredditName {
+        } else if let subredditName = modMailConversationViewModel.conversation?.participantSubredditName {
             menuItems.append(NavigationBarMenuItem(title: "View Subreddit") {
                 navigationManager.append(AppNavigation.subredditDetails(subredditName: subredditName))
             })
@@ -187,24 +207,26 @@ struct ModMailConversationView: View {
         }
         
         let messageToSend = messageText
-        let subredditName = modMailConversationViewModel.conversation.owner.displayName ?? ""
+        let subredditName = modMailConversationViewModel.conversation?.owner.displayName ?? ""
         let selectedReplyAsOption = modMailConversationViewModel.selectedReplyAsOption
         let authorName = selectedReplyAsOption.getAuthorName(
             subredditName: subredditName
         )
         sendMessageTask = Task {
-            let detail = await modMailConversationViewModel.sendMessage(
+            await modMailConversationViewModel.sendMessage(
                 message: messageToSend,
                 authorName: authorName,
                 isAuthorHidden: selectedReplyAsOption.isAuthorHidden,
                 isInternal: selectedReplyAsOption.isInternal
             )
             
-            if let detail {
-                modMailShareableViewModel.updatedConversationDetail = detail
-                self.messageText = ""
-            }
+//            if let detail {
+//                modMailShareableViewModel.updatedConversationDetail = detail
+//                self.messageText = ""
+//            }
             self.sendMessageTask = nil
+            
+            modMailConversationViewModel.refreshModMailConversation()
         }
     }
     

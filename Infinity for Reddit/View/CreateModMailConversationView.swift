@@ -187,10 +187,10 @@ struct CreateModMailConversationView: View {
                 )
             }
         }
-        .onChange(of: createModMailConversationViewModel.createdConversationDetail) { _, newValue in
-            if let detail = newValue {
+        .onChange(of: createModMailConversationViewModel.createdConversation) { _, newValue in
+            if let conversation = newValue {
                 snackbarManager.dismiss()
-                navigationManager.replaceCurrentScreen(AppNavigation.modMailConversation(conversation: detail.conversation))
+                navigationManager.replaceCurrentScreen(AppNavigation.modMailConversation(conversation: conversation))
             }
         }
         .showErrorUsingSnackbar(createModMailConversationViewModel.$error)

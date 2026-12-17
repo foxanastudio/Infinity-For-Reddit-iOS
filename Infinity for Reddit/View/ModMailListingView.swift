@@ -11,6 +11,7 @@ struct ModMailListingView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     @EnvironmentObject private var navigationBarMenuManager: NavigationBarMenuManager
     @EnvironmentObject private var modMailShareableViewModel: ModMailShareableViewModel
+    @EnvironmentObject private var customThemeViewModel: CustomThemeViewModel
     
     @StateObject var modMailListingViewModel: ModMailListingViewModel
     @State private var navigationBarMenuKey: UUID?
@@ -66,6 +67,28 @@ struct ModMailListingView: View {
                         )
                         .limitedWidth()
                         .listPlainItemNoInsets()
+                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                            Button {
+                                modMailListingViewModel.toggleArchiveConversation(conversation)
+                            } label: {
+                                Label(conversation.isArchived ? "Unarchive" : "Archive", systemImage: "archivebox.fill")
+                            }
+                            .tint(Color(hex: customThemeViewModel.currentCustomTheme.archivedTint))
+                            
+                            Button {
+                                modMailListingViewModel.toggleHighlightConversation(conversation)
+                            } label: {
+                                Label(conversation.isHighlighted ? "Unhighlight" : "Highlight", systemImage: "trash")
+                            }
+                            .tint(.yellow)
+                            
+                            Button {
+                                
+                            } label: {
+                                Label("Read", systemImage: "eye.slash")
+                            }
+                            .tint(.blue)
+                        }
                     }
                     if modMailListingViewModel.hasMorePages {
                         HStack {
@@ -167,11 +190,11 @@ struct ModMailListingView: View {
     }
     
     private func updateSharedConversationIfNeeded() {
-        guard let detail = modMailShareableViewModel.consumeUpdatedConversationDetail() else {
+        guard let conversation = modMailShareableViewModel.consumeUpdatedConversation() else {
             return
         }
         
-        modMailListingViewModel.updateConversation(detail)
+        modMailListingViewModel.updateConversation(conversation)
     }
 }
 
@@ -222,7 +245,7 @@ struct ModMailConversationItemView: View {
                 }
                 .contentShape(Rectangle())
                 .padding(16)
-                .background(conversation.isUnread && !hasMarkedAllAsRead ? Color(hex: customThemeViewModel.currentCustomTheme.unreadMessageBackgroundColor) : .clear)
+                .background(!conversation.isRead && !hasMarkedAllAsRead ? Color(hex: customThemeViewModel.currentCustomTheme.unreadMessageBackgroundColor) : .clear)
             }
             
             CustomDivider()

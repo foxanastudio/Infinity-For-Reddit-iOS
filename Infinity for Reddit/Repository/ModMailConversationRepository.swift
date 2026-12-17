@@ -30,7 +30,7 @@ public class ModMailConversationRepository: ModMailConversationRepositoryProtoco
         self.session = resolvedSession
     }
     
-    public func fetchModMailConversation(conversationId: String) async throws -> ModMailConversationDetail {
+    public func fetchModMailConversationAndAuthor(conversationId: String) async throws -> (conversation: ModMailConversation, author: ModMailAuthor?) {
         let response = await self.session.request(
             RedditOAuthAPI.getModMailConversation(conversationId: conversationId)
         )
@@ -51,7 +51,12 @@ public class ModMailConversationRepository: ModMailConversationRepositoryProtoco
                 throw APIError.jsonDecodingError(error.localizedDescription)
             }
 
-            return try ModMailConversationDetail(fromJson: json)
+            return (try ModMailConversation.parseConversation(
+                conversationJson: json["conversation"],
+                messagesJSONObject: json["messages"],
+                modActionsJSONObject: json["modActions"]
+            ), try? ModMailAuthor(fromJson: json["user"]))
+            //return try ModMailConversationDetail(fromJson: json)
         }
         
         throw APIError.networkError("Status code: \(response.response?.statusCode ?? 0)")
@@ -61,7 +66,7 @@ public class ModMailConversationRepository: ModMailConversationRepositoryProtoco
                             conversationId: String,
                             isAuthorHidden: Bool,
                             isInternal: Bool
-    ) async throws -> ModMailConversationDetail {
+    ) async throws {
         let params = [
             "body": message,
             "isAuthorHidden": isAuthorHidden ? "true" : "false",
@@ -82,7 +87,37 @@ public class ModMailConversationRepository: ModMailConversationRepositoryProtoco
         if let error = json.error {
             throw APIError.jsonDecodingError(error.localizedDescription)
         }
+    }
+    
+    private func updateConversation(
+        conversation: ModMailConversation,
+        updatedConversation: ModMailConversation,
+        updateAuthors: Bool = true
+    ) {
+        if updatedConversation.id == conversation.id {
+            conversation.isAuto = updatedConversation.isAuto
+            conversation.participant = updatedConversation.participant
+            conversation.objIds = updatedConversation.objIds
+            conversation.isRepliable = updatedConversation.isRepliable
+            conversation.lastUserUpdate = updatedConversation.lastUserUpdate
+            conversation.isInternal = updatedConversation.isInternal
+            conversation.lastModUpdate = updatedConversation.lastModUpdate
 
-        return try ModMailConversationDetail(fromJson: json)
+            if updateAuthors {
+                conversation.authors = updatedConversation.authors
+            }
+
+            conversation.lastUpdated = updatedConversation.lastUpdated
+            conversation.legacyFirstMessageId = updatedConversation.legacyFirstMessageId
+            conversation.state = updatedConversation.state
+            conversation.conversationType = updatedConversation.conversationType
+            conversation.lastUnread = updatedConversation.lastUnread
+            conversation.owner = updatedConversation.owner
+            conversation.subject = updatedConversation.subject
+            conversation.isHighlighted = updatedConversation.isHighlighted
+            conversation.numMessages = updatedConversation.numMessages
+            conversation.modMailItems = updatedConversation.modMailItems
+            conversation.isUpdated = true
+        }
     }
 }

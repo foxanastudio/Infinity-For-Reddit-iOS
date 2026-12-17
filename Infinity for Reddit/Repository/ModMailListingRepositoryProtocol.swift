@@ -12,4 +12,5 @@ public protocol ModMailListingRepositoryProtocol {
     func markAllModMailAsRead(subredditNames: [String], state: String) async throws
     func toggleArchiveConversation(_ conversation: ModMailConversation) async throws
     func toggleHighlightConversation(_ conversation: ModMailConversation) async throws
+    func toggleReadConversation(_ conversation: ModMailConversation) async throws
 }

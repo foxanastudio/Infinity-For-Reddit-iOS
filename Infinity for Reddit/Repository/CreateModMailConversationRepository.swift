@@ -52,7 +52,7 @@ class CreateModMailConversationRepository: CreateModMailConversationRepositoryPr
         body: String,
         to: String?,
         isAuthorHidden: Bool
-    ) async throws -> ModMailConversationDetail {
+    ) async throws -> ModMailConversation {
         var params = [
             "srName": subredditName,
             "subject": subject,
@@ -92,6 +92,10 @@ class CreateModMailConversationRepository: CreateModMailConversationRepositoryPr
             throw APIError.jsonDecodingError(error.localizedDescription)
         }
         
-        return try ModMailConversationDetail(fromJson: json)
+        return try ModMailConversation.parseConversation(
+            conversationJson: json["conversation"],
+            messagesJSONObject: json["messages"],
+            modActionsJSONObject: json["modActions"]
+        )
     }
 }
