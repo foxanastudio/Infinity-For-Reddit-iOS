@@ -10,6 +10,8 @@ import SwiftUI
 struct TestView: View {
     @EnvironmentObject private var customThemeViewModel: CustomThemeViewModel
     @State private var selectedPost: Post?
+    @State private var videoPlaybackTime: Double = 0
+    
     var body: some View {
         AdaptiveListDetailScaffold(
             selection: $selectedPost,
@@ -21,7 +23,8 @@ struct TestView: View {
                         queries: nil,
                         params: nil
                     ),
-                    onSelectPost: { post in
+                    onSelectPost: { post, videoPlaybackTime in
+                        self.videoPlaybackTime = videoPlaybackTime
                         self.selectedPost = post
                     }
                 )
@@ -29,7 +32,7 @@ struct TestView: View {
             detail: { post, isCompact, onBack in
                 PostDetailsView(
                     postDetailsInput: .post(post),
-                    videoPlaybackTime: 0
+                    videoPlaybackTime: videoPlaybackTime
                 )
             }
         )

@@ -19,6 +19,7 @@ struct AdaptiveListDetailScaffold<
 
     private let list: (Binding<Item?>) -> ListContent
 
+    // item, isCompact, onBack
     private let detail: (
         Item,
         Bool,
@@ -53,13 +54,9 @@ struct AdaptiveListDetailScaffold<
 
             layout {
                 list($selection)
-                    .frame(
-                        width: isExpanded ? listWidth : nil
-                    )
-                    .frame(
-                        maxWidth: isExpanded ? nil : .infinity,
-                        maxHeight: .infinity
-                    )
+                    //.frame(width: isExpanded ? listWidth : nil)
+                    //.frame(maxWidth: isExpanded ? nil : .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .opacity(isExpanded || selection == nil ? 1 : 0)
                     .allowsHitTesting(isExpanded || selection == nil)
                     .accessibilityHidden(!isExpanded && selection != nil)

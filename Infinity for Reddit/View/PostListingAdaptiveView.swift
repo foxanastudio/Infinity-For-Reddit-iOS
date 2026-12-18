@@ -61,14 +61,14 @@ struct PostListingAdaptiveView: View {
     private var onStopLazyMode: (() -> Void)?
     private var onScroll: (() -> Void)?
     private let isPresented: Bool
-    private let onSelectPost: ((Post) -> Void)?
+    private let onSelectPost: ((Post, Double) -> Void)?
     
     init(postListingMetadata: PostListingMetadata,
          externalPostFilter: PostFilter? = nil,
          handleToolbarMenu: Bool = true,
          showFilterPostsOption: Bool = true,
          isPresented: Bool = true,
-         onSelectPost: @escaping (Post) -> Void
+         onSelectPost: @escaping (Post, Double) -> Void
     ) {
         self.postListingMetadata = postListingMetadata
         if case .subreddit = postListingMetadata.postListingType {
@@ -101,7 +101,7 @@ struct PostListingAdaptiveView: View {
          onStopLazyMode: (() -> Void)? = nil,
          onScroll: (() -> Void)? = nil,
          isPresented: Bool = true,
-         onSelectPost: @escaping (Post) -> Void
+         onSelectPost: @escaping (Post, Double) -> Void
     ) {
         self.isRootView = isRootView
         self.postListingMetadata = postListingMetadata
@@ -203,7 +203,9 @@ struct PostListingAdaptiveView: View {
                                     },
                                     onSelectPost: onSelectPost
                                 )
-                                .limitedWidth()
+                                .applyIf(onSelectPost == nil) {
+                                    $0.limitedWidth()
+                                }
                                 .id(ObjectIdentifier(post))
                                 .listPlainItemNoInsets()
                                 .onAppear {

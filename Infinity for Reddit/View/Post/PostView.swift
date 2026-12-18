@@ -26,7 +26,7 @@ struct PostView: View {
     let onLongPressPost: () -> Void
     let onShare: () -> Void
     let onReadPost: () async -> Void
-    let onSelectPost: ((Post) -> Void)?
+    let onSelectPost: ((Post, Double) -> Void)?
 
     init(
         post: Post,
@@ -43,7 +43,7 @@ struct PostView: View {
         onLongPressPost: @escaping () -> Void,
         onShare: @escaping () -> Void,
         onReadPost: @escaping () async -> Void,
-        onSelectPost: ((Post) -> Void)? = nil
+        onSelectPost: ((Post, Double) -> Void)? = nil
     ) {
         self.post = post
         self.postLayout = postLayout
@@ -94,8 +94,7 @@ struct PostView: View {
                     onOpenLink: openLink,
                     onShare: onShare,
                     onReadPost: onReadPost,
-                    onLongPressPost: onLongPressPost,
-                    onSelectPost: onSelectPost
+                    onLongPressPost: onLongPressPost
                 )
             case .compact:
                 PostViewCompact(
@@ -128,13 +127,17 @@ struct PostView: View {
             await onReadPost()
         }
         
-        navigationManager.append(
-            AppNavigation.postDetails(
-                postDetailsInput: .post(post),
-                //isFromSubredditPostListing: isSubredditPostListing,
-                videoPlaybackTime: videoPlaybackTime
+        if let onSelectPost {
+            onSelectPost(post, videoPlaybackTime)
+        } else {
+            navigationManager.append(
+                AppNavigation.postDetails(
+                    postDetailsInput: .post(post),
+                    //isFromSubredditPostListing: isSubredditPostListing,
+                    videoPlaybackTime: videoPlaybackTime
+                )
             )
-        )
+        }
     }
     
     private func onIconTap() {
