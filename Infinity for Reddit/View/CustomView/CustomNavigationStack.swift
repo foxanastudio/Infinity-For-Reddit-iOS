@@ -206,6 +206,8 @@ struct CustomNavigationStack<Content: View>: View {
                     case .test:
                         TestView()
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .modmail:
                         ModMailView()
                             .environmentObject(navigationManager)

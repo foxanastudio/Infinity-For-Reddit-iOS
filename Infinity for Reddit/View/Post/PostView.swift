@@ -26,6 +26,7 @@ struct PostView: View {
     let onLongPressPost: () -> Void
     let onShare: () -> Void
     let onReadPost: () async -> Void
+    let onSelectPost: ((Post) -> Void)?
 
     init(
         post: Post,
@@ -41,7 +42,8 @@ struct PostView: View {
         onSensitiveTap: @escaping () -> Void,
         onLongPressPost: @escaping () -> Void,
         onShare: @escaping () -> Void,
-        onReadPost: @escaping () async -> Void
+        onReadPost: @escaping () async -> Void,
+        onSelectPost: ((Post) -> Void)? = nil
     ) {
         self.post = post
         self.postLayout = postLayout
@@ -57,6 +59,7 @@ struct PostView: View {
         self.onLongPressPost = onLongPressPost
         self.onShare = onShare
         self.onReadPost = onReadPost
+        self.onSelectPost = onSelectPost
 //        _postViewModel = StateObject(
 //            wrappedValue: PostViewModel(
 //                post: post,
@@ -91,7 +94,8 @@ struct PostView: View {
                     onOpenLink: openLink,
                     onShare: onShare,
                     onReadPost: onReadPost,
-                    onLongPressPost: onLongPressPost
+                    onLongPressPost: onLongPressPost,
+                    onSelectPost: onSelectPost
                 )
             case .compact:
                 PostViewCompact(

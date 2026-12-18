@@ -49,6 +49,7 @@ struct PostViewCard: View {
     let onShare: () -> Void
     let onReadPost: () async -> Void
     let onLongPressPost: () -> Void
+    let onSelectPost: ((Post) -> Void)?
 
     private let iconSize: CGFloat = 24
 
@@ -72,7 +73,8 @@ struct PostViewCard: View {
         onOpenLink: @escaping (URL) -> Void,
         onShare: @escaping () -> Void,
         onReadPost: @escaping () async -> Void,
-        onLongPressPost: @escaping () -> Void
+        onLongPressPost: @escaping () -> Void,
+        onSelectPost: ((Post) -> Void)? = nil
     ) {
         //self.postViewModel = postViewModel
         self.post = post
@@ -94,6 +96,7 @@ struct PostViewCard: View {
         self.onShare = onShare
         self.onReadPost = onReadPost
         self.onLongPressPost = onLongPressPost
+        self.onSelectPost = onSelectPost
         self._videoPlayerViewModel = StateObject(wrappedValue: VideoPlayerViewModel(canPlay: postFeedScrollIdle))
     }
 
@@ -101,7 +104,11 @@ struct PostViewCard: View {
         TouchRipple(
             backgroundShape: RoundedRectangle(cornerRadius: 20),
             action: {
-                onPostTap(videoPlayerViewModel.currentTime)
+                if let onSelectPost {
+                    onSelectPost(post)
+                } else {
+                    onPostTap(videoPlayerViewModel.currentTime)
+                }
             },
             onLongPress: {
                 onLongPressPost()

@@ -20,9 +20,6 @@
         }
       }
     },
-    "%lld" : {
-
-    },
     "%lld days" : {
 
     },
@@ -303,6 +300,9 @@
     "No posts" : {
 
     },
+    "No Selection" : {
+
+    },
     "No subreddit-specific rules." : {
 
     },
@@ -421,6 +421,9 @@
 
     },
     "Select an Image" : {
+
+    },
+    "Select an item to view details." : {
 
     },
     "Select Post Layout" : {

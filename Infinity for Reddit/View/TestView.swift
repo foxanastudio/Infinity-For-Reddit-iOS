@@ -9,14 +9,29 @@ import SwiftUI
 
 struct TestView: View {
     @EnvironmentObject private var customThemeViewModel: CustomThemeViewModel
-    
-    @State private var value: Double = 12
-    @State private var isEditing = false
-    
+    @State private var selectedPost: Post?
     var body: some View {
-        List(1...10, id: \.self) { index in
-            Text("\(index)")
-        }
-        .listStyle(.plain)
+        AdaptiveListDetailScaffold(
+            selection: $selectedPost,
+            list: { post in
+                PostListingAdaptiveView(
+                    postListingMetadata:PostListingMetadata(
+                        postListingType:.subreddit(subredditName: "popular"),
+                        pathComponents: ["subreddit": "popular"],
+                        queries: nil,
+                        params: nil
+                    ),
+                    onSelectPost: { post in
+                        self.selectedPost = post
+                    }
+                )
+            },
+            detail: { post, isCompact, onBack in
+                PostDetailsView(
+                    postDetailsInput: .post(post),
+                    videoPlaybackTime: 0
+                )
+            }
+        )
     }
 }
