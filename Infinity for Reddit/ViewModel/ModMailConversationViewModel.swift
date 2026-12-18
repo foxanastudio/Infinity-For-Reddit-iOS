@@ -110,10 +110,6 @@ class ModMailConversationViewModel: ObservableObject {
             return
         }
         
-        guard let subredditName = conversation.owner.displayName else {
-            return
-        }
-        
         sendMessageError = nil
         
         sendMessageTask = Task {
@@ -121,9 +117,6 @@ class ModMailConversationViewModel: ObservableObject {
                 //let previousMessageCount = modMailConversationDetail?.orderedMessages.count ?? 0
                 
                 let selectedReplyAsOption = selectedReplyAsOption
-                let authorName = selectedReplyAsOption.getAuthorName(
-                    subredditName: subredditName
-                )
                 
                 try await modMailConversationRepository.sendMessage(
                     message: messageText,

@@ -149,7 +149,6 @@ class PullNotificationBackgroundTaskManager {
                 }
 
                 let conversations = modMailListing.conversations
-                    .sorted { $0.lastUpdatedUtc > $1.lastUpdatedUtc }
                     .prefix(20)
 
                 for conversation in conversations {

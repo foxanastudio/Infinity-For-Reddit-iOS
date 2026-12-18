@@ -9,9 +9,9 @@ import Foundation
 import SwiftyJSON
 
 public class ModMailListing: NSObject {
-    var viewerId: String!
-    var after: String!
-    var conversationIds: [String] = []
+    //var viewerId: String!
+    var after: String?
+    //var conversationIds: [String] = []
     //var conversations: [String: ModMailConversation] = [:]
     var conversations: [ModMailConversation] = []
     //var messages: [String: ModMailMessage] = [:]
@@ -21,12 +21,11 @@ public class ModMailListing: NSObject {
             throw JSONError.invalidData
         }
         
-        viewerId = json["viewerId"].stringValue
-        conversationIds = json["conversationIds"].arrayValue.map(\.stringValue)
+        //viewerId = json["viewerId"].stringValue
+        //conversationIds = json["conversationIds"].arrayValue.map(\.stringValue)
         // The mod mail API doesn't return "after". The next page starts after the last conversation.
-        after = conversationIds.last
         
-        for (conversationId, conversationJson):(String, JSON) in json["conversations"] {
+        for (_, conversationJson):(String, JSON) in json["conversations"] {
             do {
                 //conversations[conversationId] = try ModMailConversation(fromJson: conversationJson)
                 conversations.append(try ModMailConversation.parseConversation(
@@ -42,6 +41,8 @@ public class ModMailListing: NSObject {
         conversations = conversations.sorted {
             $0.lastUpdatedUtc > $1.lastUpdatedUtc
         }
+        
+        after = conversations.last?.id
         
 //        for (messageId, messageJson):(String, JSON) in json["messages"] {
 //            do {
