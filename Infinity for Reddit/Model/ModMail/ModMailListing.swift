@@ -189,7 +189,7 @@ public class ModMailConversation: NSObject, Identifiable {
         messagesJSONObject: JSON,
         modActionsJSONObject: JSON
     ) throws -> ModMailConversation {
-        var conversation = try ModMailConversation(fromJson: conversationJson)
+        let conversation = try ModMailConversation(fromJson: conversationJson)
 
         for objId in conversation.objIds {
             guard let key = objId.key, let id = objId.id else {
@@ -216,16 +216,12 @@ public class ModMailConversation: NSObject, Identifiable {
         return conversation
     }
     
-    func getLatestMessagePreview() -> String {
-        ModMailConversation.getLatestMessagePreview(for: self)
-    }
-    
-    static func getLatestMessagePreview(for conversation: ModMailConversation) -> String {
-        guard !conversation.modMailItems.isEmpty else {
+    func getLatestMessagePreview(isReversed: Bool = false) -> String {
+        guard !modMailItems.isEmpty else {
             return ""
         }
         
-        switch conversation.modMailItems.last {
+        switch isReversed ? modMailItems.first : modMailItems.last {
         case let modMailMessage as ModMailMessage:
             return modMailMessage.bodyMarkdown
         case let modMailAction as ModMailAction:
@@ -237,17 +233,21 @@ public class ModMailConversation: NSObject, Identifiable {
 //            guard objectId.key == "messages", let message = messages[objectId.id] else {
 //                continue
 //            }
-//            
+//
 //            let bodyMarkdown = message.bodyMarkdown.trimmingCharacters(in: .whitespacesAndNewlines)
 //            if !bodyMarkdown.isEmpty {
 //                return bodyMarkdown
 //            }
-//            
+//
 //            return message.body.trimmingCharacters(in: .whitespacesAndNewlines)
 //        }
-//        
+//
 //        return ""
     }
+    
+//    static func getLatestMessagePreview(for conversation: ModMailConversation) -> String {
+//        
+//    }
 }
 
 struct ModMailParticipantDisplayName {

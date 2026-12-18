@@ -138,7 +138,7 @@ public class ModMailListingViewModel: ObservableObject {
     
     private func postProcessConversations(_ conversations: [ModMailConversation]) {
         conversations.forEach { conversation in
-            conversation.latestMessagePreview = conversation.getLatestMessagePreview()
+            conversation.latestMessagePreview = conversation.getLatestMessagePreview(isReversed: true)
         }
     }
     
@@ -278,7 +278,7 @@ public class ModMailListingViewModel: ObservableObject {
         //messages.merge(conversation.messages) { _, new in new }
         
         if let existingIndex = conversations.firstIndex(where: { $0.id == updatedConversation.id}) {
-            updatedConversation.latestMessagePreview = updatedConversation.getLatestMessagePreview()
+            updatedConversation.latestMessagePreview = updatedConversation.getLatestMessagePreview(isReversed: true)
             conversations.remove(at: existingIndex)
             conversations.insert(updatedConversation, at: existingIndex)
         }
