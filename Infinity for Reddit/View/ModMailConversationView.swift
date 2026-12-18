@@ -17,8 +17,7 @@ struct ModMailConversationView: View {
     
     @StateObject var modMailConversationViewModel: ModMailConversationViewModel
     
-    @State private var messageText: String = ""
-    @State private var sendMessageTask: Task<Void, Never>?
+    //@State private var sendMessageTask: Task<Void, Never>?
     @State private var navigationBarMenuKey: UUID?
     @FocusState private var focusedField: FieldType?
     
@@ -132,7 +131,7 @@ struct ModMailConversationView: View {
                             HStack(spacing: 12) {
                                 CustomTextField(
                                     "Type a message...",
-                                    text: $messageText,
+                                    text: $modMailConversationViewModel.messageText,
                                     showBackground: false,
                                     fieldType: .message,
                                     focusedField: $focusedField
@@ -140,16 +139,22 @@ struct ModMailConversationView: View {
                                 .submitLabel(.send)
                                 .lineLimit(3)
                                 .onSubmit {
-                                    sendMessage()
+                                    modMailConversationViewModel.sendMessage()
                                 }
                                 
-                                Button(action: {
-                                    sendMessage()
-                                }) {
-                                    SwiftUI.Image(systemName: "paperplane.fill")
-                                        .foregroundColor(Color(hex: messageText.isEmpty ? customThemeViewModel.currentCustomTheme.secondaryTextColor : customThemeViewModel.currentCustomTheme.colorPrimaryLightTheme))
+                                ZStack {
+                                    Button(action: {
+                                        modMailConversationViewModel.sendMessage()
+                                    }) {
+                                        SwiftUI.Image(systemName: "paperplane.fill")
+                                            .foregroundColor(Color(hex: modMailConversationViewModel.messageText.isEmpty ? customThemeViewModel.currentCustomTheme.secondaryTextColor : customThemeViewModel.currentCustomTheme.colorPrimaryLightTheme))
+                                    }
+                                    .disabled(modMailConversationViewModel.messageText.isEmpty || modMailConversationViewModel.sendMessageTask != nil)
+                                    .opacity(modMailConversationViewModel.sendMessageTask == nil ? 1 : 0)
+                                    
+                                    ProgressIndicator()
+                                        .opacity(modMailConversationViewModel.sendMessageTask == nil ? 0 : 1)
                                 }
-                                .disabled(messageText.isEmpty || sendMessageTask != nil)
                             }
                             .padding(12)
                             .background(Color(hex: customThemeViewModel.currentCustomTheme.filledCardViewBackgroundColor))
@@ -222,38 +227,34 @@ struct ModMailConversationView: View {
                 navigationManager.append(AppNavigation.subredditDetails(subredditName: subredditName))
             })
         }
+        menuItems.append(NavigationBarMenuItem(title: "Refresh") {
+            modMailConversationViewModel.refreshModMailConversation()
+        })
         navigationBarMenuKey = navigationBarMenuManager.push(menuItems)
     }
     
-    private func sendMessage() {
-        guard sendMessageTask == nil else {
-            snackbarManager.showSnackbar(.info("A message is being sent"))
-            return
-        }
-        
-        let messageToSend = messageText
-        let subredditName = modMailConversationViewModel.conversation?.owner.displayName ?? ""
-        let selectedReplyAsOption = modMailConversationViewModel.selectedReplyAsOption
-        let authorName = selectedReplyAsOption.getAuthorName(
-            subredditName: subredditName
-        )
-        sendMessageTask = Task {
-            if await modMailConversationViewModel.sendMessage(
-                message: messageToSend,
-                authorName: authorName,
-                isAuthorHidden: selectedReplyAsOption.isAuthorHidden,
-                isInternal: selectedReplyAsOption.isInternal
-            ) {
-                modMailConversationViewModel.refreshModMailConversation()
-            }
-            
-//            if let detail {
-//                modMailShareableViewModel.updatedConversationDetail = detail
-//                self.messageText = ""
-//            }
-            self.sendMessageTask = nil
-        }
-    }
+//    private func sendMessage() {
+//        guard sendMessageTask == nil else {
+//            snackbarManager.showSnackbar(.info("A message is being sent"))
+//            return
+//        }
+//        
+////        let messageToSend = messageText
+////        let subredditName = modMailConversationViewModel.conversation?.owner.displayName ?? ""
+////        let selectedReplyAsOption = modMailConversationViewModel.selectedReplyAsOption
+////        let authorName = selectedReplyAsOption.getAuthorName(
+////            subredditName: subredditName
+////        )
+//        sendMessageTask = Task {
+//            await modMailConversationViewModel.sendMessage()
+//            
+////            if let detail {
+////                modMailShareableViewModel.updatedConversationDetail = detail
+////                self.messageText = ""
+////            }
+//            self.sendMessageTask = nil
+//        }
+//    }
     
     private enum FieldType: Hashable {
         case message

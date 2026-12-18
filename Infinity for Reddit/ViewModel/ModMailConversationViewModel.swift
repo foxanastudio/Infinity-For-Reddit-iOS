@@ -12,13 +12,16 @@ class ModMailConversationViewModel: ObservableObject {
     @Published var conversation: ModMailConversation?
     //@Published var modMailConversationDetail: ModMailConversationDetail?
     //@Published var modMailConversationDisplayMessages: [ModMailConversationDisplayMessage]?
+    @Published var messageText: String = ""
     @Published var modMailAuthor: ModMailAuthor?
     @Published var loadConversationFlag: Bool = false
     @Published var isLoading: Bool = false
     @Published var error: Error?
     @Published var sendMessageError: Error?
     @Published var listScrollTarget: String?
-    @Published private var userSelectedReplyAsOption: ModMailReplyAsOption?
+    @Published var sendMessageTask: Task<Void, Never>?
+    
+    private var userSelectedReplyAsOption: ModMailReplyAsOption?
 
     private let conversationId: String?
     private let modMailConversationRepository: ModMailConversationRepositoryProtocol
@@ -98,53 +101,69 @@ class ModMailConversationViewModel: ObservableObject {
         self.isLoading = false
     }
     
-    func sendMessage(message: String, authorName: String, isAuthorHidden: Bool, isInternal: Bool) async -> Bool {
+    func sendMessage() {
         guard let conversation else {
-            return false
+            return
+        }
+        
+        guard sendMessageTask == nil else {
+            return
+        }
+        
+        guard let subredditName = conversation.owner.displayName else {
+            return
         }
         
         sendMessageError = nil
-        do {
-            //let previousMessageCount = modMailConversationDetail?.orderedMessages.count ?? 0
-            try await modMailConversationRepository.sendMessage(
-                message: message,
-                conversationId: conversation.id,
-                isAuthorHidden: isAuthorHidden,
-                isInternal: isInternal
-            )
-            
-            // Need refresh
+        
+        sendMessageTask = Task {
+            do {
+                //let previousMessageCount = modMailConversationDetail?.orderedMessages.count ?? 0
+                
+                let selectedReplyAsOption = selectedReplyAsOption
+                let authorName = selectedReplyAsOption.getAuthorName(
+                    subredditName: subredditName
+                )
+                
+                try await modMailConversationRepository.sendMessage(
+                    message: messageText,
+                    conversationId: conversation.id,
+                    isAuthorHidden: selectedReplyAsOption.isAuthorHidden,
+                    isInternal: selectedReplyAsOption.isInternal
+                )
+                
+                refreshModMailConversation()
 
-//            let sentMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
-//            let latestMessage = modMailConversationDetail.orderedMessages.last
-//            let latestBody = latestMessage?.displayBody.trimmingCharacters(in: .whitespacesAndNewlines)
-//            let shouldAppendMessage = modMailConversationDetail.orderedMessages.count <= previousMessageCount || latestBody != sentMessage
-//            let messageToScrollTo = shouldAppendMessage ? modMailConversationDetail.appendMessage(
-//                body: message,
-//                authorName: authorName,
-//                isInternal: isInternal,
-//                isAuthorHidden: isAuthorHidden
-//            ) : latestMessage
-//
-//            modMailConversationDetail.refreshConversationMetadata()
-//
-//            self.modMailConversationDetail = modMailConversationDetail
-//            self.conversation = modMailConversationDetail.conversation
-//            extractMessages()
-//            
-//            Task { @MainActor in
-//                await Task.yield()
-//                self.listScrollTarget = messageToScrollTo?.id
-//            }
-//            
-//            return modMailConversationDetail
-            return true
-        } catch {
-            self.sendMessageError = error
+    //            let sentMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
+    //            let latestMessage = modMailConversationDetail.orderedMessages.last
+    //            let latestBody = latestMessage?.displayBody.trimmingCharacters(in: .whitespacesAndNewlines)
+    //            let shouldAppendMessage = modMailConversationDetail.orderedMessages.count <= previousMessageCount || latestBody != sentMessage
+    //            let messageToScrollTo = shouldAppendMessage ? modMailConversationDetail.appendMessage(
+    //                body: message,
+    //                authorName: authorName,
+    //                isInternal: isInternal,
+    //                isAuthorHidden: isAuthorHidden
+    //            ) : latestMessage
+    //
+    //            modMailConversationDetail.refreshConversationMetadata()
+    //
+    //            self.modMailConversationDetail = modMailConversationDetail
+    //            self.conversation = modMailConversationDetail.conversation
+    //            extractMessages()
+    //
+    //            Task { @MainActor in
+    //                await Task.yield()
+    //                self.listScrollTarget = messageToScrollTo?.id
+    //            }
+    //
+    //            return modMailConversationDetail
+            } catch {
+                self.sendMessageError = error
+                
+                printInDebugOnly("Error sending message: \(error)")
+            }
             
-            printInDebugOnly("Error sending message: \(error)")
-            
-            return false
+            sendMessageTask = nil
         }
     }
     
