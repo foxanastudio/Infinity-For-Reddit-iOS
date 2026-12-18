@@ -52,7 +52,7 @@ extension String {
         return components.string ?? self
     }
     
-    func toEpochMilliForModMail() -> Int64 {
+    func toEpochSecondsForModMail() -> Int64 {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.calendar = Calendar(identifier: .gregorian)
@@ -62,14 +62,14 @@ extension String {
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ"
         
         if let date = formatter.date(from: self) {
-            return Int64(date.timeIntervalSince1970 * 1000)
+            return Int64(date.timeIntervalSince1970)
         }
         
         // Second format: yyyy-MM-dd'T'HH:mm:ss.SSSSSSxxx
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSXXX"
         
         if let date = formatter.date(from: self) {
-            return Int64(date.timeIntervalSince1970 * 1000)
+            return Int64(date.timeIntervalSince1970)
         }
         
         return 0

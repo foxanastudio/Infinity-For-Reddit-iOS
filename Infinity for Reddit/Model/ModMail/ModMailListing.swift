@@ -124,7 +124,7 @@ public class ModMailConversation: NSObject, Identifiable {
         authors = json["authors"].arrayValue.compactMap { try? ModMailAuthor(fromJson: $0) }
         objIds = json["objIds"].arrayValue.compactMap { try? ModMailObjectId(fromJson: $0) }
         lastUpdated = json["lastUpdated"].stringValue
-        lastUpdatedUtc = lastUpdated.toEpochMilliForModMail()
+        lastUpdatedUtc = lastUpdated.toEpochSecondsForModMail()
         isAuto = json["isAuto"].boolValue
         legacyFirstMessageId = json["legacyFirstMessageId"].stringValue
         isRepliable = json["isRepliable"].boolValue
@@ -340,7 +340,7 @@ public class ModMailMessage: NSObject, ModMailItem {
         body = json["body"].stringValue
         bodyMarkdown = json["bodyMarkdown"].stringValue
         date = json["date"].stringValue
-        dateUtc = date.toEpochMilliForModMail()
+        dateUtc = date.toEpochSecondsForModMail()
         isInternal = json["isInternal"].boolValue
         author = try ModMailAuthor(fromJson: json["author"])
     }
@@ -386,7 +386,7 @@ public class ModMailAction: NSObject, ModMailItem {
         
         author = try ModMailAuthor(fromJson: json["author"])
         
-        dateUTC = date.toEpochMilliForModMail()
+        dateUTC = date.toEpochSecondsForModMail()
     }
 
     enum CodingKeys: String, CodingKey {

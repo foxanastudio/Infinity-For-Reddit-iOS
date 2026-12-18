@@ -14,6 +14,7 @@ struct ModMailConversationOptionsSheet: View {
     
     let onToggleArchive: () -> Void
     let onToggleHighlight: () -> Void
+    let onToggleRead: () -> Void
     
     var body: some View {
         SheetRootView {
@@ -28,6 +29,11 @@ struct ModMailConversationOptionsSheet: View {
                     
                     IconTextButton(startIconUrl: conversation.isHighlighted ? "star.slash" : "star", text: conversation.isHighlighted ? "Unhighlight" : "Highlight") {
                         onToggleHighlight()
+                        dismiss()
+                    }
+                    
+                    IconTextButton(startIconUrl: conversation.isRead ? "eye.slash" : "eye", text: conversation.isRead ? "Unread" : "Read") {
+                        onToggleRead()
                         dismiss()
                     }
                 }

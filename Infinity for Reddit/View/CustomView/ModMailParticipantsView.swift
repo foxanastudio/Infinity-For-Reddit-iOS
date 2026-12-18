@@ -39,14 +39,6 @@ struct ModMailParticipantsView: View {
                         .username()
                 }
             }
-            
-            if messageCount > 1 {
-                Text("\(messageCount)")
-                    .secondaryText()
-                    .lineLimit(1)
-                    .fixedSize()
-                    .padding(.leading, 8)
-            }
         }
     }
 }

@@ -67,25 +67,25 @@ struct ModMailListingView: View {
                         )
                         .limitedWidth()
                         .listPlainItemNoInsets()
-                        .swipeActions(edge: .trailing) {
+                        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button {
                                 modMailListingViewModel.toggleArchiveConversation(conversation)
                             } label: {
-                                Label(conversation.isArchived ? "Unarchive" : "Archive", systemImage: "archivebox.fill")
+                                Label(conversation.isArchived ? "Unarchive" : "Archive", systemImage: conversation.isArchived ? "arrow.up.bin" : "archivebox")
                             }
                             .tint(Color(hex: customThemeViewModel.currentCustomTheme.archivedTint))
                             
                             Button {
                                 modMailListingViewModel.toggleHighlightConversation(conversation)
                             } label: {
-                                Label(conversation.isHighlighted ? "Unhighlight" : "Highlight", systemImage: "trash")
+                                Label(conversation.isHighlighted ? "Unhighlight" : "Highlight", systemImage: conversation.isHighlighted ? "star.slash" : "star")
                             }
                             .tint(.yellow)
                             
                             Button {
                                 modMailListingViewModel.toggleReadConversation(conversation)
                             } label: {
-                                Label(conversation.isRead ? "Unread" : "Read", systemImage: "eye.slash")
+                                Label(conversation.isRead ? "Unread" : "Read", systemImage: conversation.isRead ? "eye.slash" : "eye")
                             }
                             .tint(.blue)
                         }
@@ -151,6 +151,9 @@ struct ModMailListingView: View {
                     },
                     onToggleHighlight: {
                         modMailListingViewModel.toggleHighlightConversation(conversationForOptionsSheet)
+                    },
+                    onToggleRead: {
+                        modMailListingViewModel.toggleReadConversation(conversationForOptionsSheet)
                     }
                 )
             }
@@ -220,17 +223,25 @@ struct ModMailConversationItemView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         
                         Spacer()
+                            .frame(width: 16)
                         
-                        HStack(spacing: 4) {
+                        HStack(spacing: 8) {
                             if isHighlighted {
                                 SwiftUI.Image(systemName: "star.fill")
-                                    .customFont(fontSize: .f13)
-                                    .stickiedTag()
+                                    .font(.system(size: 12))
+                                    .foregroundColor(Color(hex: customThemeViewModel.currentCustomTheme.colorPrimaryLightTheme))
                             }
                             
                             TimeText(timeUTCInSeconds: conversation.lastUpdatedUtc, forceShowElapsedTime: true)
                                 .primaryText()
+                            
+                            if !conversation.isRead && !hasMarkedAllAsRead {
+                                Circle()
+                                    .frame(width: 10, height: 10)
+                                    .foregroundStyle(Color(hex: customThemeViewModel.currentCustomTheme.colorAccent))
+                            }
                         }
+                        .fixedSize(horizontal: true, vertical: false)
                     }
                     
                     RowText("r/\(conversation.owner.displayName ?? "-")")
@@ -245,7 +256,6 @@ struct ModMailConversationItemView: View {
                 }
                 .contentShape(Rectangle())
                 .padding(16)
-                .background(!conversation.isRead && !hasMarkedAllAsRead ? Color(hex: customThemeViewModel.currentCustomTheme.unreadMessageBackgroundColor) : .clear)
             }
             
             CustomDivider()
