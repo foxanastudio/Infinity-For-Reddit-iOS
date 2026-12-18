@@ -74,22 +74,22 @@ enum ModMailState: String, CaseIterable {
         }
     }
     
-    func contains(_ conversation: ModMailConversation) -> Bool {
-        switch self {
-        case .all:
-            return conversation.isInternal != true && !conversation.isArchived
-        case .new:
-            return conversation.isInternal != true && conversation.isAuto != true && conversation.state == 0
-        case .inProgress:
-            return conversation.isInternal != true && conversation.state == 1
-        case .highlighted:
-            return conversation.isHighlighted == true
-        case .mod:
-            return conversation.isInternal == true
-        case .archived:
-            return conversation.isArchived
-        case .appeals, .joinRequests, .filtered, .notifications, .admin:
-            return false
-        }
-    }
+//    func contains(_ conversation: ModMailConversation) -> Bool {
+//        switch self {
+//        case .all:
+//            return conversation.isInternal != true && !conversation.isArchived
+//        case .new:
+//            return conversation.isInternal != true && conversation.isAuto != true && conversation.state == 0
+//        case .inProgress:
+//            return conversation.isInternal != true && conversation.state == 1
+//        case .highlighted:
+//            return conversation.isHighlighted == true
+//        case .mod:
+//            return conversation.isInternal == true
+//        case .archived:
+//            return conversation.isArchived
+//        case .appeals, .joinRequests, .filtered, .notifications, .admin:
+//            return false
+//        }
+//    }
 }

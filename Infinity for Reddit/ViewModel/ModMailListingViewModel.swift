@@ -209,13 +209,14 @@ public class ModMailListingViewModel: ObservableObject {
             do {
                 try await modMailListingRepository.toggleArchiveConversation(conversation)
                 
-                conversation.state = conversation.isArchived ? 1 : 2
-                if modMailState.contains(conversation) {
-                    conversations[id: conversation.id] = conversation
-                } else {
-                    conversationIds.remove(conversation.id)
-                    conversations.remove(id: conversation.id)
-                }
+                conversation.isArchived.toggle()
+                conversations[id: conversation.id] = conversation
+//                if modMailState.contains(conversation) {
+//                    conversations[id: conversation.id] = conversation
+//                } else {
+//                    conversationIds.remove(conversation.id)
+//                    conversations.remove(id: conversation.id)
+//                }
             } catch {
                 self.error = error
             }
@@ -228,12 +229,13 @@ public class ModMailListingViewModel: ObservableObject {
                 try await modMailListingRepository.toggleHighlightConversation(conversation)
                 
                 conversation.isHighlighted.toggle()
-                if modMailState == .highlighted && !conversation.isHighlighted {
-                    conversationIds.remove(conversation.id)
-                    conversations.remove(id: conversation.id)
-                } else {
-                    conversations[id: conversation.id] = conversation
-                }
+                conversations[id: conversation.id] = conversation
+//                if modMailState == .highlighted && !conversation.isHighlighted {
+//                    conversationIds.remove(conversation.id)
+//                    conversations.remove(id: conversation.id)
+//                } else {
+//                    conversations[id: conversation.id] = conversation
+//                }
             } catch {
                 self.error = error
             }
@@ -267,25 +269,27 @@ public class ModMailListingViewModel: ObservableObject {
 //            return
 //        }
         
-        let existingIndex = conversations.firstIndex(where: { $0.id == updatedConversation.id})
+        //let existingIndex = conversations.firstIndex(where: { $0.id == updatedConversation.id})
         
-        guard existingIndex != nil || modMailState.contains(updatedConversation) else {
-            return
-        }
+//        guard existingIndex != nil || modMailState.contains(updatedConversation) else {
+//            return
+//        }
         
         //messages.merge(conversation.messages) { _, new in new }
         
-        if let existingIndex {
+        if let existingIndex = conversations.firstIndex(where: { $0.id == updatedConversation.id}) {
+            updatedConversation.latestMessagePreview = updatedConversation.getLatestMessagePreview()
             conversations.remove(at: existingIndex)
+            conversations.insert(updatedConversation, at: existingIndex)
         }
         
         //updatedConversation.lastUnread = nil
         //updatedConversation.latestMessagePreview = getLatestMessagePreview(for: updatedConversation)
-        conversationIds.insert(updatedConversation.id)
-        if let existingIndex {
-            conversations.insert(updatedConversation, at: existingIndex)
-        } else {
-            conversations.insert(updatedConversation, at: 0)
-        }
+        //conversationIds.insert(updatedConversation.id)
+//        if let existingIndex {
+//            conversations.insert(updatedConversation, at: existingIndex)
+//        } else {
+//            conversations.insert(updatedConversation, at: 0)
+//        }
     }
 }

@@ -213,9 +213,6 @@ public class ModMailConversation: NSObject, Identifiable {
             }
         }
 
-        conversation.isArchived = conversation.state == 2
-        conversation.isRead = conversation.lastUnread == nil
-
         return conversation
     }
     

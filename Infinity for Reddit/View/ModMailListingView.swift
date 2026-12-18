@@ -67,7 +67,7 @@ struct ModMailListingView: View {
                         )
                         .limitedWidth()
                         .listPlainItemNoInsets()
-                        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                        .swipeActions(edge: .trailing) {
                             Button {
                                 modMailListingViewModel.toggleArchiveConversation(conversation)
                             } label: {
@@ -83,9 +83,9 @@ struct ModMailListingView: View {
                             .tint(.yellow)
                             
                             Button {
-                                
+                                modMailListingViewModel.toggleReadConversation(conversation)
                             } label: {
-                                Label("Read", systemImage: "eye.slash")
+                                Label(conversation.isRead ? "Unread" : "Read", systemImage: "eye.slash")
                             }
                             .tint(.blue)
                         }

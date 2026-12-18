@@ -57,11 +57,11 @@ class ModMailConversationViewModel: ObservableObject {
     }
 
     var navigationBarTitle: String {
-        if !participantUsername.isEmpty {
-            return participantUsername
-        }
         if let subredditName = conversation?.participantSubredditName {
             return "r/\(subredditName)"
+        }
+        if !participantUsername.isEmpty {
+            return participantUsername
         }
         return "Conversation"
     }
@@ -87,6 +87,7 @@ class ModMailConversationViewModel: ObservableObject {
             //self.modMailConversationDetail = modMailConversationDetail
             //extractMessages()
             //self.conversation = modMailConversationDetail.conversation
+            conversation.modMailItems = conversation.modMailItems.reversed()
             conversation.isUpdated = true
             self.conversation = conversation
             if let author {
