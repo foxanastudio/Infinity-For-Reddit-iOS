@@ -144,7 +144,9 @@ public class PostDetailsViewModel: ObservableObject {
                     await restoreFromCache(cache)
                 } else {
                     await MainActor.run {
-                        self.post = post
+                        withAnimation {
+                            self.post = post
+                        }
                     }
                     await fetchPostAndComments(isRefreshWithContinuation: refreshPostAndCommentsContinuation != nil)
                 }
@@ -162,8 +164,10 @@ public class PostDetailsViewModel: ObservableObject {
     
     @MainActor
     private func restoreFromCache(_ cache: PostDetailsCommentsCache) {
-        self.post = cache.post
-        self.visibleComments = cache.visibleComments
+        withAnimation {
+            self.post = cache.post
+            self.visibleComments = cache.visibleComments
+        }
         self.allComments = cache.allComments
         self.commentMore = cache.commentMore
         self.commentFilter = cache.commentFilter
@@ -266,7 +270,9 @@ public class PostDetailsViewModel: ObservableObject {
                         self.showSensitiveContentWarningTrigger = true
                     }
                     
-                    self.post = post
+                    withAnimation {
+                        self.post = post
+                    }
                 }
             }
             

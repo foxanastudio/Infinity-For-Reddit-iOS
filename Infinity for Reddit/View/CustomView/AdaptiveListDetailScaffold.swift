@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct AdaptiveListDetailScaffold<
-    Item: Hashable,
+    Item: Hashable & Identifiable,
     ListContent: View,
     DetailContent: View
 >: View {
@@ -48,6 +48,10 @@ struct AdaptiveListDetailScaffold<
         self.list = list
         self.detail = detail
     }
+    
+    private var detailAnimation: Animation {
+        .snappy(duration: 0.34, extraBounce: 0.04)
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -55,7 +59,7 @@ struct AdaptiveListDetailScaffold<
             let detailIsVisibleInCompactMode = !isExpanded && selection != nil
 
             let layout: AnyLayout = isExpanded
-                ? AnyLayout(HStackLayout(spacing: 0))
+                ? AnyLayout(HStackLayout(spacing: 16))
                 : AnyLayout(ZStackLayout(alignment: .leading))
 
             layout {
@@ -63,8 +67,10 @@ struct AdaptiveListDetailScaffold<
                     //.frame(width: isExpanded ? listWidth : nil)
                     //.frame(maxWidth: isExpanded ? nil : .infinity, maxHeight: .infinity)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .opacity(isExpanded || selection == nil ? 1 : 0)
-                    .allowsHitTesting(isExpanded || selection == nil)
+                    .offset(x: detailIsVisibleInCompactMode ? -48 : 0)
+                    .scaleEffect(detailIsVisibleInCompactMode ? 0.97 : 1.0, anchor: .center)
+                    .opacity(!detailIsVisibleInCompactMode ? 1 : 0)
+                    .allowsHitTesting(!detailIsVisibleInCompactMode)
                     .accessibilityHidden(detailIsVisibleInCompactMode)
 
                 Group {
@@ -73,24 +79,31 @@ struct AdaptiveListDetailScaffold<
                             selection,
                             !isExpanded,
                             {
-                                self.selection = nil
+                                withAnimation {
+                                    self.selection = nil
+                                }
                             }
                         )
+                        .id(selection.id)
+                        .transition(.asymmetric(
+                            insertion: .opacity,
+                            removal: .opacity
+                        ))
                     } else if isExpanded {
                         ContentUnavailableView(
                             "No Selection",
                             systemImage: "doc.text",
                             description: Text("Select an item to view details.")
                         )
+                        .transition(.opacity)
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .offset(x: !isExpanded && selection == nil ? 320 : 0)
                 .opacity(isExpanded || selection != nil ? 1 : 0)
                 .allowsHitTesting(isExpanded || selection != nil)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .animation(.easeInOut(duration: 0.2), value: isExpanded)
-            .animation(.easeInOut(duration: 0.25), value: selection)
             .navigationBarBackButtonHidden(detailIsVisibleInCompactMode)
             .toolbar {
                 if detailIsVisibleInCompactMode {
@@ -104,6 +117,8 @@ struct AdaptiveListDetailScaffold<
                     }
                 }
             }
+            .animation(detailAnimation, value: selection?.id)
+            .animation(detailAnimation, value: isExpanded)
 //            .background {
 //                PopGestureInterceptor {
 //                    if isExpanded || selection == nil {

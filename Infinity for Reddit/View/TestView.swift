@@ -29,6 +29,8 @@ struct TestView: View {
                         self.selectedPost = post
                     }
                 )
+                .themedNavigationBar()
+                .addTitleToInlineNavigationBar("Popular")
             },
             detail: { post, isCompact, onBack in
                 PostDetailsView(

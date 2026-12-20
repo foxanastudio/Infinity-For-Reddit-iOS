@@ -128,7 +128,9 @@ struct PostView: View {
         }
         
         if let onSelectPost {
-            onSelectPost(post, videoPlaybackTime)
+            withAnimation {
+                onSelectPost(post, videoPlaybackTime)
+            }
         } else {
             navigationManager.append(
                 AppNavigation.postDetails(
