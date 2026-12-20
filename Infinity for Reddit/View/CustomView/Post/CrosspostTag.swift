@@ -17,7 +17,7 @@ struct CrosspostTag: View {
             .crosspostTag()
             .applyIf(parentPost != nil) {
                 $0.onTapGesture {
-                    navigationManager.append(AppNavigation.postDetails(postDetailsInput: .post(parentPost!), videoPlaybackTime: 0))
+                    navigationManager.append(AppNavigation.postDetails(postDetailsInput: .post(parentPost!), videoPlaybackTime: 0, isInListDetailView: false))
                 }
             }
     }

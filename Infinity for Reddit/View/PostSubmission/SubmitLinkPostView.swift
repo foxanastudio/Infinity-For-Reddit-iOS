@@ -160,7 +160,12 @@ struct SubmitLinkPostView: View {
         .onChange(of: submitLinkPostViewModel.submittedPostId) { _, newValue in
             if let id = newValue {
                 snackbarManager.dismiss()
-                navigationManager.replaceCurrentScreen(AppNavigation.postDetailsWithId(postId: id))
+                navigationManager.replaceCurrentScreen(
+                    AppNavigation.postDetailsWithId(
+                        postId: id,
+                        isInListDetailView: false
+                    )
+                )
             }
         }
         .showErrorUsingSnackbar(submitLinkPostViewModel.$error)

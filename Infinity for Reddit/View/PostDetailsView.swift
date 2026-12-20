@@ -71,16 +71,19 @@ struct PostDetailsView: View {
     
     //private let isFromSubredditPostListing: Bool
     private let playbackTimeToSeekToInitially: Double
+    private let isInListDetailView: Bool
     private let thingModerationRepository: ThingModerationRepositoryProtocol
     
     init(
         postDetailsInput: PostDetailsInput,
         //isFromSubredditPostListing: Bool,
         isContinueThread: Bool = false,
-        videoPlaybackTime: Double = 0
+        videoPlaybackTime: Double = 0,
+        isInListDetailView: Bool
     ) {
         //self.isFromSubredditPostListing = isFromSubredditPostListing
         self.playbackTimeToSeekToInitially = videoPlaybackTime
+        self.isInListDetailView = isInListDetailView
         let thingModerationRepository = ThingModerationRepository()
         self.thingModerationRepository = thingModerationRepository
         
@@ -359,7 +362,8 @@ struct PostDetailsView: View {
                                                                         AppNavigation.postDetailsWithId(
                                                                             postId: postId,
                                                                             commentId: commentMore.parentFullname.substring(from: 3),
-                                                                            isContinueThread: true
+                                                                            isContinueThread: true,
+                                                                            isInListDetailView: false
                                                                         )
                                                                     )
                                                                 }
@@ -1068,7 +1072,7 @@ struct PostDetailsView: View {
     }
     
     private var needToSeparatePostAndComments: Bool {
-        guard let geometryProxy else {
+        guard !isInListDetailView, let geometryProxy else {
             return false
         }
         return geometryProxy.size.width > 500 && separatePostAndComments

@@ -61,6 +61,7 @@ struct PostListingAdaptiveView: View {
     private var onStopLazyMode: (() -> Void)?
     private var onScroll: (() -> Void)?
     private let isPresented: Bool
+    private let isInListDetailView: Bool
     private let onSelectPost: ((Post, Double) -> Void)?
     
     init(postListingMetadata: PostListingMetadata,
@@ -68,6 +69,7 @@ struct PostListingAdaptiveView: View {
          handleToolbarMenu: Bool = true,
          showFilterPostsOption: Bool = true,
          isPresented: Bool = true,
+         isInListDetailView: Bool,
          onSelectPost: @escaping (Post, Double) -> Void
     ) {
         self.postListingMetadata = postListingMetadata
@@ -77,6 +79,7 @@ struct PostListingAdaptiveView: View {
         self.handleToolbarMenu = handleToolbarMenu
         self.showFilterPostsOption = showFilterPostsOption
         self.isPresented = isPresented
+        self.isInListDetailView = isInListDetailView
         self.onSelectPost = onSelectPost
         
         _postListingViewModel = StateObject(
@@ -101,6 +104,7 @@ struct PostListingAdaptiveView: View {
          onStopLazyMode: (() -> Void)? = nil,
          onScroll: (() -> Void)? = nil,
          isPresented: Bool = true,
+         isInListDetailView: Bool,
          onSelectPost: @escaping (Post, Double) -> Void
     ) {
         self.isRootView = isRootView
@@ -115,6 +119,7 @@ struct PostListingAdaptiveView: View {
         self.onStopLazyMode = onStopLazyMode
         self.onScroll = onScroll
         self.isPresented = isPresented
+        self.isInListDetailView = isInListDetailView
         self.onSelectPost = onSelectPost
         
         _scrollProxy = State(initialValue: scrollProxy)
@@ -203,9 +208,7 @@ struct PostListingAdaptiveView: View {
                                     },
                                     onSelectPost: onSelectPost
                                 )
-                                .applyIf(onSelectPost == nil) {
-                                    $0.limitedWidth()
-                                }
+                                .limitedWidth(isInListDetailView: isInListDetailView)
                                 .id(ObjectIdentifier(post))
                                 .listPlainItemNoInsets()
                                 .onAppear {

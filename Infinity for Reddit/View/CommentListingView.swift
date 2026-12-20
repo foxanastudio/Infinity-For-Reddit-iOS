@@ -111,7 +111,11 @@ struct CommentListingView: View {
                             )
                             .onTapGesture {
                                 navigationManager.append(
-                                    AppNavigation.postDetailsWithId(postId: String(comment.linkId.dropFirst(3)), commentId: comment.id)
+                                    AppNavigation.postDetailsWithId(
+                                        postId: String(comment.linkId.dropFirst(3)),
+                                        commentId: comment.id,
+                                        isInListDetailView: false
+                                    )
                                 )
                             }
                         }

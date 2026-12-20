@@ -43,15 +43,20 @@ struct CustomNavigationStack<Content: View>: View {
                         .environmentObject(commentSubmissionShareableViewModel)
                         .environmentObject(postEditingShareableViewModel)
                         .navigationBarBackButtonHidden(true)
-                    case .postDetails(let postDetailsInput, let videoPlaybackTime):
-                        PostDetailsView(postDetailsInput: postDetailsInput, videoPlaybackTime: videoPlaybackTime)
-                            .environmentObject(navigationManager)
-                            .environmentObject(commentSubmissionShareableViewModel)
-                            .environmentObject(postEditingShareableViewModel)
-                    case .postDetailsWithId(let postId, let commentId, let isContinueThread):
+                    case .postDetails(let postDetailsInput, let videoPlaybackTime, let isInListDetailView):
+                        PostDetailsView(
+                            postDetailsInput: postDetailsInput,
+                            videoPlaybackTime: videoPlaybackTime,
+                            isInListDetailView: isInListDetailView
+                        )
+                        .environmentObject(navigationManager)
+                        .environmentObject(commentSubmissionShareableViewModel)
+                        .environmentObject(postEditingShareableViewModel)
+                    case .postDetailsWithId(let postId, let commentId, let isContinueThread, let isInListDetailView):
                         PostDetailsView(
                             postDetailsInput: PostDetailsInput.postAndCommentId(postId: postId, commentId: commentId),
-                            isContinueThread: isContinueThread
+                            isContinueThread: isContinueThread,
+                            isInListDetailView: isInListDetailView
                         )
                         .environmentObject(navigationManager)
                         .environmentObject(commentSubmissionShareableViewModel)

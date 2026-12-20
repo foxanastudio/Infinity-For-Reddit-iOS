@@ -134,7 +134,8 @@ struct PostView: View {
                 AppNavigation.postDetails(
                     postDetailsInput: .post(post),
                     //isFromSubredditPostListing: isSubredditPostListing,
-                    videoPlaybackTime: videoPlaybackTime
+                    videoPlaybackTime: videoPlaybackTime,
+                    isInListDetailView: false
                 )
             )
         }

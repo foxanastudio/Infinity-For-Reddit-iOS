@@ -326,9 +326,13 @@ struct SnackbarErrorViewModifier<P: Publisher>: ViewModifier where P.Output == E
 }
 
 struct LimitedWidthViewModifier: ViewModifier {
+    let isInListDetailView: Bool
+    
     func body(content: Content) -> some View {
         content
-            .frame(maxWidth: 500)
-            .frame(maxWidth: .infinity, alignment: .center)
+            .applyIf (!isInListDetailView) {
+                $0.frame(maxWidth: 500)
+                    .frame(maxWidth: .infinity, alignment: .center)
+            }
     }
 }

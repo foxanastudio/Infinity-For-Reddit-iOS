@@ -378,7 +378,7 @@ extension View {
         self.modifier(SnackbarErrorViewModifier(errorPublisher: errorPublisher, showTaskCancelledError: showTaskCancelledError))
     }
     
-    func limitedWidth() -> some View {
-        self.modifier(LimitedWidthViewModifier())
+    func limitedWidth(isInListDetailView: Bool = false) -> some View {
+        self.modifier(LimitedWidthViewModifier(isInListDetailView: isInListDetailView))
     }
 }

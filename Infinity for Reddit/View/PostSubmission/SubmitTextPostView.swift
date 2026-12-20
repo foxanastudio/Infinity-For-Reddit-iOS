@@ -228,7 +228,12 @@ struct SubmitTextPostView: View {
         .onChange(of: submitTextPostViewModel.submittedPostId) { _, newValue in
             if let id = newValue {
                 snackbarManager.dismiss()
-                navigationManager.replaceCurrentScreen(AppNavigation.postDetailsWithId(postId: id))
+                navigationManager.replaceCurrentScreen(
+                    AppNavigation.postDetailsWithId(
+                        postId: id,
+                        isInListDetailView: false
+                    )
+                )
             }
         }
         .showErrorUsingSnackbar(submitTextPostViewModel.$error)

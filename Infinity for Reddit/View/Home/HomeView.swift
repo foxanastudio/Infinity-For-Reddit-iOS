@@ -396,7 +396,8 @@ struct HomeView: View {
                     AppNavigation.postDetails(
                         postDetailsInput: .postAndCommentId(
                             postId: postId, commentId: commentId.isEmpty ? nil : commentId),
-                        videoPlaybackTime: 0
+                        videoPlaybackTime: 0,
+                        isInListDetailView: false
                     )
                 )
             }

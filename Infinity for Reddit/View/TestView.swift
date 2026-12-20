@@ -23,6 +23,7 @@ struct TestView: View {
                         queries: nil,
                         params: nil
                     ),
+                    isInListDetailView: true,
                     onSelectPost: { post, videoPlaybackTime in
                         self.videoPlaybackTime = videoPlaybackTime
                         self.selectedPost = post
@@ -32,7 +33,8 @@ struct TestView: View {
             detail: { post, isCompact, onBack in
                 PostDetailsView(
                     postDetailsInput: .post(post),
-                    videoPlaybackTime: videoPlaybackTime
+                    videoPlaybackTime: videoPlaybackTime,
+                    isInListDetailView: true
                 )
             }
         )

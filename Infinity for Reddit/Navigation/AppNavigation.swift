@@ -7,8 +7,8 @@
 
 enum AppNavigation: Hashable {
     case frontPage
-    case postDetails(postDetailsInput: PostDetailsInput, videoPlaybackTime: Double = 0)
-    case postDetailsWithId(postId: String, commentId: String? = nil, isContinueThread: Bool = false)
+    case postDetails(postDetailsInput: PostDetailsInput, videoPlaybackTime: Double = 0, isInListDetailView: Bool)
+    case postDetailsWithId(postId: String, commentId: String? = nil, isContinueThread: Bool = false, isInListDetailView: Bool)
     case subredditDetails(subredditName: String)
     case userDetails(username: String)
     case search(searchInSubreddit: SubredditData? = nil)
