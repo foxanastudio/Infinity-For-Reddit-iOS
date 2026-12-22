@@ -36,13 +36,22 @@ struct InboxView: View {
                 
                 ZStack {
                     Group {
-                        InboxListingView(messageWhere: MessageWhere.inbox, hasReadAllMessages: $hasReadAllMessages, isPresented: selectedOption == 0)
-                            .opacity(selectedOption == 0 ? 1 : 0)
-                            .allowsHitTesting(selectedOption == 0)
+                        InboxListingView(
+                            messageWhere: MessageWhere.inbox,
+                            hasReadAllMessages: $hasReadAllMessages,
+                            isPresented: selectedOption == 0,
+                            isInListDetailView: false
+                        )
+                        .opacity(selectedOption == 0 ? 1 : 0)
+                        .allowsHitTesting(selectedOption == 0)
                         
-                        InboxListingView(messageWhere: MessageWhere.messages, hasReadAllMessages: $hasReadAllMessages, isPresented: selectedOption == 1)
-                            .opacity(selectedOption == 1 ? 1 : 0)
-                            .allowsHitTesting(selectedOption == 1)
+                        InboxListingAdaptiveView(
+                            messageWhere: MessageWhere.messages,
+                            hasReadAllMessages: $hasReadAllMessages,
+                            isPresented: selectedOption == 1
+                        )
+                        .opacity(selectedOption == 1 ? 1 : 0)
+                        .allowsHitTesting(selectedOption == 1)
                     }
                 }
             }

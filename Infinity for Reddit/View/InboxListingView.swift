@@ -17,9 +17,17 @@ struct InboxListingView: View {
     
     @Binding private var hasReadAllMessages: Bool
     
-    let isPresented: Bool
+    private let isPresented: Bool
+    private let isInListDetailView: Bool
+    private let onSelectMessage: ((Inbox) -> Void)?
     
-    init(messageWhere: MessageWhere, hasReadAllMessages: Binding<Bool>, isPresented: Bool) {
+    init(
+        messageWhere: MessageWhere,
+        hasReadAllMessages: Binding<Bool>,
+        isPresented: Bool,
+        isInListDetailView: Bool,
+        onSelectMessage: ((Inbox) -> Void)? = nil
+    ) {
         self._hasReadAllMessages = hasReadAllMessages
         _inboxListingViewModel = StateObject(
             wrappedValue: InboxListingViewModel(
@@ -28,6 +36,8 @@ struct InboxListingView: View {
             )
         )
         self.isPresented = isPresented
+        self.isInListDetailView = isInListDetailView
+        self.onSelectMessage = onSelectMessage
     }
     
     var body: some View {
@@ -54,12 +64,17 @@ struct InboxListingView: View {
                     ForEach(inboxListingViewModel.inboxes, id: \.id) { inbox in
                         if inboxListingViewModel.messageWhere == .messages {
                             InboxMessageItemView(inbox: inbox, hasReadAllMessages: hasReadAllMessages) { inboxToMarkAsRead in
-                                navigationManager.append(AppNavigation.inboxConversation(inbox: inbox))
+                                if let onSelectMessage {
+                                    onSelectMessage(inbox)
+                                } else {
+                                    navigationManager.append(AppNavigation.inboxConversation(inbox: inbox))
+                                }
+                                
                                 if let inboxToMarkAsRead {
                                     inboxListingViewModel.markAsRead(inbox: inboxToMarkAsRead)
                                 }
                             }
-                            .limitedWidth()
+                            .limitedWidth(isInListDetailView: isInListDetailView)
                         } else {
                             InboxNotificationItemView(inbox: inbox, hasReadAllMessages: hasReadAllMessages) {
                                 navigationManager.openLink(inbox.context)
@@ -126,7 +141,7 @@ struct InboxListingView: View {
                     hasReadAllMessages = false
                     inboxListingViewModel.refreshInboxes()
                 }
-            ])
+            ], sectionName: isInListDetailView ? inboxListingViewModel.messageWhere.rawValue.capitalizedFirst : nil)
         } else {
             guard let navigationBarMenuKey else {
                 return
@@ -143,12 +158,12 @@ struct InboxListingView: View {
     }
 }
 
-struct LoadInboxTaskKey: Hashable {
+private struct LoadInboxTaskKey: Hashable {
     let loadInboxFlag: Bool
     let isPresented: Bool
 }
 
-struct InboxMessageItemView: View {
+private struct InboxMessageItemView: View {
     @EnvironmentObject var navigationManager: NavigationManager
     @EnvironmentObject private var customThemeViewModel: CustomThemeViewModel
     
@@ -230,7 +245,7 @@ struct InboxMessageItemView: View {
     }
 }
 
-struct InboxNotificationItemView: View {
+private struct InboxNotificationItemView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     @EnvironmentObject private var customThemeViewModel: CustomThemeViewModel
     

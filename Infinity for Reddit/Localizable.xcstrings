@@ -282,6 +282,9 @@
     "No conversation" : {
 
     },
+    "No Conversation Selected" : {
+
+    },
     "No custom feeds" : {
 
     },
@@ -412,6 +415,9 @@
 
     },
     "Search in" : {
+
+    },
+    "Select a conversation from the list to view its details." : {
 
     },
     "Select a post from the list to view its comments." : {

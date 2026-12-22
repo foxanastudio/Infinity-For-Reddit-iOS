@@ -95,7 +95,7 @@ struct CustomNavigationStack<Content: View>: View {
                             .environmentObject(commentSubmissionShareableViewModel)
                             .environmentObject(postEditingShareableViewModel)
                     case .inboxConversation(let inbox):
-                        InboxConversationView(inbox: inbox)
+                        InboxConversationView(inbox: inbox, isInListDetailView: false)
                             .environmentObject(navigationManager)
                     case .modMailConversation(let conversation):
                         ModMailConversationView(conversation: conversation)

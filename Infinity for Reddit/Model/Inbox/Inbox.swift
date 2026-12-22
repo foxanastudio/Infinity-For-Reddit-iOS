@@ -8,7 +8,7 @@
 import Foundation
 import SwiftyJSON
 
-public class Inbox: NSObject {
+public class Inbox: NSObject, Identifiable {
     
     var kind: String
     
