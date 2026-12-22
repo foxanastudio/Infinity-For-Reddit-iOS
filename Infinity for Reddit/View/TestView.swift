@@ -11,6 +11,8 @@ struct TestView: View {
     @EnvironmentObject private var customThemeViewModel: CustomThemeViewModel
     @State private var selectedPost: Post?
     @State private var videoPlaybackTime: Double = 0
+    @State private var handlePostListingNavigationBarMenu: Bool = true
+    @State private var pauseLazyModeExternalFlag: Bool = false
     
     var body: some View {
         AdaptiveListDetailScaffold(
@@ -23,6 +25,8 @@ struct TestView: View {
                         queries: nil,
                         params: nil
                     ),
+                    handleToolbarMenu: handlePostListingNavigationBarMenu,
+                    pauseLazyModeExternalFlag: pauseLazyModeExternalFlag,
                     isInListDetailView: true,
                     onSelectPost: { post, videoPlaybackTime in
                         self.videoPlaybackTime = videoPlaybackTime
@@ -40,5 +44,9 @@ struct TestView: View {
                 )
             }
         )
+        .onChange(of: selectedPost) { _, newValue in
+            handlePostListingNavigationBarMenu = newValue == nil
+            pauseLazyModeExternalFlag.toggle()
+        }
     }
 }

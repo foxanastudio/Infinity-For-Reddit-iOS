@@ -1242,7 +1242,7 @@ struct PostDetailsView: View {
             }
         ])
         
-        navigationBarMenuKey = navigationBarMenuManager.push(menuItems)
+        navigationBarMenuKey = navigationBarMenuManager.push(menuItems, sectionName: isInListDetailView ? "Post" : nil)
     }
     
     private func sendComment() {

@@ -15,8 +15,18 @@ struct NavigationBarMenu: View {
             EmptyView()
         } else {
             Menu {
-                ForEach(navigationBarMenuManager.items) { item in
-                    Button(item.title, action: item.action)
+                ForEach(Array(navigationBarMenuManager.itemDict), id: \.key) { key, value in
+                    if let sectionName = navigationBarMenuManager.sectionNameDict[key] {
+                        Section(sectionName) {
+                            ForEach(value) { item in
+                                Button(item.title, action: item.action)
+                            }
+                        }
+                    } else {
+                        ForEach(value) { item in
+                            Button(item.title, action: item.action)
+                        }
+                    }
                 }
             } label: {
                 if #available(iOS 26, *) {

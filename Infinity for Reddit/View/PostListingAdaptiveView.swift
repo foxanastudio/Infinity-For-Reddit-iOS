@@ -55,7 +55,6 @@ struct PostListingAdaptiveView: View {
     private var isSubredditPostListing: Bool = false
     private let handleToolbarMenu: Bool
     private let showFilterPostsOption: Bool
-    private var isRootView: Bool = true
     private var pauseLazyModeExternalFlag: Bool = false
     private var onStartLazyMode: (() -> Void)?
     private var onStopLazyMode: (() -> Void)?
@@ -96,7 +95,7 @@ struct PostListingAdaptiveView: View {
     
     init(postListingMetadata: PostListingMetadata,
          externalPostFilter: PostFilter? = nil,
-         isRootView: Bool = true,
+         handleToolbarMenu: Bool = false,
          showFilterPostsOption: Bool = true,
          scrollProxy: ScrollViewProxy? = nil,
          pauseLazyModeExternalFlag: Bool,
@@ -107,12 +106,11 @@ struct PostListingAdaptiveView: View {
          isInListDetailView: Bool,
          onSelectPost: @escaping (Post, Double) -> Void
     ) {
-        self.isRootView = isRootView
         self.postListingMetadata = postListingMetadata
         if case .subreddit = postListingMetadata.postListingType {
             isSubredditPostListing = true
         }
-        self.handleToolbarMenu = false
+        self.handleToolbarMenu = handleToolbarMenu
         self.showFilterPostsOption = showFilterPostsOption
         self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
         self.onStartLazyMode = onStartLazyMode
@@ -340,8 +338,8 @@ struct PostListingAdaptiveView: View {
                 }
             }
         }
-        .applyIf(handleToolbarMenu) {
-            $0.toolbar {
+        .toolbar {
+            if (handleToolbarMenu) {
                 NavigationBarMenu()
             }
         }
@@ -641,7 +639,7 @@ struct PostListingAdaptiveView: View {
                 })
             }
             
-            navigationBarMenuKey = navigationBarMenuManager.push(options)
+            navigationBarMenuKey = navigationBarMenuManager.push(options, sectionName: isInListDetailView ? "Post Listing" : nil)
         } else {
             guard let navigationBarMenuKey else {
                 return

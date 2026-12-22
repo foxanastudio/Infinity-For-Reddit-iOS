@@ -148,7 +148,6 @@ struct UserDetailsView: View {
                                 queries: nil,
                                 params: nil
                             ),
-                            isRootView: true,
                             pauseLazyModeExternalFlag: pauseLazyModeFlag,
                             onStartLazyMode: {
                                 if isUserInfoVisible {
