@@ -36,7 +36,7 @@ struct AdaptiveListDetailScaffold<
 
     init(
         selection: Binding<Item?>,
-        expandedWidth: CGFloat = 760,
+        expandedWidth: CGFloat = LayoutConstants.minimumWidthForSplitView,
         listWidth: CGFloat = 320,
         @ViewBuilder list: @escaping (Binding<Item?>) -> ListContent,
         @ViewBuilder detail: @escaping (

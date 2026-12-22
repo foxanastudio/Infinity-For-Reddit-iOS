@@ -69,7 +69,3 @@ func printInDebugOnly(_ items: Any...) {
     print(items)
     #endif
 }
-
-func isIpad() -> Bool {
-    return UIDevice.current.userInterfaceIdiom == .pad
-}

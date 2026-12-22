@@ -29,6 +29,7 @@ struct SubmitTextPostView: View {
     @State private var showPhotoPicker: Bool = false
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var showNoSubredditAlert: Bool = false
+    @State private var width: CGFloat = 0
     
     init() {
         _postSubmissionContextViewModel = StateObject(
@@ -45,64 +46,96 @@ struct SubmitTextPostView: View {
     var body: some View {
         RootView {
             VStack(spacing: 0) {
-                ZStack {
-                    VStack(spacing: 0) {
+                if width >= LayoutConstants.minimumWidthForSplitView {
+                    HStack(spacing: 0) {
                         ScrollView {
                             VStack(spacing: 0) {
-                                UserPicker {
-                                    submitTextPostViewModel.selectedAccount = $0
-                                }
-                                
-                                PostSubmissionSubredditChooserView(postSubmissionContextViewModel: postSubmissionContextViewModel) { subscribedSubredditData in
-                                    postSubmissionContextViewModel.selectedSubreddit = subscribedSubredditData
-                                } onShowNoSubredditAlert: {
-                                    showNoSubredditAlert = true
-                                }
-                                
-                                CustomDivider()
-                                
-                                PostSubmissionContextView(postSubmissionContextViewModel: postSubmissionContextViewModel)
-                                
-                                CustomDivider()
-                                
-                                CustomTextField(
-                                    "Title",
-                                    text: $submitTextPostViewModel.title,
-                                    keyboardType: .default,
-                                    showBorder: false,
-                                    fieldType: .title,
-                                    focusedField: $focusedField
+                                PostSubmissionMetadataView(
+                                    postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                    showBottomDivider: false,
+                                    onAccountSelected: {
+                                        submitTextPostViewModel.selectedAccount = $0
+                                    },
+                                    onShowNoSubredditAlert: {
+                                        showNoSubredditAlert = true
+                                    }
                                 )
-                                .lineLimit(1...5)
-                                .padding(.horizontal, 16)
-                                .padding(.top, 16)
-
-                                MarkdownTextField(
-                                    hint: "Content",
-                                    text: $submitTextPostViewModel.content,
-                                    selectedRange: $bodySelectedRange,
-                                    canFocus: $contentTextViewCanFocus,
-                                    minHeight: 300
-                                )
-                                .contentShape(Rectangle())
-                                .padding(16)
                             }
                         }
+                        .frame(maxWidth: .infinity)
                         
-                        Spacer()
-                            .frame(height: markdownToolbarHeight)
-                    }
-                    
-                    MarkdownToolbar(
-                        text: $submitTextPostViewModel.content,
-                        selectedRange: $bodySelectedRange,
-                        toolbarHeight: $markdownToolbarHeight,
-                        focusedField: $markdownToolbarFocusedField,
-                        enableImageUpload: true,
-                        onImageUpload: {
-                            showEmbeddedImagesSheet = true
+                        ZStack {
+                            VStack(spacing: 0) {
+                                ScrollView {
+                                    VStack(spacing: 0) {
+                                        ContentView(
+                                            title: $submitTextPostViewModel.title,
+                                            content: $submitTextPostViewModel.content,
+                                            bodySelectedRange: $bodySelectedRange,
+                                            contentTextViewCanFocus: $contentTextViewCanFocus,
+                                            focusedField: $focusedField
+                                        )
+                                    }
+                                }
+                                
+                                Spacer()
+                                    .frame(height: markdownToolbarHeight)
+                            }
+                            
+                            MarkdownToolbar(
+                                text: $submitTextPostViewModel.content,
+                                selectedRange: $bodySelectedRange,
+                                toolbarHeight: $markdownToolbarHeight,
+                                focusedField: $markdownToolbarFocusedField,
+                                enableImageUpload: true,
+                                onImageUpload: {
+                                    showEmbeddedImagesSheet = true
+                                }
+                            )
                         }
-                    )
+                        .frame(maxWidth: .infinity)
+                    }
+                } else {
+                    ZStack {
+                        VStack(spacing: 0) {
+                            ScrollView {
+                                VStack(spacing: 0) {
+                                    PostSubmissionMetadataView(
+                                        postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                        showBottomDivider: false,
+                                        onAccountSelected: {
+                                            submitTextPostViewModel.selectedAccount = $0
+                                        },
+                                        onShowNoSubredditAlert: {
+                                            showNoSubredditAlert = true
+                                        }
+                                    )
+                                    
+                                    ContentView(
+                                        title: $submitTextPostViewModel.title,
+                                        content: $submitTextPostViewModel.content,
+                                        bodySelectedRange: $bodySelectedRange,
+                                        contentTextViewCanFocus: $contentTextViewCanFocus,
+                                        focusedField: $focusedField
+                                    )
+                                }
+                            }
+                            
+                            Spacer()
+                                .frame(height: markdownToolbarHeight)
+                        }
+                        
+                        MarkdownToolbar(
+                            text: $submitTextPostViewModel.content,
+                            selectedRange: $bodySelectedRange,
+                            toolbarHeight: $markdownToolbarHeight,
+                            focusedField: $markdownToolbarFocusedField,
+                            enableImageUpload: true,
+                            onImageUpload: {
+                                showEmbeddedImagesSheet = true
+                            }
+                        )
+                    }
                 }
                 
                 KeyboardToolbar {
@@ -112,6 +145,18 @@ struct SubmitTextPostView: View {
                     UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
             }
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .onAppear {
+                            width = geo.size.width
+                            print(width)
+                        }
+                        .onChange(of: geo.size.width) { oldValue, newValue in
+                            width = newValue
+                        }
+                }
+            )
         }
         .frame(maxHeight: .infinity)
         .themedNavigationBar()
@@ -246,8 +291,40 @@ struct SubmitTextPostView: View {
             )
         )
     }
+}
+
+private struct ContentView: View {
+    @Binding var title: String
+    @Binding var content: String
+    @Binding var bodySelectedRange: NSRange
+    @Binding var contentTextViewCanFocus: Bool
+    let focusedField: FocusState<FieldType?>.Binding
     
-    private enum FieldType: Hashable {
-        case title
+    var body: some View {
+        CustomTextField(
+            "Title",
+            text: $title,
+            keyboardType: .default,
+            showBorder: false,
+            fieldType: .title,
+            focusedField: focusedField
+        )
+        .lineLimit(1...5)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+
+        MarkdownTextField(
+            hint: "Content",
+            text: $content,
+            selectedRange: $bodySelectedRange,
+            canFocus: $contentTextViewCanFocus,
+            minHeight: 300
+        )
+        .contentShape(Rectangle())
+        .padding(16)
     }
+}
+
+private enum FieldType: Hashable {
+    case title
 }
