@@ -58,7 +58,7 @@ struct SearchResultsView: View {
                             queries: ["q": searchResultsViewModel.query, "type": "link"],
                             params: nil
                         ),
-                        handleToolbarMenu: false,
+                        handleToolbarMenu: isIpad(),
                         isPresented: selectedTab == 0
                     )
                     .opacity(selectedTab == 0 ? 1 : 0)
@@ -85,7 +85,9 @@ struct SearchResultsView: View {
         .themedNavigationBar()
         .addTitleToInlineNavigationBar(searchResultsViewModel.query)
         .toolbar {
-            NavigationBarMenu()
+            if !isIpad() {
+                NavigationBarMenu()
+            }
         }
     }
 }

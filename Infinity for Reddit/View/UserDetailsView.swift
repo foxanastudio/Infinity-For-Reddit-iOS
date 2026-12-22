@@ -148,6 +148,7 @@ struct UserDetailsView: View {
                                 queries: nil,
                                 params: nil
                             ),
+                            handleToolbarMenu: isIpad(),
                             pauseLazyModeExternalFlag: pauseLazyModeFlag,
                             onStartLazyMode: {
                                 if isUserInfoVisible {
@@ -252,8 +253,10 @@ struct UserDetailsView: View {
                 }
             }
             
-            ToolbarItem(placement: .topBarTrailing) {
-                NavigationBarMenu()
+            if !isIpad() {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationBarMenu()
+                }
             }
         }
         .onAppear {

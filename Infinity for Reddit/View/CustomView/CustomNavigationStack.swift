@@ -32,12 +32,14 @@ struct CustomNavigationStack<Content: View>: View {
                     switch destination {
                     case .frontPage:
                         PostListingAdaptiveView(
-                            postListingMetadata: homeTabPostListingMetadata,
-                            handleToolbarMenu: false
+                            postListingMetadata: homeTabPostListingMetadata
                         )
-                        .setUpHomeTabViewChildNavigationBar(onLogin: {
-                            accountViewModel.startLogin()
-                        })
+                        .setUpHomeTabViewChildNavigationBar(
+                            setUpNavigationBarMenu: false,
+                            onLogin: {
+                                accountViewModel.startLogin()
+                            }
+                        )
                         .addTitleToInlineNavigationBar("Home")
                         .environmentObject(navigationManager)
                         .environmentObject(commentSubmissionShareableViewModel)

@@ -19,7 +19,6 @@ struct PostListingAdaptiveView: View {
     private let postListingMetadata: PostListingMetadata
     private let externalPostFilter: PostFilter?
     private var isSubredditPostListing: Bool = false
-    private let handleToolbarMenu: Bool
     private let showFilterPostsOption: Bool
     private let scrollProxy: ScrollViewProxy?
     private var onStartLazyMode: (() -> Void)?
@@ -38,7 +37,7 @@ struct PostListingAdaptiveView: View {
         if case .subreddit = postListingMetadata.postListingType {
             isSubredditPostListing = true
         }
-        self.handleToolbarMenu = handleToolbarMenu
+        self.handlePostListingNavigationBarMenu = handleToolbarMenu
         self.showFilterPostsOption = showFilterPostsOption
         self.isPresented = isPresented
         self.scrollProxy = nil
@@ -46,7 +45,7 @@ struct PostListingAdaptiveView: View {
     
     init(postListingMetadata: PostListingMetadata,
          externalPostFilter: PostFilter? = nil,
-         handleToolbarMenu: Bool = false,
+         handleToolbarMenu: Bool,
          showFilterPostsOption: Bool = true,
          scrollProxy: ScrollViewProxy? = nil,
          pauseLazyModeExternalFlag: Bool,
@@ -60,7 +59,7 @@ struct PostListingAdaptiveView: View {
         if case .subreddit = postListingMetadata.postListingType {
             isSubredditPostListing = true
         }
-        self.handleToolbarMenu = handleToolbarMenu
+        self.handlePostListingNavigationBarMenu = handleToolbarMenu
         self.showFilterPostsOption = showFilterPostsOption
         self.scrollProxy = scrollProxy
         self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
@@ -78,7 +77,7 @@ struct PostListingAdaptiveView: View {
                     PostListingView(
                         postListingMetadata: postListingMetadata,
                         externalPostFilter: externalPostFilter,
-                        handleToolbarMenu: handleToolbarMenu,
+                        handleToolbarMenu: handlePostListingNavigationBarMenu,
                         showFilterPostsOption: showFilterPostsOption,
                         scrollProxy: scrollProxy,
                         pauseLazyModeExternalFlag: pauseLazyModeExternalFlag,
@@ -118,7 +117,7 @@ struct PostListingAdaptiveView: View {
             PostListingView(
                 postListingMetadata: postListingMetadata,
                 externalPostFilter: externalPostFilter,
-                handleToolbarMenu: handleToolbarMenu,
+                handleToolbarMenu: handlePostListingNavigationBarMenu,
                 showFilterPostsOption: showFilterPostsOption,
                 scrollProxy: scrollProxy,
                 pauseLazyModeExternalFlag: pauseLazyModeExternalFlag,
@@ -126,7 +125,8 @@ struct PostListingAdaptiveView: View {
                 onStopLazyMode: onStopLazyMode,
                 onScroll: onScroll,
                 isPresented: isPresented,
-                isInListDetailView: false
+                isInListDetailView: false,
+                onSelectPost: nil
             )
         }
     }

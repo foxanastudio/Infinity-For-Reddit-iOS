@@ -12,6 +12,7 @@ struct NavigationStackItemViewModifier: ViewModifier {
     
     @State private var showProfile: Bool = false
     
+    let setUpNavigationBarMenu: Bool
     let onLogin: () -> Void
     
     private let userIconSize: CGFloat = 24
@@ -44,8 +45,10 @@ struct NavigationStackItemViewModifier: ViewModifier {
                     }
                 }
                 
-                ToolbarItemGroup(placement: .navigationBarTrailing) {
-                    NavigationBarMenu()
+                if setUpNavigationBarMenu {
+                    ToolbarItemGroup(placement: .navigationBarTrailing) {
+                        NavigationBarMenu()
+                    }
                 }
             }
             .themedNavigationBar()

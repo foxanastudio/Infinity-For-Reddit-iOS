@@ -64,17 +64,17 @@ struct PostListingView: View {
     private let onSelectPost: ((Post, Double) -> Void)?
     
     init(postListingMetadata: PostListingMetadata,
-         externalPostFilter: PostFilter? = nil,
-         handleToolbarMenu: Bool = false,
-         showFilterPostsOption: Bool = true,
-         scrollProxy: ScrollViewProxy? = nil,
+         externalPostFilter: PostFilter?,
+         handleToolbarMenu: Bool,
+         showFilterPostsOption: Bool,
+         scrollProxy: ScrollViewProxy?,
          pauseLazyModeExternalFlag: Bool,
-         onStartLazyMode: (() -> Void)? = nil,
-         onStopLazyMode: (() -> Void)? = nil,
-         onScroll: (() -> Void)? = nil,
-         isPresented: Bool = true,
+         onStartLazyMode: (() -> Void)?,
+         onStopLazyMode: (() -> Void)?,
+         onScroll: (() -> Void)?,
+         isPresented: Bool,
          isInListDetailView: Bool,
-         onSelectPost: ((Post, Double) -> Void)? = nil
+         onSelectPost: ((Post, Double) -> Void)?
     ) {
         self.postListingMetadata = postListingMetadata
         if case .subreddit = postListingMetadata.postListingType {
@@ -102,76 +102,6 @@ struct PostListingView: View {
             )
         )
     }
-    
-//    init(postListingMetadata: PostListingMetadata,
-//         externalPostFilter: PostFilter? = nil,
-//         handleToolbarMenu: Bool = true,
-//         showFilterPostsOption: Bool = true,
-//         isPresented: Bool = true,
-//         isInListDetailView: Bool,
-//         onSelectPost: @escaping (Post, Double) -> Void
-//    ) {
-//        self.postListingMetadata = postListingMetadata
-//        if case .subreddit = postListingMetadata.postListingType {
-//            isSubredditPostListing = true
-//        }
-//        self.handleToolbarMenu = handleToolbarMenu
-//        self.showFilterPostsOption = showFilterPostsOption
-//        self.isPresented = isPresented
-//        self.isInListDetailView = isInListDetailView
-//        self.onSelectPost = onSelectPost
-//        
-//        _postListingViewModel = StateObject(
-//            wrappedValue: PostListingViewModel(
-//                postListingMetadata: postListingMetadata,
-//                externalPostFilter: externalPostFilter,
-//                postListingRepository: PostListingRepository(),
-//                historyPostsRepository: HistoryPostsRepository(),
-//                thingModerationRepository: ThingModerationRepository(),
-//                postRepository: PostRepository()
-//            )
-//        )
-//    }
-//    
-//    init(postListingMetadata: PostListingMetadata,
-//         externalPostFilter: PostFilter? = nil,
-//         handleToolbarMenu: Bool = false,
-//         showFilterPostsOption: Bool = true,
-//         scrollProxy: ScrollViewProxy? = nil,
-//         pauseLazyModeExternalFlag: Bool,
-//         onStartLazyMode: (() -> Void)? = nil,
-//         onStopLazyMode: (() -> Void)? = nil,
-//         onScroll: (() -> Void)? = nil,
-//         isPresented: Bool = true,
-//         isInListDetailView: Bool,
-//         onSelectPost: @escaping (Post, Double) -> Void
-//    ) {
-//        self.postListingMetadata = postListingMetadata
-//        if case .subreddit = postListingMetadata.postListingType {
-//            isSubredditPostListing = true
-//        }
-//        self.handleToolbarMenu = handleToolbarMenu
-//        self.showFilterPostsOption = showFilterPostsOption
-//        self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
-//        self.onStartLazyMode = onStartLazyMode
-//        self.onStopLazyMode = onStopLazyMode
-//        self.onScroll = onScroll
-//        self.isPresented = isPresented
-//        self.isInListDetailView = isInListDetailView
-//        self.onSelectPost = onSelectPost
-//        
-//        _scrollProxy = State(initialValue: scrollProxy)
-//        _postListingViewModel = StateObject(
-//            wrappedValue: PostListingViewModel(
-//                postListingMetadata: postListingMetadata,
-//                externalPostFilter: externalPostFilter,
-//                postListingRepository: PostListingRepository(),
-//                historyPostsRepository: HistoryPostsRepository(),
-//                thingModerationRepository: ThingModerationRepository(),
-//                postRepository: PostRepository()
-//            )
-//        )
-//    }
     
     var body: some View {
         RootView {

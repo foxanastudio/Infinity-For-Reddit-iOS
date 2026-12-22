@@ -8,7 +8,15 @@
 import SwiftUI
 
 extension View {
-    func setUpHomeTabViewChildNavigationBar(onLogin: @escaping () -> Void) -> some View {
-        self.modifier(NavigationStackItemViewModifier(onLogin: onLogin))
+    func setUpHomeTabViewChildNavigationBar(
+        setUpNavigationBarMenu: Bool = true,
+        onLogin: @escaping () -> Void
+    ) -> some View {
+        self.modifier(
+            NavigationStackItemViewModifier(
+                setUpNavigationBarMenu: setUpNavigationBarMenu,
+                onLogin: onLogin
+            )
+        )
     }
 }

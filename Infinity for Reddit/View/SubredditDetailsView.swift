@@ -127,6 +127,7 @@ struct SubredditDetailsView: View {
                             queries: nil,
                             params: nil
                         ),
+                        handleToolbarMenu: isIpad(),
                         pauseLazyModeExternalFlag: showSubredditAboutSheet,
                         onStartLazyMode: {
                             if isSubredditInfoVisible {
@@ -217,7 +218,9 @@ struct SubredditDetailsView: View {
                         .navigationBarImage()
                 }
                 
-                NavigationBarMenu()
+                if !isIpad() {
+                    NavigationBarMenu()
+                }
             }
         }
         .onAppear {
