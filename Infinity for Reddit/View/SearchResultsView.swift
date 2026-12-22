@@ -47,7 +47,7 @@ struct SearchResultsView: View {
                     .padding(4)
                 
                 ZStack {
-                    PostListingView(
+                    PostListingAdaptiveView(
                         postListingMetadata: PostListingMetadata(
                             postListingType: PostListingType.search(
                                 query: searchResultsViewModel.query,

@@ -10,7 +10,8 @@ import SwiftUI
 struct AdaptiveListDetailScaffold<
     Item: Hashable & Identifiable,
     ListContent: View,
-    DetailContent: View
+    DetailContent: View,
+    EmptyDetailView: View
 >: View {
     @EnvironmentObject private var snackbarManager: SnackbarManager
     
@@ -30,6 +31,8 @@ struct AdaptiveListDetailScaffold<
         Bool,
         @escaping () -> Void
     ) -> DetailContent
+    
+    private let emptyDetailView: () -> EmptyDetailView
 
     init(
         selection: Binding<Item?>,
@@ -40,13 +43,15 @@ struct AdaptiveListDetailScaffold<
             Item,
             Bool,
             @escaping () -> Void
-        ) -> DetailContent
+        ) -> DetailContent,
+        @ViewBuilder emptyDetailView: @escaping () -> EmptyDetailView
     ) {
         self._selection = selection
         self.expandedWidth = expandedWidth
         self.listWidth = listWidth
         self.list = list
         self.detail = detail
+        self.emptyDetailView = emptyDetailView
     }
     
     private var detailAnimation: Animation {
@@ -90,12 +95,8 @@ struct AdaptiveListDetailScaffold<
                             removal: .opacity
                         ))
                     } else if isExpanded {
-                        ContentUnavailableView(
-                            "No Selection",
-                            systemImage: "doc.text",
-                            description: Text("Select an item to view details.")
-                        )
-                        .transition(.opacity)
+                        emptyDetailView()
+                            .transition(.opacity)
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

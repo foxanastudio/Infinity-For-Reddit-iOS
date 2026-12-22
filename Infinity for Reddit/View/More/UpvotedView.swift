@@ -19,7 +19,7 @@ struct UpvotedView: View {
                     historyPostListingType: .upvoted
                 ))
             } else {
-                PostListingView(
+                PostListingAdaptiveView(
                     postListingMetadata: PostListingMetadata(
                         postListingType: .user(username: accountViewModel.account.username, userWhere: .upvoted),
                         pathComponents: ["username": accountViewModel.account.username, "where": UserWhere.upvoted.rawValue],

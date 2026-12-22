@@ -33,7 +33,7 @@ struct SavedView: View {
                             )
                             .tag(0)
                         } else {
-                            PostListingView(
+                            PostListingAdaptiveView(
                                 postListingMetadata: PostListingMetadata(
                                     postListingType: .user(username: accountViewModel.account.username, userWhere: .saved),
                                     pathComponents: ["username": accountViewModel.account.username, "where": UserWhere.saved.rawValue],

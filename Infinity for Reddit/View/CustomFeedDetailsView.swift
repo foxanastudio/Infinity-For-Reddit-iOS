@@ -26,7 +26,7 @@ struct CustomFeedDetailsView: View {
     }
     
     var body: some View {
-        PostListingView(
+        PostListingAdaptiveView(
             postListingMetadata: PostListingMetadata(
                 postListingType: postListingType,
                 pathComponents: pathComponents,

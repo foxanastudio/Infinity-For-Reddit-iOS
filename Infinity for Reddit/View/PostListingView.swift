@@ -55,18 +55,26 @@ struct PostListingView: View {
     private var isSubredditPostListing: Bool = false
     private let handleToolbarMenu: Bool
     private let showFilterPostsOption: Bool
-    private var isRootView: Bool = true
     private var pauseLazyModeExternalFlag: Bool = false
     private var onStartLazyMode: (() -> Void)?
     private var onStopLazyMode: (() -> Void)?
     private var onScroll: (() -> Void)?
     private let isPresented: Bool
+    private let isInListDetailView: Bool
+    private let onSelectPost: ((Post, Double) -> Void)?
     
     init(postListingMetadata: PostListingMetadata,
          externalPostFilter: PostFilter? = nil,
-         handleToolbarMenu: Bool = true,
+         handleToolbarMenu: Bool = false,
          showFilterPostsOption: Bool = true,
-         isPresented: Bool = true
+         scrollProxy: ScrollViewProxy? = nil,
+         pauseLazyModeExternalFlag: Bool,
+         onStartLazyMode: (() -> Void)? = nil,
+         onStopLazyMode: (() -> Void)? = nil,
+         onScroll: (() -> Void)? = nil,
+         isPresented: Bool = true,
+         isInListDetailView: Bool,
+         onSelectPost: ((Post, Double) -> Void)? = nil
     ) {
         self.postListingMetadata = postListingMetadata
         if case .subreddit = postListingMetadata.postListingType {
@@ -74,43 +82,13 @@ struct PostListingView: View {
         }
         self.handleToolbarMenu = handleToolbarMenu
         self.showFilterPostsOption = showFilterPostsOption
-        self.isPresented = isPresented
-        
-        _postListingViewModel = StateObject(
-            wrappedValue: PostListingViewModel(
-                postListingMetadata: postListingMetadata,
-                externalPostFilter: externalPostFilter,
-                postListingRepository: PostListingRepository(),
-                historyPostsRepository: HistoryPostsRepository(),
-                thingModerationRepository: ThingModerationRepository(),
-                postRepository: PostRepository()
-            )
-        )
-    }
-    
-    init(postListingMetadata: PostListingMetadata,
-         externalPostFilter: PostFilter? = nil,
-         isRootView: Bool = true,
-         showFilterPostsOption: Bool = true,
-         scrollProxy: ScrollViewProxy? = nil,
-         pauseLazyModeExternalFlag: Bool,
-         onStartLazyMode: (() -> Void)? = nil,
-         onStopLazyMode: (() -> Void)? = nil,
-         onScroll: (() -> Void)? = nil,
-         isPresented: Bool = true
-    ) {
-        self.isRootView = isRootView
-        self.postListingMetadata = postListingMetadata
-        if case .subreddit = postListingMetadata.postListingType {
-            isSubredditPostListing = true
-        }
-        self.handleToolbarMenu = false
-        self.showFilterPostsOption = showFilterPostsOption
         self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
         self.onStartLazyMode = onStartLazyMode
         self.onStopLazyMode = onStopLazyMode
         self.onScroll = onScroll
         self.isPresented = isPresented
+        self.isInListDetailView = isInListDetailView
+        self.onSelectPost = onSelectPost
         
         _scrollProxy = State(initialValue: scrollProxy)
         _postListingViewModel = StateObject(
@@ -124,6 +102,76 @@ struct PostListingView: View {
             )
         )
     }
+    
+//    init(postListingMetadata: PostListingMetadata,
+//         externalPostFilter: PostFilter? = nil,
+//         handleToolbarMenu: Bool = true,
+//         showFilterPostsOption: Bool = true,
+//         isPresented: Bool = true,
+//         isInListDetailView: Bool,
+//         onSelectPost: @escaping (Post, Double) -> Void
+//    ) {
+//        self.postListingMetadata = postListingMetadata
+//        if case .subreddit = postListingMetadata.postListingType {
+//            isSubredditPostListing = true
+//        }
+//        self.handleToolbarMenu = handleToolbarMenu
+//        self.showFilterPostsOption = showFilterPostsOption
+//        self.isPresented = isPresented
+//        self.isInListDetailView = isInListDetailView
+//        self.onSelectPost = onSelectPost
+//        
+//        _postListingViewModel = StateObject(
+//            wrappedValue: PostListingViewModel(
+//                postListingMetadata: postListingMetadata,
+//                externalPostFilter: externalPostFilter,
+//                postListingRepository: PostListingRepository(),
+//                historyPostsRepository: HistoryPostsRepository(),
+//                thingModerationRepository: ThingModerationRepository(),
+//                postRepository: PostRepository()
+//            )
+//        )
+//    }
+//    
+//    init(postListingMetadata: PostListingMetadata,
+//         externalPostFilter: PostFilter? = nil,
+//         handleToolbarMenu: Bool = false,
+//         showFilterPostsOption: Bool = true,
+//         scrollProxy: ScrollViewProxy? = nil,
+//         pauseLazyModeExternalFlag: Bool,
+//         onStartLazyMode: (() -> Void)? = nil,
+//         onStopLazyMode: (() -> Void)? = nil,
+//         onScroll: (() -> Void)? = nil,
+//         isPresented: Bool = true,
+//         isInListDetailView: Bool,
+//         onSelectPost: @escaping (Post, Double) -> Void
+//    ) {
+//        self.postListingMetadata = postListingMetadata
+//        if case .subreddit = postListingMetadata.postListingType {
+//            isSubredditPostListing = true
+//        }
+//        self.handleToolbarMenu = handleToolbarMenu
+//        self.showFilterPostsOption = showFilterPostsOption
+//        self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
+//        self.onStartLazyMode = onStartLazyMode
+//        self.onStopLazyMode = onStopLazyMode
+//        self.onScroll = onScroll
+//        self.isPresented = isPresented
+//        self.isInListDetailView = isInListDetailView
+//        self.onSelectPost = onSelectPost
+//        
+//        _scrollProxy = State(initialValue: scrollProxy)
+//        _postListingViewModel = StateObject(
+//            wrappedValue: PostListingViewModel(
+//                postListingMetadata: postListingMetadata,
+//                externalPostFilter: externalPostFilter,
+//                postListingRepository: PostListingRepository(),
+//                historyPostsRepository: HistoryPostsRepository(),
+//                thingModerationRepository: ThingModerationRepository(),
+//                postRepository: PostRepository()
+//            )
+//        )
+//    }
     
     var body: some View {
         RootView {
@@ -195,9 +243,10 @@ struct PostListingView: View {
                                     },
                                     onReadPost: {
                                         await postListingViewModel.readPost(post: post, saveReadPosts: saveReadPosts, limitHistorySize: limitHistorySize, historyLimit: historyLimit)
-                                    }
+                                    },
+                                    onSelectPost: onSelectPost
                                 )
-                                .limitedWidth()
+                                .limitedWidth(isInListDetailView: isInListDetailView)
                                 .id(ObjectIdentifier(post))
                                 .listPlainItemNoInsets()
                                 .onAppear {
@@ -329,8 +378,8 @@ struct PostListingView: View {
                 }
             }
         }
-        .applyIf(handleToolbarMenu) {
-            $0.toolbar {
+        .toolbar {
+            if (handleToolbarMenu) {
                 NavigationBarMenu()
             }
         }
@@ -630,7 +679,7 @@ struct PostListingView: View {
                 })
             }
             
-            navigationBarMenuKey = navigationBarMenuManager.push(options)
+            navigationBarMenuKey = navigationBarMenuManager.push(options, sectionName: isInListDetailView ? "Post Listing" : nil)
         } else {
             guard let navigationBarMenuKey else {
                 return

@@ -31,7 +31,7 @@ struct CustomNavigationStack<Content: View>: View {
                 .navigationDestination(for: AppNavigation.self) { destination in
                     switch destination {
                     case .frontPage:
-                        PostListingView(
+                        PostListingAdaptiveView(
                             postListingMetadata: homeTabPostListingMetadata,
                             handleToolbarMenu: false
                         )
@@ -64,13 +64,18 @@ struct CustomNavigationStack<Content: View>: View {
                     case .subredditDetails(let subredditName):
                         SubredditDetailsView(subredditName: subredditName)
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .userDetails(let username):
                         UserDetailsView(username: username)
                             .environmentObject(navigationManager)
                             .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .search(let searchInSubreddit):
                         SearchView(searchInSubreddit: searchInSubreddit)
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .searchResults(let query, let searchInSubredditOrUserName, let searchInMultiReddit, let searchInThingType, let searchResultTab):
                         SearchResultsView(
                             query: query,
@@ -80,9 +85,13 @@ struct CustomNavigationStack<Content: View>: View {
                             searchResultTab: searchResultTab
                         )
                         .environmentObject(navigationManager)
+                        .environmentObject(commentSubmissionShareableViewModel)
+                        .environmentObject(postEditingShareableViewModel)
                     case .customFeed(let customFeed):
                         CustomFeedDetailsView(customFeed: customFeed)
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .inboxConversation(let inbox):
                         InboxConversationView(inbox: inbox)
                             .environmentObject(navigationManager)
@@ -186,25 +195,38 @@ struct CustomNavigationStack<Content: View>: View {
                     case .popular:
                         PopularOrAllView(subredditName: "popular")
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .all:
                         PopularOrAllView(subredditName: "all")
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .history:
                         HistoryView()
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .upvoted:
                         UpvotedView()
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .downvoted:
                         DownvotedView()
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .hidden:
                         HiddenView()
                             .environmentObject(navigationManager)
+                            .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .saved:
                         SavedView()
                             .environmentObject(navigationManager)
                             .environmentObject(commentSubmissionShareableViewModel)
+                            .environmentObject(postEditingShareableViewModel)
                     case .settings:
                         SettingsView()
                             .environmentObject(navigationManager)

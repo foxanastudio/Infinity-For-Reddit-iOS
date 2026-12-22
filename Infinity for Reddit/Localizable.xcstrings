@@ -297,10 +297,10 @@
     "No moderated subreddits" : {
 
     },
-    "No posts" : {
+    "No Post Selected" : {
 
     },
-    "No Selection" : {
+    "No posts" : {
 
     },
     "No subreddit-specific rules." : {
@@ -414,6 +414,9 @@
     "Search in" : {
 
     },
+    "Select a post from the list to view its comments." : {
+
+    },
     "Select again" : {
 
     },
@@ -421,9 +424,6 @@
 
     },
     "Select an Image" : {
-
-    },
-    "Select an item to view details." : {
 
     },
     "Select Post Layout" : {

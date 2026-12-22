@@ -13,7 +13,7 @@ struct PopularOrAllView: View {
     let subredditName: String
     
     var body: some View {
-        PostListingView(
+        PostListingAdaptiveView(
             postListingMetadata:PostListingMetadata(
                 postListingType:.subreddit(subredditName: subredditName),
                 pathComponents: ["subreddit": subredditName],

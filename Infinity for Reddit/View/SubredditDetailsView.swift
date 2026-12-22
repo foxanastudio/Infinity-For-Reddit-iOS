@@ -120,7 +120,7 @@ struct SubredditDetailsView: View {
                             .animation(.easeInOut, value: isSubredditInfoVisible)
                     }
                     
-                    PostListingView(
+                    PostListingAdaptiveView(
                         postListingMetadata: PostListingMetadata(
                             postListingType:.subreddit(subredditName: subredditDetailsViewModel.subredditName),
                             pathComponents: ["subreddit": "\(subredditDetailsViewModel.subredditName)"],

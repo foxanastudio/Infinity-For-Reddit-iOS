@@ -141,7 +141,7 @@ struct UserDetailsView: View {
                     .padding(4)
                     
                     ZStack {
-                        PostListingView(
+                        PostListingAdaptiveView(
                             postListingMetadata: PostListingMetadata(
                                 postListingType:.user(username: userDetailsViewModel.username, userWhere: .submitted),
                                 pathComponents: ["username": "\(userDetailsViewModel.username)"],

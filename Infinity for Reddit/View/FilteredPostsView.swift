@@ -26,7 +26,7 @@ struct FilteredPostsView: View {
     }
     
     var body: some View {
-        PostListingView(
+        PostListingAdaptiveView(
             postListingMetadata: postListingMetadata,
             externalPostFilter: filteredPostsViewModel.postFilter,
             handleToolbarMenu: false,

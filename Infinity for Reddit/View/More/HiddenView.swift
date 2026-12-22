@@ -19,7 +19,7 @@ struct HiddenView: View {
                     historyPostListingType: .hidden
                 ))
             } else {
-                PostListingView(
+                PostListingAdaptiveView(
                     postListingMetadata: PostListingMetadata(
                         postListingType: .user(username: accountViewModel.account.username, userWhere: .hidden),
                         pathComponents: ["username": accountViewModel.account.username, "where": UserWhere.hidden.rawValue],
