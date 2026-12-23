@@ -352,9 +352,7 @@ private struct ContentView: View {
         
         if let videoURL {
             VStack (spacing: 16) {
-                Button(action: {
-                    clearVideo()
-                }) {
+                Button(action: clearVideo) {
                     Text("Select again")
                         .colorAccentText()
                 }

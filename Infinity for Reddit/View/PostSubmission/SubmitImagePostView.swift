@@ -28,6 +28,7 @@ struct SubmitImagePostView: View {
     @State private var showPhotoPicker: Bool = false
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var showNoSubredditAlert: Bool = false
+    @State private var width: CGFloat = 0
     
     init() {
         _postSubmissionContextViewModel = StateObject(
@@ -44,88 +45,121 @@ struct SubmitImagePostView: View {
     var body: some View {
         RootView {
             VStack(spacing: 0) {
-                ZStack {
-                    VStack(spacing: 0) {
+                if width >= LayoutConstants.minimumWidthForSplitView {
+                    HStack(spacing: 0) {
                         ScrollView {
                             VStack(spacing: 0) {
-                                UserPicker {
-                                    submitImagePostViewModel.selectedAccount = $0
-                                }
-                                
-                                PostSubmissionSubredditChooserView(postSubmissionContextViewModel: postSubmissionContextViewModel) { subscribedSubredditData in
-                                    postSubmissionContextViewModel.selectedSubreddit = subscribedSubredditData
-                                } onShowNoSubredditAlert: {
-                                    showNoSubredditAlert = true
-                                }
-                                
-                                CustomDivider()
-                                
-                                PostSubmissionContextView(postSubmissionContextViewModel: postSubmissionContextViewModel)
-                                
-                                CustomDivider()
-                                
-                                CustomTextField(
-                                    "Title",
-                                    text: $submitImagePostViewModel.title,
-                                    keyboardType: .default,
-                                    showBorder: false,
-                                    fieldType: .title,
-                                    focusedField: $focusedField
-                                )
-                                .lineLimit(1...5)
-                                .padding(.horizontal, 16)
-                                .padding(.top, 16)
-                                
-                                MarkdownTextField(hint: "Content", text: $submitImagePostViewModel.content, selectedRange: $bodySelectedRange, canFocus: $contentTextViewCanFocus, minHeight: 100)
-                                    .contentShape(Rectangle())
-                                    .padding(16)
-                                
-                                if let previewImage = submitImagePostViewModel.image {
-                                    VStack(spacing: 16) {
-                                        Button(action: {
-                                            submitImagePostViewModel.clearCapturedImage()
-                                        }) {
-                                            Text("Select again")
-                                                .colorAccentText()
-                                        }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        
-                                        SwiftUI.Image(uiImage: previewImage)
-                                            .resizable()
-                                            .scaledToFit()
-                                            .cornerRadius(8)
+                                PostSubmissionMetadataView(
+                                    postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                    showBottomDivider: false,
+                                    onAccountSelected: {
+                                        submitImagePostViewModel.selectedAccount = $0
+                                    },
+                                    onShowNoSubredditAlert: {
+                                        showNoSubredditAlert = true
                                     }
-                                    .padding(.horizontal, 16)
-                                } else {
-                                    SelectImageToolbar(
-                                        onCameraTap: { showCamera = true },
-                                        onPhotoPickerTap: { showPhotoPicker = true }
-                                    )
-                                    .frame(maxWidth: .infinity)
-                                }
+                                )
                             }
                         }
+                        .frame(maxWidth: .infinity)
                         
-                        Spacer()
-                            .frame(height: markdownToolbarHeight)
-                        
+                        ZStack {
+                            VStack(spacing: 0) {
+                                ScrollView {
+                                    VStack(spacing: 0) {
+                                        ContentView(
+                                            title: $submitImagePostViewModel.title,
+                                            content: $submitImagePostViewModel.content,
+                                            bodySelectedRange: $bodySelectedRange,
+                                            contentTextViewCanFocus: $contentTextViewCanFocus,
+                                            focusedField: $focusedField,
+                                            image: submitImagePostViewModel.image,
+                                            clearCapturedImage: {
+                                                submitImagePostViewModel.clearCapturedImage()
+                                            },
+                                            onCameraTap: {
+                                                showCamera = true
+                                            },
+                                            onPhotoPickerTap: {
+                                                showPhotoPicker = true
+                                            }
+                                        )
+                                    }
+                                }
+                                
+                                Spacer()
+                                    .frame(height: markdownToolbarHeight)
+                            }
+                            
+                            MarkdownToolbar(
+                                text: $submitImagePostViewModel.content,
+                                selectedRange: $bodySelectedRange,
+                                toolbarHeight: $markdownToolbarHeight,
+                                focusedField: $markdownToolbarFocusedField
+                            )
+                        }
+                        .frame(maxWidth: .infinity)
                     }
-                    
-                    MarkdownToolbar(
-                        text: $submitImagePostViewModel.content,
-                        selectedRange: $bodySelectedRange,
-                        toolbarHeight: $markdownToolbarHeight,
-                        focusedField: $markdownToolbarFocusedField
-                    )
-                }
-                
-                KeyboardToolbar {
-                    contentTextViewCanFocus = false
-                    markdownToolbarFocusedField = nil
-                    focusedField = nil
-                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                } else {
+                    ZStack {
+                        VStack(spacing: 0) {
+                            ScrollView {
+                                VStack(spacing: 0) {
+                                    PostSubmissionMetadataView(
+                                        postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                        showBottomDivider: true,
+                                        onAccountSelected: {
+                                            submitImagePostViewModel.selectedAccount = $0
+                                        },
+                                        onShowNoSubredditAlert: {
+                                            showNoSubredditAlert = true
+                                        }
+                                    )
+                                    
+                                    ContentView(
+                                        title: $submitImagePostViewModel.title,
+                                        content: $submitImagePostViewModel.content,
+                                        bodySelectedRange: $bodySelectedRange,
+                                        contentTextViewCanFocus: $contentTextViewCanFocus,
+                                        focusedField: $focusedField,
+                                        image: submitImagePostViewModel.image,
+                                        clearCapturedImage: {
+                                            submitImagePostViewModel.clearCapturedImage()
+                                        },
+                                        onCameraTap: {
+                                            showCamera = true
+                                        },
+                                        onPhotoPickerTap: {
+                                            showPhotoPicker = true
+                                        }
+                                    )
+                                }
+                            }
+                            
+                            Spacer()
+                                .frame(height: markdownToolbarHeight)
+                        }
+                        
+                        MarkdownToolbar(
+                            text: $submitImagePostViewModel.content,
+                            selectedRange: $bodySelectedRange,
+                            toolbarHeight: $markdownToolbarHeight,
+                            focusedField: $markdownToolbarFocusedField
+                        )
+                    }
                 }
             }
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .onAppear {
+                            width = geo.size.width
+                        }
+                        .onChange(of: geo.size.width) { oldValue, newValue in
+                            width = newValue
+                        }
+                }
+            )
         }
         .frame(maxHeight: .infinity)
         .themedNavigationBar()
@@ -235,10 +269,6 @@ struct SubmitImagePostView: View {
             )
         )
     }
-    
-    private enum FieldType: Hashable {
-        case title
-    }
 }
 
 private struct SelectImageToolbar: View {
@@ -273,4 +303,60 @@ private struct SelectImageToolbar: View {
         }
         .padding(16)
     }
+}
+
+private struct ContentView: View {
+    @Binding var title: String
+    @Binding var content: String
+    @Binding var bodySelectedRange: NSRange
+    @Binding var contentTextViewCanFocus: Bool
+    let focusedField: FocusState<FieldType?>.Binding
+    let image: UIImage?
+    let clearCapturedImage: () -> Void
+    let onCameraTap: () -> Void
+    let onPhotoPickerTap: () -> Void
+    
+    var body: some View {
+        CustomTextField(
+            "Title",
+            text: $title,
+            keyboardType: .default,
+            showBorder: false,
+            fieldType: .title,
+            focusedField: focusedField
+        )
+        .lineLimit(1...5)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        
+        MarkdownTextField(hint: "Content", text: $content, selectedRange: $bodySelectedRange, canFocus: $contentTextViewCanFocus, minHeight: 100)
+            .contentShape(Rectangle())
+            .padding(16)
+        
+        if let image {
+            VStack(spacing: 16) {
+                Button(action: clearCapturedImage) {
+                    Text("Select again")
+                        .colorAccentText()
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                
+                SwiftUI.Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .cornerRadius(8)
+            }
+            .padding(.horizontal, 16)
+        } else {
+            SelectImageToolbar(
+                onCameraTap: onCameraTap,
+                onPhotoPickerTap: onPhotoPickerTap
+            )
+            .frame(maxWidth: .infinity)
+        }
+    }
+}
+
+private enum FieldType: Hashable {
+    case title
 }
