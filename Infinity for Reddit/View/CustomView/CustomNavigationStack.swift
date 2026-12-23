@@ -153,12 +153,16 @@ struct CustomNavigationStack<Content: View>: View {
                             postFilter: postFilter
                         )
                         .environmentObject(navigationManager)
+                        .environmentObject(commentSubmissionShareableViewModel)
+                        .environmentObject(postEditingShareableViewModel)
                     case .filteredHistoryPosts(let historyPostListingMetadata, let postFilter):
                         FilteredHistoryPostsView(
                             historyPostListingMetadata: historyPostListingMetadata,
                             postFilter: postFilter
                         )
                         .environmentObject(navigationManager)
+                        .environmentObject(commentSubmissionShareableViewModel)
+                        .environmentObject(postEditingShareableViewModel)
                     case .editPost(let post):
                         EditPostView(postToBeEdited: post)
                             .environmentObject(navigationManager)
