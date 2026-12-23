@@ -150,7 +150,6 @@ struct SubmitTextPostView: View {
                     Color.clear
                         .onAppear {
                             width = geo.size.width
-                            print(width)
                         }
                         .onChange(of: geo.size.width) { oldValue, newValue in
                             width = newValue

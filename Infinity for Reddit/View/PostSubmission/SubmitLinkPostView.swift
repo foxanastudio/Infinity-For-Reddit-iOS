@@ -23,6 +23,7 @@ struct SubmitLinkPostView: View {
     @State private var showMarkdownPreview: Bool = false
     @State private var cursorPosition: CGPoint = .zero
     @State private var showNoSubredditAlert: Bool = false
+    @State private var width: CGFloat = 0
     
     init() {
         _postSubmissionContextViewModel = StateObject(
@@ -36,81 +37,94 @@ struct SubmitLinkPostView: View {
     var body: some View {
         RootView {
             VStack(spacing: 0) {
-                ZStack {
-                    VStack(spacing: 0) {
+                if width >= LayoutConstants.minimumWidthForSplitView {
+                    HStack(spacing: 0) {
                         ScrollView {
                             VStack(spacing: 0) {
-                                UserPicker {
-                                    submitLinkPostViewModel.selectedAccount = $0
-                                }
-                                
-                                PostSubmissionSubredditChooserView(postSubmissionContextViewModel: postSubmissionContextViewModel) { subscribedSubredditData in
-                                    postSubmissionContextViewModel.selectedSubreddit = subscribedSubredditData
-                                } onShowNoSubredditAlert: {
-                                    showNoSubredditAlert = true
-                                }
-                                
-                                CustomDivider()
-                                
-                                PostSubmissionContextView(postSubmissionContextViewModel: postSubmissionContextViewModel)
-                                
-                                CustomDivider()
-                                
-                                HStack {
-                                    CustomTextField(
-                                        "Title",
-                                        text: $submitLinkPostViewModel.title,
-                                        keyboardType: .default,
-                                        showBorder: false,
-                                        fieldType: .title,
-                                        focusedField: $focusedField
-                                    )
-                                    .lineLimit(1...5)
-                                    
-                                    Button("Suggest Title") {
-                                        submitLinkPostViewModel.suggestTitle()
+                                PostSubmissionMetadataView(
+                                    postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                    showBottomDivider: false,
+                                    onAccountSelected: {
+                                        submitLinkPostViewModel.selectedAccount = $0
+                                    },
+                                    onShowNoSubredditAlert: {
+                                        showNoSubredditAlert = true
                                     }
-                                    .filledButton(elevate: false)
-                                }
-                                .padding(.horizontal, 16)
-                                .padding(.top, 16)
-                                
-                                CustomTextField(
-                                    "URL",
-                                    text: $submitLinkPostViewModel.urlString,
-                                    singleLine: true,
-                                    keyboardType: .URL,
-                                    showBorder: false,
-                                    fieldType: .url,
-                                    focusedField: $focusedField
                                 )
-                                .submitLabel(.done)
-                                .urlTextField()
-                                .padding(.horizontal, 16)
-                                .padding(.top, 16)
-                                
-                                MarkdownTextField(
-                                    hint: "Content",
-                                    text: $submitLinkPostViewModel.content,
-                                    selectedRange: $bodySelectedRange,
-                                    canFocus: $contentTextViewCanFocus,
-                                    minHeight: 300
-                                )
-                                .contentShape(Rectangle())
-                                .padding(16)
                             }
                         }
+                        .frame(maxWidth: .infinity)
                         
-                        Spacer().frame(height: markdownToolbarHeight)
-                        
+                        ZStack {
+                            VStack(spacing: 0) {
+                                ScrollView {
+                                    VStack(spacing: 0) {
+                                        ContentView(
+                                            title: $submitLinkPostViewModel.title,
+                                            urlString: $submitLinkPostViewModel.urlString,
+                                            content: $submitLinkPostViewModel.content,
+                                            bodySelectedRange: $bodySelectedRange,
+                                            contentTextViewCanFocus: $contentTextViewCanFocus,
+                                            focusedField: $focusedField
+                                        ) {
+                                            submitLinkPostViewModel.suggestTitle()
+                                        }
+                                    }
+                                }
+                                
+                                Spacer()
+                                    .frame(height: markdownToolbarHeight)
+                            }
+                            
+                            MarkdownToolbar(
+                                text: $submitLinkPostViewModel.content,
+                                selectedRange: $bodySelectedRange,
+                                toolbarHeight: $markdownToolbarHeight,
+                                focusedField: $markdownToolbarFocusedField
+                            )
+                        }
+                        .frame(maxWidth: .infinity)
                     }
-                    
-                    MarkdownToolbar(
-                        text: $submitLinkPostViewModel.content,
-                        selectedRange: $bodySelectedRange,
-                        toolbarHeight: $markdownToolbarHeight,
-                        focusedField: $markdownToolbarFocusedField
-                    )
+                } else {
+                    ZStack {
+                        VStack(spacing: 0) {
+                            ScrollView {
+                                VStack(spacing: 0) {
+                                    PostSubmissionMetadataView(
+                                        postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                        showBottomDivider: false,
+                                        onAccountSelected: {
+                                            submitLinkPostViewModel.selectedAccount = $0
+                                        },
+                                        onShowNoSubredditAlert: {
+                                            showNoSubredditAlert = true
+                                        }
+                                    )
+                                    
+                                    ContentView(
+                                        title: $submitLinkPostViewModel.title,
+                                        urlString: $submitLinkPostViewModel.urlString,
+                                        content: $submitLinkPostViewModel.content,
+                                        bodySelectedRange: $bodySelectedRange,
+                                        contentTextViewCanFocus: $contentTextViewCanFocus,
+                                        focusedField: $focusedField
+                                    ) {
+                                        submitLinkPostViewModel.suggestTitle()
+                                    }
+                                }
+                            }
+                            
+                            Spacer()
+                                .frame(height: markdownToolbarHeight)
+                        }
+                        
+                        MarkdownToolbar(
+                            text: $submitLinkPostViewModel.content,
+                            selectedRange: $bodySelectedRange,
+                            toolbarHeight: $markdownToolbarHeight,
+                            focusedField: $markdownToolbarFocusedField
+                        )
+                    }
                 }
                 
                 KeyboardToolbar {
@@ -120,6 +134,17 @@ struct SubmitLinkPostView: View {
                     UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
             }
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .onAppear {
+                            width = geo.size.width
+                        }
+                        .onChange(of: geo.size.width) { oldValue, newValue in
+                            width = newValue
+                        }
+                }
+            )
         }
         .frame(maxHeight: .infinity)
         .themedNavigationBar()
@@ -178,8 +203,63 @@ struct SubmitLinkPostView: View {
             )
         )
     }
+}
+
+private struct ContentView: View {
+    @Binding var title: String
+    @Binding var urlString: String
+    @Binding var content: String
+    @Binding var bodySelectedRange: NSRange
+    @Binding var contentTextViewCanFocus: Bool
+    let focusedField: FocusState<FieldType?>.Binding
+    let suggestTitle: () -> Void
     
-    private enum FieldType: Hashable {
-        case title, url
+    var body: some View {
+        HStack {
+            CustomTextField(
+                "Title",
+                text: $title,
+                keyboardType: .default,
+                showBorder: false,
+                fieldType: .title,
+                focusedField: focusedField
+            )
+            .lineLimit(1...5)
+            
+            Button("Suggest Title") {
+                suggestTitle()
+            }
+            .filledButton(elevate: false)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        
+        CustomTextField(
+            "URL",
+            text: $urlString,
+            singleLine: true,
+            keyboardType: .URL,
+            showBorder: false,
+            fieldType: .url,
+            focusedField: focusedField
+        )
+        .submitLabel(.done)
+        .urlTextField()
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        
+        MarkdownTextField(
+            hint: "Content",
+            text: $content,
+            selectedRange: $bodySelectedRange,
+            canFocus: $contentTextViewCanFocus,
+            minHeight: 300
+        )
+        .contentShape(Rectangle())
+        .padding(16)
     }
+}
+
+private enum FieldType: Hashable {
+    case title, url
 }
