@@ -31,6 +31,7 @@ struct SubmitGalleryPostView: View {
     @State private var outboundUrlString: String = ""
     @State private var selectedImageIndex: Int? = nil
     @State private var showNoSubredditAlert: Bool = false
+    @State private var width: CGFloat = 0
     
     init() {
         _postSubmissionContextViewModel = StateObject(
@@ -47,49 +48,96 @@ struct SubmitGalleryPostView: View {
     var body: some View {
         RootView {
             VStack(spacing: 0) {
-                ZStack {
-                    VStack(spacing: 0) {
+                if width >= LayoutConstants.minimumWidthForSplitView {
+                    HStack(spacing: 0) {
                         ScrollView {
                             VStack(spacing: 0) {
-                                UserPicker {
-                                    submitGalleryPostViewModel.selectedAccount = $0
-                                }
-                                
-                                PostSubmissionSubredditChooserView(postSubmissionContextViewModel: postSubmissionContextViewModel) { subscribedSubredditData in
-                                    postSubmissionContextViewModel.selectedSubreddit = subscribedSubredditData
-                                } onShowNoSubredditAlert: {
-                                    showNoSubredditAlert = true
-                                }
-                                
-                                CustomDivider()
-                                
-                                PostSubmissionContextView(postSubmissionContextViewModel: postSubmissionContextViewModel)
-                                
-                                CustomDivider()
-                                
-                                CustomTextField(
-                                    "Title",
-                                    text: $submitGalleryPostViewModel.title,
-                                    singleLine: true,
-                                    keyboardType: .default,
-                                    showBorder: false,
-                                    fieldType: .title,
-                                    focusedField: $focusedField
+                                PostSubmissionMetadataView(
+                                    postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                    showBottomDivider: false,
+                                    onAccountSelected: {
+                                        submitGalleryPostViewModel.selectedAccount = $0
+                                    },
+                                    onShowNoSubredditAlert: {
+                                        showNoSubredditAlert = true
+                                    }
                                 )
-                                .lineLimit(1...5)
-                                .padding(.horizontal, 16)
-                                .padding(.top, 16)
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                        
+                        ZStack {
+                            VStack(spacing: 0) {
+                                ScrollView {
+                                    VStack(spacing: 0) {
+                                        ContentView(
+                                            title: $submitGalleryPostViewModel.title,
+                                            content: $submitGalleryPostViewModel.content,
+                                            bodySelectedRange: $bodySelectedRange,
+                                            contentTextViewCanFocus: $contentTextViewCanFocus,
+                                            focusedField: $focusedField,
+                                            galleryImages: submitGalleryPostViewModel.galleryImages,
+                                            onSelectImage: {
+                                                showPhotoPicker = true
+                                            },
+                                            onCaptureImage: {
+                                                showCamera = true
+                                            },
+                                            onSetCaptionAndUrl: { index in
+                                                selectedImageIndex = index
+                                                caption = submitGalleryPostViewModel.galleryImages[index].caption ?? ""
+                                                outboundUrlString = submitGalleryPostViewModel.galleryImages[index].outboundUrlString ?? ""
+                                                withAnimation(.linear(duration: 0.2)) {
+                                                    showCaptionAndURLAlert = true
+                                                }
+                                            },
+                                            onDeleteImage: { index in
+                                                submitGalleryPostViewModel.deleteCapturedImage(at: index)
+                                            }
+                                        )
+                                    }
+                                }
                                 
-                                MarkdownTextField(hint: "Content", text: $submitGalleryPostViewModel.content, selectedRange: $bodySelectedRange, canFocus: $contentTextViewCanFocus, minHeight: 100)
-                                    .contentShape(Rectangle())
-                                    .padding(16)
-                                
-                                if !submitGalleryPostViewModel.galleryImages.isEmpty {
-                                    GalleryGridView(
+                                Spacer()
+                                    .frame(height: markdownToolbarHeight)
+                            }
+                            
+                            MarkdownToolbar(
+                                text: $submitGalleryPostViewModel.content,
+                                selectedRange: $bodySelectedRange,
+                                toolbarHeight: $markdownToolbarHeight,
+                                focusedField: $markdownToolbarFocusedField
+                            )
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                } else {
+                    ZStack {
+                        VStack(spacing: 0) {
+                            ScrollView {
+                                VStack(spacing: 0) {
+                                    PostSubmissionMetadataView(
+                                        postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                        showBottomDivider: true,
+                                        onAccountSelected: {
+                                            submitGalleryPostViewModel.selectedAccount = $0
+                                        },
+                                        onShowNoSubredditAlert: {
+                                            showNoSubredditAlert = true
+                                        }
+                                    )
+                                    
+                                    ContentView(
+                                        title: $submitGalleryPostViewModel.title,
+                                        content: $submitGalleryPostViewModel.content,
+                                        bodySelectedRange: $bodySelectedRange,
+                                        contentTextViewCanFocus: $contentTextViewCanFocus,
+                                        focusedField: $focusedField,
                                         galleryImages: submitGalleryPostViewModel.galleryImages,
                                         onSelectImage: {
                                             showPhotoPicker = true
-                                        }, onCaptureImage: {
+                                        },
+                                        onCaptureImage: {
                                             showCamera = true
                                         },
                                         onSetCaptionAndUrl: { index in
@@ -104,29 +152,20 @@ struct SubmitGalleryPostView: View {
                                             submitGalleryPostViewModel.deleteCapturedImage(at: index)
                                         }
                                     )
-                                    .padding(.horizontal, 16)
-                                } else {
-                                    AddMediaButton(onSelectImage: {
-                                        showPhotoPicker = true
-                                    }, onCaptureImage: {
-                                        showCamera = true
-                                    })
-                                    .frame(maxWidth: .infinity)
                                 }
                             }
+                            
+                            Spacer()
+                                .frame(height: markdownToolbarHeight)
                         }
                         
-                        Spacer()
-                            .frame(height: markdownToolbarHeight)
-                        
+                        MarkdownToolbar(
+                            text: $submitGalleryPostViewModel.content,
+                            selectedRange: $bodySelectedRange,
+                            toolbarHeight: $markdownToolbarHeight,
+                            focusedField: $markdownToolbarFocusedField
+                        )
                     }
-                    
-                    MarkdownToolbar(
-                        text: $submitGalleryPostViewModel.content,
-                        selectedRange: $bodySelectedRange,
-                        toolbarHeight: $markdownToolbarHeight,
-                        focusedField: $markdownToolbarFocusedField
-                    )
                 }
                 
                 KeyboardToolbar {
@@ -136,6 +175,17 @@ struct SubmitGalleryPostView: View {
                     UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
             }
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .onAppear {
+                            width = geo.size.width
+                        }
+                        .onChange(of: geo.size.width) { oldValue, newValue in
+                            width = newValue
+                        }
+                }
+            )
         }
         .frame(maxHeight: .infinity)
         .themedNavigationBar()
@@ -273,12 +323,6 @@ struct SubmitGalleryPostView: View {
             )
         )
     }
-    
-    private enum FieldType: Hashable {
-        case title
-        case caption
-        case url
-    }
 }
 
 private struct AddMediaButton: View {
@@ -370,4 +414,57 @@ private struct GalleryGridView: View {
     }
 }
 
+private struct ContentView: View {
+    @Binding var title: String
+    @Binding var content: String
+    @Binding var bodySelectedRange: NSRange
+    @Binding var contentTextViewCanFocus: Bool
+    let focusedField: FocusState<FieldType?>.Binding
+    let galleryImages: [UploadedImage]
+    let onSelectImage: () -> Void
+    let onCaptureImage: () -> Void
+    let onSetCaptionAndUrl: (Int) -> Void
+    let onDeleteImage: (Int) -> Void
+    
+    var body: some View {
+        CustomTextField(
+            "Title",
+            text: $title,
+            singleLine: true,
+            keyboardType: .default,
+            showBorder: false,
+            fieldType: .title,
+            focusedField: focusedField
+        )
+        .lineLimit(1...5)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        
+        MarkdownTextField(hint: "Content", text: $content, selectedRange: $bodySelectedRange, canFocus: $contentTextViewCanFocus, minHeight: 100)
+            .contentShape(Rectangle())
+            .padding(16)
+        
+        if !galleryImages.isEmpty {
+            GalleryGridView(
+                galleryImages: galleryImages,
+                onSelectImage: onSelectImage,
+                onCaptureImage: onCaptureImage,
+                onSetCaptionAndUrl: onSetCaptionAndUrl,
+                onDeleteImage: onDeleteImage
+            )
+            .padding(.horizontal, 16)
+        } else {
+            AddMediaButton(
+                onSelectImage: onSelectImage,
+                onCaptureImage: onCaptureImage
+            )
+            .frame(maxWidth: .infinity)
+        }
+    }
+}
 
+private enum FieldType: Hashable {
+    case title
+    case caption
+    case url
+}
