@@ -30,6 +30,7 @@ struct SubmitPollPostView: View {
     @State private var showPhotoPicker: Bool = false
     @State private var selectedPhotoItem: PhotosPickerItem? = nil
     @State private var showNoSubredditAlert: Bool = false
+    @State private var width: CGFloat = 0
     
     init() {
         _postSubmissionContextViewModel = StateObject(
@@ -46,104 +47,100 @@ struct SubmitPollPostView: View {
     var body: some View {
         RootView {
             VStack(spacing: 0) {
-                ZStack {
-                    VStack(spacing: 0) {
+                if width >= LayoutConstants.minimumWidthForSplitView {
+                    HStack(spacing: 0) {
                         ScrollView {
                             VStack(spacing: 0) {
-                                UserPicker {
-                                    submitPollPostViewModel.selectedAccount = $0
-                                }
-                                
-                                PostSubmissionSubredditChooserView(postSubmissionContextViewModel: postSubmissionContextViewModel) { subscribedSubredditData in
-                                    postSubmissionContextViewModel.selectedSubreddit = subscribedSubredditData
-                                } onShowNoSubredditAlert: {
-                                    showNoSubredditAlert = true
-                                }
-                                
-                                CustomDivider()
-                                
-                                PostSubmissionContextView(postSubmissionContextViewModel: postSubmissionContextViewModel)
-                                
-                                CustomDivider()
-                                
-                                CustomTextField(
-                                    "Title",
-                                    text: $submitPollPostViewModel.title,
-                                    keyboardType: .default,
-                                    showBorder: false,
-                                    fieldType: .title,
-                                    focusedField: $focusedField
+                                PostSubmissionMetadataView(
+                                    postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                    showBottomDivider: false,
+                                    onAccountSelected: {
+                                        submitPollPostViewModel.selectedAccount = $0
+                                    },
+                                    onShowNoSubredditAlert: {
+                                        showNoSubredditAlert = true
+                                    }
                                 )
-                                .lineLimit(1...5)
-                                .padding(.horizontal, 16)
-                                .padding(.top, 16)
-                                
-                                MarkdownTextField(
-                                    hint: "Content",
-                                    text: $submitPollPostViewModel.content,
-                                    selectedRange: $bodySelectedRange,
-                                    canFocus: $contentTextViewCanFocus
-                                )
-                                .contentShape(Rectangle())
-                                .padding(16)
-                                
-                                CustomDivider()
-                                
-                                Menu {
-                                    ForEach(1..<8, id: \.self) { index in
-                                        Button(index == 1 ? "1 day" : "\(index) days") {
-                                            submitPollPostViewModel.votingDuration = index
-                                        }
-                                    }
-                                } label: {
-                                    HStack(spacing: 8) {
-                                        RowText("Voting Duration: \(submitPollPostViewModel.votingDuration) \(submitPollPostViewModel.votingDuration > 1 ? "days" : "day")")
-                                            .primaryText()
-                                        
-                                        SwiftUI.Image(systemName: "chevron.down")
-                                            .primaryIcon()
-                                    }
-                                    .padding(.horizontal, 16)
-                                }
-                                .padding(.top, 16)
-                                
-                                VStack(alignment: .leading, spacing: 8) {
-                                    ForEach(0..<6, id: \.self) { index in
-                                        let placeholder = index < 2
-                                        ? "Option \(index + 1) (Required)"
-                                        : "Option \(index + 1)"
-                                        
-                                        CustomTextField(
-                                            placeholder,
-                                            text: $submitPollPostViewModel.pollOptions[index],
-                                            singleLine: true,
-                                            keyboardType: .default,
-                                            showBorder: false,
-                                            fieldType: .option(index),
-                                            focusedField: $focusedField
-                                        )
-                                        .submitLabel(.done)
-                                        .padding(.horizontal, 16)
-                                        .padding(.top, 16)
-                                    }
-                                }
                             }
                         }
+                        .frame(maxWidth: .infinity)
                         
-                        Spacer()
-                            .frame(height: markdownToolbarHeight)
-                    }
-                    
-                    MarkdownToolbar(
-                        text: $submitPollPostViewModel.content,
-                        selectedRange: $bodySelectedRange,
-                        toolbarHeight: $markdownToolbarHeight,
-                        focusedField: $markdownToolbarFocusedField,
-                        enableImageUpload: true,
-                        onImageUpload: {
-                            showEmbeddedImagesSheet = true
+                        ZStack {
+                            VStack(spacing: 0) {
+                                ScrollView {
+                                    VStack(spacing: 0) {
+                                        ContentView(
+                                            title: $submitPollPostViewModel.title,
+                                            content: $submitPollPostViewModel.content,
+                                            bodySelectedRange: $bodySelectedRange,
+                                            contentTextViewCanFocus: $contentTextViewCanFocus,
+                                            focusedField: $focusedField,
+                                            votingDuration: $submitPollPostViewModel.votingDuration,
+                                            pollOptions: $submitPollPostViewModel.pollOptions
+                                        )
+                                    }
+                                }
+                                
+                                Spacer()
+                                    .frame(height: markdownToolbarHeight)
+                            }
+                            
+                            MarkdownToolbar(
+                                text: $submitPollPostViewModel.content,
+                                selectedRange: $bodySelectedRange,
+                                toolbarHeight: $markdownToolbarHeight,
+                                focusedField: $markdownToolbarFocusedField,
+                                enableImageUpload: true,
+                                onImageUpload: {
+                                    showEmbeddedImagesSheet = true
+                                }
+                            )
                         }
-                    )
+                        .frame(maxWidth: .infinity)
+                    }
+                } else {
+                    ZStack {
+                        VStack(spacing: 0) {
+                            ScrollView {
+                                VStack(spacing: 0) {
+                                    PostSubmissionMetadataView(
+                                        postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                        showBottomDivider: true,
+                                        onAccountSelected: {
+                                            submitPollPostViewModel.selectedAccount = $0
+                                        },
+                                        onShowNoSubredditAlert: {
+                                            showNoSubredditAlert = true
+                                        }
+                                    )
+                                    
+                                    ContentView(
+                                        title: $submitPollPostViewModel.title,
+                                        content: $submitPollPostViewModel.content,
+                                        bodySelectedRange: $bodySelectedRange,
+                                        contentTextViewCanFocus: $contentTextViewCanFocus,
+                                        focusedField: $focusedField,
+                                        votingDuration: $submitPollPostViewModel.votingDuration,
+                                        pollOptions: $submitPollPostViewModel.pollOptions
+                                    )
+                                }
+                            }
+                            
+                            Spacer()
+                                .frame(height: markdownToolbarHeight)
+                        }
+                        
+                        MarkdownToolbar(
+                            text: $submitPollPostViewModel.content,
+                            selectedRange: $bodySelectedRange,
+                            toolbarHeight: $markdownToolbarHeight,
+                            focusedField: $markdownToolbarFocusedField,
+                            enableImageUpload: true,
+                            onImageUpload: {
+                                showEmbeddedImagesSheet = true
+                            }
+                        )
+                    }
                 }
                 
                 KeyboardToolbar {
@@ -153,6 +150,17 @@ struct SubmitPollPostView: View {
                     UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
             }
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .onAppear {
+                            width = geo.size.width
+                        }
+                        .onChange(of: geo.size.width) { oldValue, newValue in
+                            width = newValue
+                        }
+                }
+            )
         }
         .frame(maxHeight: .infinity)
         .themedNavigationBar()
@@ -282,10 +290,83 @@ struct SubmitPollPostView: View {
             )
         )
     }
+}
+
+private struct ContentView: View {
+    @Binding var title: String
+    @Binding var content: String
+    @Binding var bodySelectedRange: NSRange
+    @Binding var contentTextViewCanFocus: Bool
+    let focusedField: FocusState<FieldType?>.Binding
+    @Binding var votingDuration: Int
+    @Binding var pollOptions: [String]
     
-    private enum FieldType: Hashable {
-        case title
-        case option(Int)
+    var body: some View {
+        CustomTextField(
+            "Title",
+            text: $title,
+            keyboardType: .default,
+            showBorder: false,
+            fieldType: .title,
+            focusedField: focusedField
+        )
+        .lineLimit(1...5)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        
+        MarkdownTextField(
+            hint: "Content",
+            text: $content,
+            selectedRange: $bodySelectedRange,
+            canFocus: $contentTextViewCanFocus
+        )
+        .contentShape(Rectangle())
+        .padding(16)
+        
+        CustomDivider()
+        
+        Menu {
+            ForEach(1..<8, id: \.self) { index in
+                Button(index == 1 ? "1 day" : "\(index) days") {
+                    votingDuration = index
+                }
+            }
+        } label: {
+            HStack(spacing: 8) {
+                RowText("Voting Duration: \(votingDuration) \(votingDuration > 1 ? "days" : "day")")
+                    .primaryText()
+                
+                SwiftUI.Image(systemName: "chevron.down")
+                    .primaryIcon()
+            }
+            .padding(.horizontal, 16)
+        }
+        .padding(.top, 16)
+        
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(0..<6, id: \.self) { index in
+                let placeholder = index < 2
+                ? "Option \(index + 1) (Required)"
+                : "Option \(index + 1)"
+                
+                CustomTextField(
+                    placeholder,
+                    text: $pollOptions[index],
+                    singleLine: true,
+                    keyboardType: .default,
+                    showBorder: false,
+                    fieldType: .option(index),
+                    focusedField: focusedField
+                )
+                .submitLabel(.done)
+                .padding(.horizontal, 16)
+                .padding(.top, 16)
+            }
+        }
     }
 }
 
+private enum FieldType: Hashable {
+    case title
+    case option(Int)
+}
