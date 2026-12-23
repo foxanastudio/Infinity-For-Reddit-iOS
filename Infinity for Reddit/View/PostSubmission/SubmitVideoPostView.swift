@@ -30,6 +30,7 @@ struct SubmitVideoPostView: View {
     @State private var selectedVideoItem: PhotosPickerItem? = nil
     @State private var processingVideoTask: Task<Void, Never>? = nil
     @State private var showNoSubredditAlert: Bool = false
+    @State private var width: CGFloat = 0
     
     init() {
         _postSubmissionContextViewModel = StateObject(
@@ -46,83 +47,110 @@ struct SubmitVideoPostView: View {
     var body: some View {
         RootView {
             VStack(spacing: 0) {
-                ZStack {
-                    VStack(spacing: 0) {
+                if width >= LayoutConstants.minimumWidthForSplitView {
+                    HStack(spacing: 0) {
                         ScrollView {
                             VStack(spacing: 0) {
-                                UserPicker {
-                                    submitVideoPostViewModel.selectedAccount = $0
-                                }
-                                
-                                PostSubmissionSubredditChooserView(postSubmissionContextViewModel: postSubmissionContextViewModel) { subscribedSubredditData in
-                                    postSubmissionContextViewModel.selectedSubreddit = subscribedSubredditData
-                                } onShowNoSubredditAlert: {
-                                    showNoSubredditAlert = true
-                                }
-                                
-                                CustomDivider()
-                                
-                                PostSubmissionContextView(postSubmissionContextViewModel: postSubmissionContextViewModel)
-                                
-                                CustomDivider()
-                                
-                                CustomTextField(
-                                    "Title",
-                                    text: $submitVideoPostViewModel.title,
-                                    keyboardType: .default,
-                                    showBorder: false,
-                                    fieldType: .title,
-                                    focusedField: $focusedField
+                                PostSubmissionMetadataView(
+                                    postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                    showBottomDivider: false,
+                                    onAccountSelected: {
+                                        submitVideoPostViewModel.selectedAccount = $0
+                                    },
+                                    onShowNoSubredditAlert: {
+                                        showNoSubredditAlert = true
+                                    }
                                 )
-                                .lineLimit(1...5)
-                                .padding(.horizontal, 16)
-                                .padding(.top, 16)
-
-                                MarkdownTextField(hint: "Content", text: $submitVideoPostViewModel.content, selectedRange: $bodySelectedRange, canFocus: $contentTextViewCanFocus, minHeight: 100)
-                                    .contentShape(Rectangle())
-                                    .padding(16)
-                                
-                                if let videoURL = submitVideoPostViewModel.videoURL {
-                                    VStack (spacing: 16) {
-                                        Button(action: {
-                                            submitVideoPostViewModel.clearVideo()
-                                        }) {
-                                            Text("Select again")
-                                                .colorAccentText()
-                                        }
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                        
-                                        InlineVideoPlayerWithSelfContainedViewModel(videoURL: videoURL, aspectRatio: nil, muteVideo: true, isSensitive: false)
-                                            .frame(maxWidth: .infinity)
-                                            .frame(height: 400)
-                                            .cornerRadius(8)
-                                    }
-                                    .padding(.horizontal, 16)
-                                } else {
-                                    if processingVideoTask == nil {
-                                        SelectVideoToolbar(
-                                            onCameraTap: { showCamera = true },
-                                            onPhotoPickerTap: { showVideoPicker = true }
-                                        )
-                                        .frame(maxWidth: .infinity)
-                                    } else {
-                                        ProgressIndicator()
-                                            .padding(.top, 100)
-                                    }
-                                }
                             }
                         }
+                        .frame(maxWidth: .infinity)
                         
-                        Spacer()
-                            .frame(height: markdownToolbarHeight)
+                        ZStack {
+                            VStack(spacing: 0) {
+                                ScrollView {
+                                    VStack(spacing: 0) {
+                                        ContentView(
+                                            title: $submitVideoPostViewModel.title,
+                                            content: $submitVideoPostViewModel.content,
+                                            bodySelectedRange: $bodySelectedRange,
+                                            contentTextViewCanFocus: $contentTextViewCanFocus,
+                                            focusedField: $focusedField,
+                                            processingVideoTask: $processingVideoTask,
+                                            videoURL: submitVideoPostViewModel.videoURL,
+                                            clearVideo: {
+                                                submitVideoPostViewModel.clearVideo()
+                                            },
+                                            onCameraTap: {
+                                                showCamera = true
+                                            },
+                                            onPhotoPickerTap: {
+                                                showVideoPicker = true
+                                            }
+                                        )
+                                    }
+                                }
+                                
+                                Spacer()
+                                    .frame(height: markdownToolbarHeight)
+                            }
+                            
+                            MarkdownToolbar(
+                                text: $submitVideoPostViewModel.content,
+                                selectedRange: $bodySelectedRange,
+                                toolbarHeight: $markdownToolbarHeight,
+                                focusedField: $markdownToolbarFocusedField
+                            )
+                        }
+                        .frame(maxWidth: .infinity)
                     }
-                    
-                    MarkdownToolbar(
-                        text: $submitVideoPostViewModel.content,
-                        selectedRange: $bodySelectedRange,
-                        toolbarHeight: $markdownToolbarHeight,
-                        focusedField: $markdownToolbarFocusedField
-                    )
+                } else {
+                    ZStack {
+                        VStack(spacing: 0) {
+                            ScrollView {
+                                VStack(spacing: 0) {
+                                    PostSubmissionMetadataView(
+                                        postSubmissionContextViewModel: postSubmissionContextViewModel,
+                                        showBottomDivider: true,
+                                        onAccountSelected: {
+                                            submitVideoPostViewModel.selectedAccount = $0
+                                        },
+                                        onShowNoSubredditAlert: {
+                                            showNoSubredditAlert = true
+                                        }
+                                    )
+                                    
+                                    ContentView(
+                                        title: $submitVideoPostViewModel.title,
+                                        content: $submitVideoPostViewModel.content,
+                                        bodySelectedRange: $bodySelectedRange,
+                                        contentTextViewCanFocus: $contentTextViewCanFocus,
+                                        focusedField: $focusedField,
+                                        processingVideoTask: $processingVideoTask,
+                                        videoURL: submitVideoPostViewModel.videoURL,
+                                        clearVideo: {
+                                            submitVideoPostViewModel.clearVideo()
+                                        },
+                                        onCameraTap: {
+                                            showCamera = true
+                                        },
+                                        onPhotoPickerTap: {
+                                            showVideoPicker = true
+                                        }
+                                    )
+                                }
+                            }
+                            
+                            Spacer()
+                                .frame(height: markdownToolbarHeight)
+                        }
+                        
+                        MarkdownToolbar(
+                            text: $submitVideoPostViewModel.content,
+                            selectedRange: $bodySelectedRange,
+                            toolbarHeight: $markdownToolbarHeight,
+                            focusedField: $markdownToolbarFocusedField
+                        )
+                    }
                 }
                 
                 KeyboardToolbar {
@@ -132,6 +160,17 @@ struct SubmitVideoPostView: View {
                     UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
                 }
             }
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .onAppear {
+                            width = geo.size.width
+                        }
+                        .onChange(of: geo.size.width) { oldValue, newValue in
+                            width = newValue
+                        }
+                }
+            )
         }
         .frame(maxHeight: .infinity)
         .themedNavigationBar()
@@ -246,10 +285,6 @@ struct SubmitVideoPostView: View {
             )
         )
     }
-    
-    private enum FieldType: Hashable {
-        case title
-    }
 }
 
 private struct SelectVideoToolbar: View {
@@ -284,4 +319,68 @@ private struct SelectVideoToolbar: View {
         }
         .padding(16)
     }
+}
+
+private struct ContentView: View {
+    @Binding var title: String
+    @Binding var content: String
+    @Binding var bodySelectedRange: NSRange
+    @Binding var contentTextViewCanFocus: Bool
+    let focusedField: FocusState<FieldType?>.Binding
+    @Binding var processingVideoTask: Task<Void, Never>?
+    let videoURL: URL?
+    let clearVideo: () -> Void
+    let onCameraTap: () -> Void
+    let onPhotoPickerTap: () -> Void
+    
+    var body: some View {
+        CustomTextField(
+            "Title",
+            text: $title,
+            keyboardType: .default,
+            showBorder: false,
+            fieldType: .title,
+            focusedField: focusedField
+        )
+        .lineLimit(1...5)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+
+        MarkdownTextField(hint: "Content", text: $content, selectedRange: $bodySelectedRange, canFocus: $contentTextViewCanFocus, minHeight: 100)
+            .contentShape(Rectangle())
+            .padding(16)
+        
+        if let videoURL {
+            VStack (spacing: 16) {
+                Button(action: {
+                    clearVideo()
+                }) {
+                    Text("Select again")
+                        .colorAccentText()
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                
+                InlineVideoPlayerWithSelfContainedViewModel(videoURL: videoURL, aspectRatio: nil, muteVideo: true, isSensitive: false)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 400)
+                    .cornerRadius(8)
+            }
+            .padding(.horizontal, 16)
+        } else {
+            if processingVideoTask == nil {
+                SelectVideoToolbar(
+                    onCameraTap: onCameraTap,
+                    onPhotoPickerTap: onPhotoPickerTap
+                )
+                .frame(maxWidth: .infinity)
+            } else {
+                ProgressIndicator()
+                    .padding(.top, 100)
+            }
+        }
+    }
+}
+
+private enum FieldType: Hashable {
+    case title
 }

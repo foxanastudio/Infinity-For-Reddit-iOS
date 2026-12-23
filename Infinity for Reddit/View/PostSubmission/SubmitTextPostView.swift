@@ -102,7 +102,7 @@ struct SubmitTextPostView: View {
                                 VStack(spacing: 0) {
                                     PostSubmissionMetadataView(
                                         postSubmissionContextViewModel: postSubmissionContextViewModel,
-                                        showBottomDivider: false,
+                                        showBottomDivider: true,
                                         onAccountSelected: {
                                             submitTextPostViewModel.selectedAccount = $0
                                         },
