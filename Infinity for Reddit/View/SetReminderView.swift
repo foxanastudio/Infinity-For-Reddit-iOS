@@ -49,7 +49,7 @@ struct SetReminderView: View {
                         ForEach(predefinedTimes, id: \.1) { text, time in
                             Button(action: {
                                 reminderTime = Date(timeInterval: TimeInterval(time), since: Date())
-                                print("Timer set for \(time)")
+                                printInDebugOnly("Timer set for \(time)")
                             }) {
                                 Text(text)
                             }

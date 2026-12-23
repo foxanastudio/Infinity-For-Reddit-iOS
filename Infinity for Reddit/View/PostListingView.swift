@@ -67,7 +67,6 @@ struct PostListingView: View {
          externalPostFilter: PostFilter?,
          handleToolbarMenu: Bool,
          showFilterPostsOption: Bool,
-         scrollProxy: ScrollViewProxy?,
          pauseLazyModeExternalFlag: Bool,
          onStartLazyMode: (() -> Void)?,
          onStopLazyMode: (() -> Void)?,
@@ -90,7 +89,6 @@ struct PostListingView: View {
         self.isInListDetailView = isInListDetailView
         self.onSelectPost = onSelectPost
         
-        _scrollProxy = State(initialValue: scrollProxy)
         _postListingViewModel = StateObject(
             wrappedValue: PostListingViewModel(
                 postListingMetadata: postListingMetadata,

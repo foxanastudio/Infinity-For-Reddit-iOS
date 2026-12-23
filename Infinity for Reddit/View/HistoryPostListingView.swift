@@ -44,17 +44,26 @@ struct HistoryPostListingView: View {
     @AppStorage(GesturesButtonsUserDefaultsUtils.postRightSwipeActionKey, store: .gesturesButtons) private var postRightSwipeAction: Int = SwipeAction.downvote.rawValue
 
     private let historyPostListingMetadata: HistoryPostListingMetadata
-    private let handleToolbarMenu: Bool
+    private let handleNavigationBarMenu: Bool
     private let showFilterPostsOption: Bool
+    private var pauseLazyModeExternalFlag: Bool = false
+    private let isInListDetailView: Bool
+    private let onSelectPost: ((Post, Double) -> Void)?
     
     init(historyPostListingMetadata: HistoryPostListingMetadata,
-         externalPostFilter: PostFilter? = nil,
-         handleToolbarMenu: Bool = true,
-         showFilterPostsOption: Bool = true
+         externalPostFilter: PostFilter?,
+         handleNavigationBarMenu: Bool,
+         showFilterPostsOption: Bool,
+         pauseLazyModeExternalFlag: Bool,
+         isInListDetailView: Bool,
+         onSelectPost: ((Post, Double) -> Void)?
     ) {
         self.historyPostListingMetadata = historyPostListingMetadata
-        self.handleToolbarMenu = handleToolbarMenu
+        self.handleNavigationBarMenu = handleNavigationBarMenu
         self.showFilterPostsOption = showFilterPostsOption
+        self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
+        self.isInListDetailView = isInListDetailView
+        self.onSelectPost = onSelectPost
         
         _historyPostListingViewModel = StateObject(
             wrappedValue: HistoryPostListingViewModel(
@@ -125,9 +134,10 @@ struct HistoryPostListingView: View {
                                     },
                                     onReadPost: {
                                         await historyPostListingViewModel.readPost(post: post, markPostsAsRead: saveReadPosts, limitHistorySize: limitHistorySize, historyLimit: historyLimit)
-                                    }
+                                    },
+                                    onSelectPost: onSelectPost
                                 )
-                                .limitedWidth()
+                                .limitedWidth(isInListDetailView: isInListDetailView)
                                 .id(ObjectIdentifier(post))
                                 .listPlainItemNoInsets()
                                 .onAppear {
@@ -216,8 +226,8 @@ struct HistoryPostListingView: View {
                 }
             }
         }
-        .applyIf(handleToolbarMenu) {
-            $0.toolbar {
+        .toolbar {
+            if handleNavigationBarMenu {
                 NavigationBarMenu()
             }
         }
@@ -252,6 +262,17 @@ struct HistoryPostListingView: View {
         )
         .onChange(of: lazyModeState) {
             setUpMenu()
+        }
+        .onChange(of: pauseLazyModeExternalFlag) { _, newValue in
+            if newValue {
+                if lazyModeState == .started {
+                    pauseLazyMode(resetScrolledPost: false)
+                }
+            } else {
+                if lazyModeState == .paused {
+                    resumeLazyMode()
+                }
+            }
         }
         .onChange(of: historyPostListingViewModel.showMediaDownloadFinishedMessageTrigger) {
             snackbarManager.showSnackbar(.info("Download complete."))
@@ -436,7 +457,7 @@ struct HistoryPostListingView: View {
             })
         }
         
-        navigationBarMenuKey = navigationBarMenuManager.push(options)
+        navigationBarMenuKey = navigationBarMenuManager.push(options, sectionName: isInListDetailView ? "Post Listing" : nil)
     }
     
     private func onPostTypeClicked(post: Post) {

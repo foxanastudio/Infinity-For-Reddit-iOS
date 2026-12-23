@@ -37,7 +37,7 @@ final class VideoPlayerPool: ObservableObject {
         onPlay: () -> Void
     ) -> AVPlayer {
         if let existingPlayer = playerDict[id] {
-            print("existing player")
+            printInDebugOnly("existing player")
             updateUsage(id)
             return existingPlayer
         }

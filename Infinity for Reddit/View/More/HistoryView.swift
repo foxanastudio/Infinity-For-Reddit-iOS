@@ -13,7 +13,7 @@ struct HistoryView: View {
     @EnvironmentObject var accountViewModel: AccountViewModel
     
     var body: some View {
-        HistoryPostListingView(historyPostListingMetadata: HistoryPostListingMetadata(
+        HistoryPostListingAdaptiveView(historyPostListingMetadata: HistoryPostListingMetadata(
             historyPostListingType: .read
         ))
         .themedNavigationBar()

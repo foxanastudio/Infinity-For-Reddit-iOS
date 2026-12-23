@@ -208,7 +208,7 @@ public class ModMailConversation: NSObject, Identifiable {
                     }
                 }
             } catch {
-                print("Failed to parse ModMailItem \(id): \(error)")
+                printInDebugOnly("Failed to parse ModMailItem \(id): \(error)")
                 continue
             }
         }

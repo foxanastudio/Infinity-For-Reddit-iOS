@@ -15,7 +15,7 @@ struct UpvotedView: View {
     var body: some View {
         Group {
             if accountViewModel.account.isAnonymous() {
-                HistoryPostListingView(historyPostListingMetadata: HistoryPostListingMetadata(
+                HistoryPostListingAdaptiveView(historyPostListingMetadata: HistoryPostListingMetadata(
                     historyPostListingType: .upvoted
                 ))
             } else {

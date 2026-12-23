@@ -20,7 +20,6 @@ struct PostListingAdaptiveView: View {
     private let externalPostFilter: PostFilter?
     private var isSubredditPostListing: Bool = false
     private let showFilterPostsOption: Bool
-    private let scrollProxy: ScrollViewProxy?
     private var onStartLazyMode: (() -> Void)?
     private var onStopLazyMode: (() -> Void)?
     private var onScroll: (() -> Void)?
@@ -40,14 +39,12 @@ struct PostListingAdaptiveView: View {
         self.handlePostListingNavigationBarMenu = handleToolbarMenu
         self.showFilterPostsOption = showFilterPostsOption
         self.isPresented = isPresented
-        self.scrollProxy = nil
     }
     
     init(postListingMetadata: PostListingMetadata,
          externalPostFilter: PostFilter? = nil,
          handleToolbarMenu: Bool,
          showFilterPostsOption: Bool = true,
-         scrollProxy: ScrollViewProxy? = nil,
          pauseLazyModeExternalFlag: Bool,
          onStartLazyMode: (() -> Void)? = nil,
          onStopLazyMode: (() -> Void)? = nil,
@@ -61,7 +58,6 @@ struct PostListingAdaptiveView: View {
         }
         self.handlePostListingNavigationBarMenu = handleToolbarMenu
         self.showFilterPostsOption = showFilterPostsOption
-        self.scrollProxy = scrollProxy
         self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
         self.onStartLazyMode = onStartLazyMode
         self.onStopLazyMode = onStopLazyMode
@@ -71,44 +67,43 @@ struct PostListingAdaptiveView: View {
     
     var body: some View {
         if UIDevice.current.userInterfaceIdiom == .pad {
-            AdaptiveListDetailScaffold(
-                selection: $selectedPost,
-                list: { post in
-                    PostListingView(
-                        postListingMetadata: postListingMetadata,
-                        externalPostFilter: externalPostFilter,
-                        handleToolbarMenu: handlePostListingNavigationBarMenu,
-                        showFilterPostsOption: showFilterPostsOption,
-                        scrollProxy: scrollProxy,
-                        pauseLazyModeExternalFlag: pauseLazyModeExternalFlag,
-                        onStartLazyMode: onStartLazyMode,
-                        onStopLazyMode: onStopLazyMode,
-                        onScroll: onScroll,
-                        isPresented: isPresented,
-                        isInListDetailView: true,
-                        onSelectPost: { post, videoPlaybackTime in
-                            self.videoPlaybackTime = videoPlaybackTime
-                            self.selectedPost = post
-                        }
-                    )
-                    .themedNavigationBar()
-                    .addTitleToInlineNavigationBar("Popular")
-                },
-                detail: { post, isCompact, onBack in
-                    PostDetailsView(
-                        postDetailsInput: .post(post),
-                        videoPlaybackTime: videoPlaybackTime,
-                        isInListDetailView: true
-                    )
-                },
-                emptyDetailView: {
-                    ContentUnavailableView(
-                        "No Post Selected",
-                        systemImage: "text.bubble",
-                        description: Text("Select a post from the list to view its comments.")
-                    )
-                }
-            )
+            RootView {
+                AdaptiveListDetailScaffold(
+                    selection: $selectedPost,
+                    list: { post in
+                        PostListingView(
+                            postListingMetadata: postListingMetadata,
+                            externalPostFilter: externalPostFilter,
+                            handleToolbarMenu: handlePostListingNavigationBarMenu,
+                            showFilterPostsOption: showFilterPostsOption,
+                            pauseLazyModeExternalFlag: pauseLazyModeExternalFlag,
+                            onStartLazyMode: onStartLazyMode,
+                            onStopLazyMode: onStopLazyMode,
+                            onScroll: onScroll,
+                            isPresented: isPresented,
+                            isInListDetailView: true,
+                            onSelectPost: { post, videoPlaybackTime in
+                                self.videoPlaybackTime = videoPlaybackTime
+                                self.selectedPost = post
+                            }
+                        )
+                    },
+                    detail: { post, isCompact, onBack in
+                        PostDetailsView(
+                            postDetailsInput: .post(post),
+                            videoPlaybackTime: videoPlaybackTime,
+                            isInListDetailView: true
+                        )
+                    },
+                    emptyDetailView: {
+                        ContentUnavailableView(
+                            "No Post Selected",
+                            systemImage: "text.bubble",
+                            description: Text("Select a post from the list to view its comments.")
+                        )
+                    }
+                )
+            }
             .onChange(of: selectedPost) { _, newValue in
                 handlePostListingNavigationBarMenu = newValue == nil
                 pauseLazyModeExternalFlag.toggle()
@@ -119,7 +114,6 @@ struct PostListingAdaptiveView: View {
                 externalPostFilter: externalPostFilter,
                 handleToolbarMenu: handlePostListingNavigationBarMenu,
                 showFilterPostsOption: showFilterPostsOption,
-                scrollProxy: scrollProxy,
                 pauseLazyModeExternalFlag: pauseLazyModeExternalFlag,
                 onStartLazyMode: onStartLazyMode,
                 onStopLazyMode: onStopLazyMode,

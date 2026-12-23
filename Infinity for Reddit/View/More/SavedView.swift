@@ -25,11 +25,11 @@ struct SavedView: View {
                 TabView(selection: $selectedOption) {
                     Group {
                         if accountViewModel.account.isAnonymous() {
-                            HistoryPostListingView(
+                            HistoryPostListingAdaptiveView(
                                 historyPostListingMetadata: HistoryPostListingMetadata(
                                     historyPostListingType: .saved
                                 ),
-                                handleToolbarMenu: false
+                                handleHistoryPostListingNavigationBarMenu: false
                             )
                             .tag(0)
                         } else {

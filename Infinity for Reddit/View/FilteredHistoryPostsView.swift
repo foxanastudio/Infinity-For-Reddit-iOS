@@ -26,10 +26,10 @@ struct FilteredHistoryPostsView: View {
     }
     
     var body: some View {
-        HistoryPostListingView(
+        HistoryPostListingAdaptiveView(
             historyPostListingMetadata: historyPostListingMetadata,
             externalPostFilter: filteredHistoryPostsViewModel.postFilter,
-            handleToolbarMenu: false,
+            handleHistoryPostListingNavigationBarMenu: false,
             showFilterPostsOption: false
         )
         .addTitleToInlineNavigationBar("Filtered Posts")
