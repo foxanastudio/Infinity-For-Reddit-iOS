@@ -27,7 +27,6 @@ struct PostListingAdaptiveView: View {
     
     init(postListingMetadata: PostListingMetadata,
          externalPostFilter: PostFilter? = nil,
-         handleToolbarMenu: Bool = true,
          showFilterPostsOption: Bool = true,
          isPresented: Bool = true
     ) {
@@ -36,14 +35,12 @@ struct PostListingAdaptiveView: View {
         if case .subreddit = postListingMetadata.postListingType {
             isSubredditPostListing = true
         }
-        self.handlePostListingNavigationBarMenu = handleToolbarMenu
         self.showFilterPostsOption = showFilterPostsOption
         self.isPresented = isPresented
     }
     
     init(postListingMetadata: PostListingMetadata,
          externalPostFilter: PostFilter? = nil,
-         handleToolbarMenu: Bool,
          showFilterPostsOption: Bool = true,
          pauseLazyModeExternalFlag: Bool,
          onStartLazyMode: (() -> Void)? = nil,
@@ -56,7 +53,6 @@ struct PostListingAdaptiveView: View {
         if case .subreddit = postListingMetadata.postListingType {
             isSubredditPostListing = true
         }
-        self.handlePostListingNavigationBarMenu = handleToolbarMenu
         self.showFilterPostsOption = showFilterPostsOption
         self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
         self.onStartLazyMode = onStartLazyMode

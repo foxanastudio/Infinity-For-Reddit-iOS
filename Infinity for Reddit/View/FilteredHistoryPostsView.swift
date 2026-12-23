@@ -29,15 +29,11 @@ struct FilteredHistoryPostsView: View {
         HistoryPostListingAdaptiveView(
             historyPostListingMetadata: historyPostListingMetadata,
             externalPostFilter: filteredHistoryPostsViewModel.postFilter,
-            handleHistoryPostListingNavigationBarMenu: false,
             showFilterPostsOption: false
         )
         .addTitleToInlineNavigationBar("Filtered Posts")
         .themedNavigationBar()
         .id(filteredHistoryPostsViewModel.postFilter)
-        .toolbar {
-            NavigationBarMenu()
-        }
         .onAppear {
             if let key = navigationBarMenuKey {
                 navigationBarMenuManager.pop(key: key)

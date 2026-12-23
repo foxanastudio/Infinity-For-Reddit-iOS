@@ -20,13 +20,11 @@ struct HistoryPostListingAdaptiveView: View {
     
     init(historyPostListingMetadata: HistoryPostListingMetadata,
          externalPostFilter: PostFilter? = nil,
-         handleHistoryPostListingNavigationBarMenu: Bool = true,
          showFilterPostsOption: Bool = true,
          isPresented: Bool = true
     ) {
         self.historyPostListingMetadata = historyPostListingMetadata
         self.externalPostFilter = externalPostFilter
-        self.handleHistoryPostListingNavigationBarMenu = handleHistoryPostListingNavigationBarMenu
         self.showFilterPostsOption = showFilterPostsOption
     }
     

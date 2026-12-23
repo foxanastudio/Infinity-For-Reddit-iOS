@@ -28,8 +28,7 @@ struct SavedView: View {
                             HistoryPostListingAdaptiveView(
                                 historyPostListingMetadata: HistoryPostListingMetadata(
                                     historyPostListingType: .saved
-                                ),
-                                handleHistoryPostListingNavigationBarMenu: false
+                                )
                             )
                             .tag(0)
                         } else {
@@ -39,8 +38,7 @@ struct SavedView: View {
                                     pathComponents: ["username": accountViewModel.account.username, "where": UserWhere.saved.rawValue],
                                     queries: nil,
                                     params: nil
-                                ),
-                                handleToolbarMenu: false
+                                )
                             )
                             .tag(0)
                         }

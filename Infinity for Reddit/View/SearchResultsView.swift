@@ -58,7 +58,6 @@ struct SearchResultsView: View {
                             queries: ["q": searchResultsViewModel.query, "type": "link"],
                             params: nil
                         ),
-                        handleToolbarMenu: isIpad(),
                         isPresented: selectedTab == 0
                     )
                     .opacity(selectedTab == 0 ? 1 : 0)
