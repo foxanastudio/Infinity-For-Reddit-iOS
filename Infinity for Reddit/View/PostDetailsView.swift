@@ -73,19 +73,22 @@ struct PostDetailsView: View {
     private let playbackTimeToSeekToInitially: Double
     private let isInListDetailView: Bool
     private let thingModerationRepository: ThingModerationRepositoryProtocol
+    private let isPresented: Bool
     
     init(
         postDetailsInput: PostDetailsInput,
         //isFromSubredditPostListing: Bool,
         isContinueThread: Bool = false,
         videoPlaybackTime: Double = 0,
-        isInListDetailView: Bool
+        isInListDetailView: Bool,
+        isPresented: Bool
     ) {
         //self.isFromSubredditPostListing = isFromSubredditPostListing
         self.playbackTimeToSeekToInitially = videoPlaybackTime
         self.isInListDetailView = isInListDetailView
         let thingModerationRepository = ThingModerationRepository()
         self.thingModerationRepository = thingModerationRepository
+        self.isPresented = isPresented
         
         _postDetailsViewModel = StateObject(
             wrappedValue: PostDetailsViewModel(
@@ -694,7 +697,11 @@ struct PostDetailsView: View {
         .onChange(of: postDetailsViewModel.showAllGalleryMediaDownloadFinishedMessageTrigger) {
             snackbarManager.showSnackbar(.info("Gallery download complete."))
         }
-        .task(id: postDetailsViewModel.loadPostAndCommentsTaskId) {
+        .task(id: taskKey) {
+            guard isPresented else {
+                return
+            }
+            
             await postDetailsViewModel.initialLoadPostAndComments()
         }
         .themedNavigationBar()
@@ -726,6 +733,9 @@ struct PostDetailsView: View {
             if let listProxy, let commentItem = postDetailsViewModel.commentItemToScrollTo {
                 scrollToComment(listProxy: listProxy, commentItem: commentItem, animated: false, allowCommentMore: true)
             }
+        }
+        .onChange(of: isPresented) { _, newValue in
+            setUpMenu()
         }
         .wrapContentSheet(isPresented: $showSortTypeSheet) {
             SortTypeKindSheet(
@@ -1078,56 +1088,104 @@ struct PostDetailsView: View {
         return geometryProxy.size.width > 500 && separatePostAndComments
     }
     
+    private var taskKey: LoadPostAndCommentsTaskKey {
+        LoadPostAndCommentsTaskKey(
+            loadPostsAndCommentsTaskId: postDetailsViewModel.loadPostAndCommentsTaskId,
+            isPresented: isPresented
+        )
+    }
+    
     private func setUpMenu() {
-        if let key = navigationBarMenuKey {
-            navigationBarMenuManager.pop(key: key)
-        }
-        
-        var menuItems: [NavigationBarMenuItem]
-        if AccountViewModel.shared.account.username == postDetailsViewModel.post?.author {
-            if postDetailsViewModel.post?.canEditBody == true {
-                menuItems = [
-                    NavigationBarMenuItem(title: "Refresh") {
-                        postDetailsViewModel.refreshPostAndComments()
-                    },
-                    
-                    NavigationBarMenuItem(title: "Sort") {
-                        showSortTypeSheet = true
-                    },
-                    
-                    NavigationBarMenuItem(title: postDetailsViewModel.post?.hidden ?? false ? "Unhide post" : "Hide post") {
-                        postDetailsViewModel.toggleHidePost {
-                            setUpMenu()
+        if isPresented {
+            if let key = navigationBarMenuKey {
+                navigationBarMenuManager.pop(key: key)
+            }
+            
+            var menuItems: [NavigationBarMenuItem]
+            if AccountViewModel.shared.account.username == postDetailsViewModel.post?.author {
+                if postDetailsViewModel.post?.canEditBody == true {
+                    menuItems = [
+                        NavigationBarMenuItem(title: "Refresh") {
+                            postDetailsViewModel.refreshPostAndComments()
+                        },
+                        
+                        NavigationBarMenuItem(title: "Sort") {
+                            showSortTypeSheet = true
+                        },
+                        
+                        NavigationBarMenuItem(title: postDetailsViewModel.post?.hidden ?? false ? "Unhide post" : "Hide post") {
+                            postDetailsViewModel.toggleHidePost {
+                                setUpMenu()
+                            }
+                        },
+                        
+                        NavigationBarMenuItem(title: "Edit post") {
+                            editPost()
+                        },
+                        
+                        NavigationBarMenuItem(title: "Delete post") {
+                            withAnimation(.linear(duration: 0.2)) {
+                                activeAlert = .deletePost
+                            }
+                        },
+                        
+                        NavigationBarMenuItem(title: postDetailsViewModel.post?.over18 ?? false ? "Unmark Sensitive" : "Mark Sensitive") {
+                            postDetailsViewModel.toggleSensitive {
+                                setUpMenu()
+                            }
+                        },
+                        
+                        NavigationBarMenuItem(title: postDetailsViewModel.post?.spoiler ?? false ? "Unmark Spoiler" : "Mark Spoiler") {
+                            postDetailsViewModel.toggleSpoiler {
+                                setUpMenu()
+                            }
+                        },
+                        
+                        NavigationBarMenuItem(title: "Edit Flair") {
+                            postDetailsViewModel.fetchFlairs()
+                            showSelectFlairSheet = true
                         }
-                    },
-                    
-                    NavigationBarMenuItem(title: "Edit post") {
-                        editPost()
-                    },
-                    
-                    NavigationBarMenuItem(title: "Delete post") {
-                        withAnimation(.linear(duration: 0.2)) {
-                            activeAlert = .deletePost
+                    ]
+                } else {
+                    menuItems = [
+                        NavigationBarMenuItem(title: "Refresh") {
+                            postDetailsViewModel.refreshPostAndComments()
+                        },
+                        
+                        NavigationBarMenuItem(title: "Sort") {
+                            showSortTypeSheet = true
+                        },
+                        
+                        NavigationBarMenuItem(title: postDetailsViewModel.post?.hidden ?? false ? "Unhide post" : "Hide post") {
+                            postDetailsViewModel.toggleHidePost {
+                                setUpMenu()
+                            }
+                        },
+                        
+                        NavigationBarMenuItem(title: "Delete post") {
+                            withAnimation(.linear(duration: 0.2)) {
+                                activeAlert = .deletePost
+                            }
+                        },
+                        
+                        NavigationBarMenuItem(title: postDetailsViewModel.post?.over18 ?? false ? "Unmark Sensitive" : "Mark Sensitive") {
+                            postDetailsViewModel.toggleSensitive {
+                                setUpMenu()
+                            }
+                        },
+                        
+                        NavigationBarMenuItem(title: postDetailsViewModel.post?.spoiler ?? false ? "Unmark Spoiler" : "Mark Spoiler") {
+                            postDetailsViewModel.toggleSpoiler {
+                                setUpMenu()
+                            }
+                        },
+                        
+                        NavigationBarMenuItem(title: "Edit Flair") {
+                            postDetailsViewModel.fetchFlairs()
+                            showSelectFlairSheet = true
                         }
-                    },
-                    
-                    NavigationBarMenuItem(title: postDetailsViewModel.post?.over18 ?? false ? "Unmark Sensitive" : "Mark Sensitive") {
-                        postDetailsViewModel.toggleSensitive {
-                            setUpMenu()
-                        }
-                    },
-                    
-                    NavigationBarMenuItem(title: postDetailsViewModel.post?.spoiler ?? false ? "Unmark Spoiler" : "Mark Spoiler") {
-                        postDetailsViewModel.toggleSpoiler {
-                            setUpMenu()
-                        }
-                    },
-                    
-                    NavigationBarMenuItem(title: "Edit Flair") {
-                        postDetailsViewModel.fetchFlairs()
-                        showSelectFlairSheet = true
-                    }
-                ]
+                    ]
+                }
             } else {
                 menuItems = [
                     NavigationBarMenuItem(title: "Refresh") {
@@ -1142,107 +1200,73 @@ struct PostDetailsView: View {
                         postDetailsViewModel.toggleHidePost {
                             setUpMenu()
                         }
-                    },
-                    
-                    NavigationBarMenuItem(title: "Delete post") {
-                        withAnimation(.linear(duration: 0.2)) {
-                            activeAlert = .deletePost
-                        }
-                    },
-                    
-                    NavigationBarMenuItem(title: postDetailsViewModel.post?.over18 ?? false ? "Unmark Sensitive" : "Mark Sensitive") {
-                        postDetailsViewModel.toggleSensitive {
-                            setUpMenu()
-                        }
-                    },
-                    
-                    NavigationBarMenuItem(title: postDetailsViewModel.post?.spoiler ?? false ? "Unmark Spoiler" : "Mark Spoiler") {
-                        postDetailsViewModel.toggleSpoiler {
-                            setUpMenu()
-                        }
-                    },
-                    
-                    NavigationBarMenuItem(title: "Edit Flair") {
-                        postDetailsViewModel.fetchFlairs()
-                        showSelectFlairSheet = true
                     }
                 ]
             }
-        } else {
-            menuItems = [
-                NavigationBarMenuItem(title: "Refresh") {
-                    postDetailsViewModel.refreshPostAndComments()
-                },
-                
-                NavigationBarMenuItem(title: "Sort") {
-                    showSortTypeSheet = true
-                },
-                
-                NavigationBarMenuItem(title: postDetailsViewModel.post?.hidden ?? false ? "Unhide post" : "Hide post") {
-                    postDetailsViewModel.toggleHidePost {
-                        setUpMenu()
+            
+            if !accountViewModel.account.isAnonymous() && postDetailsViewModel.post?.canReply == true {
+                menuItems.append(
+                    NavigationBarMenuItem(title: "Send comment") {
+                        sendComment()
                     }
-                }
-            ]
-        }
-        
-        if !accountViewModel.account.isAnonymous() && postDetailsViewModel.post?.canReply == true {
-            menuItems.append(
-                NavigationBarMenuItem(title: "Send comment") {
-                    sendComment()
-                }
-            )
-        }
-        
-        if postDetailsViewModel.post?.isCrosspostable ?? false {
-            menuItems.append(
-                NavigationBarMenuItem(title: "Crosspost") {
+                )
+            }
+            
+            if postDetailsViewModel.post?.isCrosspostable ?? false {
+                menuItems.append(
+                    NavigationBarMenuItem(title: "Crosspost") {
+                        guard let post = postDetailsViewModel.post else {
+                            return
+                        }
+                        navigationManager.append(AppNavigation.crosspost(postToBeCrossposted: post))
+                    }
+                )
+            }
+            
+            if postDetailsViewModel.post?.canModPost ?? false {
+                menuItems.append(
+                    NavigationBarMenuItem(title: "Moderate") {
+                        guard postDetailsViewModel.post != nil else {
+                            return
+                        }
+                        
+                        showPostModerationSheet = true
+                    }
+                )
+            }
+            
+            menuItems.append(contentsOf: [
+                NavigationBarMenuItem(title: "Add to Post Filter") {
                     guard let post = postDetailsViewModel.post else {
                         return
                     }
-                    navigationManager.append(AppNavigation.crosspost(postToBeCrossposted: post))
-                }
-            )
-        }
-        
-        if postDetailsViewModel.post?.canModPost ?? false {
-            menuItems.append(
-                NavigationBarMenuItem(title: "Moderate") {
-                    guard postDetailsViewModel.post != nil else {
+                    navigationManager.append(SettingsViewNavigation.postFilter(postToBeAdded: post))
+                },
+                
+                NavigationBarMenuItem(title: "Report") {
+                    guard let post = postDetailsViewModel.post else {
                         return
                     }
                     
-                    showPostModerationSheet = true
-                }
-            )
-        }
-        
-        menuItems.append(contentsOf: [
-            NavigationBarMenuItem(title: "Add to Post Filter") {
-                guard let post = postDetailsViewModel.post else {
-                    return
-                }
-                navigationManager.append(SettingsViewNavigation.postFilter(postToBeAdded: post))
-            },
-            
-            NavigationBarMenuItem(title: "Report") {
-                guard let post = postDetailsViewModel.post else {
-                    return
-                }
+                    if AccountViewModel.shared.account.isAnonymous() {
+                        navigationManager.openLink("https://www.reddit.com/report")
+                    } else {
+                        navigationManager.append(AppNavigation.report(subredditName: post.subreddit, thingFullname: post.name))
+                    }
+                },
                 
-                if AccountViewModel.shared.account.isAnonymous() {
-                    navigationManager.openLink("https://www.reddit.com/report")
-                } else {
-                    navigationManager.append(AppNavigation.report(subredditName: post.subreddit, thingFullname: post.name))
+                NavigationBarMenuItem(title: "Search") {
+                    showSearchPanel = true
                 }
-            },
+            ])
             
-            NavigationBarMenuItem(title: "Search") {
-                showSearchPanel = true
+            navigationBarMenuKey = navigationBarMenuManager.push(menuItems, sectionName: isInListDetailView ? "Post" : nil)
+        } else {
+            guard let navigationBarMenuKey else {
+                return
             }
-        ])
-        
-        navigationBarMenuKey = navigationBarMenuManager.push(menuItems, sectionName: isInListDetailView ? "Post" : nil)
+            navigationBarMenuManager.pop(key: navigationBarMenuKey)
+        }
     }
     
     private func sendComment() {
@@ -1388,6 +1412,11 @@ struct PostDetailsView: View {
     
     private enum FieldType: Hashable {
         case search
+    }
+    
+    struct LoadPostAndCommentsTaskKey: Hashable {
+        let loadPostsAndCommentsTaskId: UUID
+        let isPresented: Bool
     }
 }
 

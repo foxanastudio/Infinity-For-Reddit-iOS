@@ -49,7 +49,8 @@ struct CustomNavigationStack<Content: View>: View {
                         PostDetailsView(
                             postDetailsInput: postDetailsInput,
                             videoPlaybackTime: videoPlaybackTime,
-                            isInListDetailView: isInListDetailView
+                            isInListDetailView: isInListDetailView,
+                            isPresented: true
                         )
                         .environmentObject(navigationManager)
                         .environmentObject(commentSubmissionShareableViewModel)
@@ -58,7 +59,8 @@ struct CustomNavigationStack<Content: View>: View {
                         PostDetailsView(
                             postDetailsInput: PostDetailsInput.postAndCommentId(postId: postId, commentId: commentId),
                             isContinueThread: isContinueThread,
-                            isInListDetailView: isInListDetailView
+                            isInListDetailView: isInListDetailView,
+                            isPresented: true
                         )
                         .environmentObject(navigationManager)
                         .environmentObject(commentSubmissionShareableViewModel)

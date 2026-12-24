@@ -88,7 +88,8 @@ struct PostListingAdaptiveView: View {
                         PostDetailsView(
                             postDetailsInput: .post(post),
                             videoPlaybackTime: videoPlaybackTime,
-                            isInListDetailView: true
+                            isInListDetailView: true,
+                            isPresented: isPresented
                         )
                     },
                     emptyDetailView: {

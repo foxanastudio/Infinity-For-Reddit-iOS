@@ -17,6 +17,7 @@ struct HistoryPostListingAdaptiveView: View {
     private let externalPostFilter: PostFilter?
     private var isSubredditPostListing: Bool = false
     private let showFilterPostsOption: Bool
+    private let isPresented: Bool
     
     init(historyPostListingMetadata: HistoryPostListingMetadata,
          externalPostFilter: PostFilter? = nil,
@@ -26,6 +27,7 @@ struct HistoryPostListingAdaptiveView: View {
         self.historyPostListingMetadata = historyPostListingMetadata
         self.externalPostFilter = externalPostFilter
         self.showFilterPostsOption = showFilterPostsOption
+        self.isPresented = isPresented
     }
     
     var body: some View {
@@ -51,7 +53,8 @@ struct HistoryPostListingAdaptiveView: View {
                         PostDetailsView(
                             postDetailsInput: .post(post),
                             videoPlaybackTime: videoPlaybackTime,
-                            isInListDetailView: true
+                            isInListDetailView: true,
+                            isPresented: isPresented
                         )
                     },
                     emptyDetailView: {
