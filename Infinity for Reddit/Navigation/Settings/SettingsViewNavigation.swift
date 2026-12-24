@@ -27,4 +27,51 @@ enum SettingsViewNavigation: Hashable {
     case advanced
     case manageSubscription
     case about
+    
+    var navigationBarTitle: String {
+        return switch self {
+        case .notification:
+            "Notification"
+        case .interface:
+            "Interface"
+        case .theme:
+            "Theme"
+        case .video:
+            "Video"
+        case .gesturesAndButtons:
+            "Gestures & Buttons"
+        case .security:
+            "Security"
+        case .dataSavingMode:
+            "Data Saving Mode"
+        case .proxy:
+            "Proxy"
+        case .postHistory:
+            "Post History"
+        case .contentSensitivityFilter:
+            "Content Sensitivity Filter"
+        case .postFilter:
+            "Post Filter"
+        case .createOrEditPostFilter:
+            ""
+        case .postFilterUsageListing:
+            "Post Filter Usage"
+        case .commentFilter:
+            "Comment Filter"
+        case .createOrEditCommentFilter:
+            ""
+        case .commentFilterUsageListing:
+            "Comment Filter Usage"
+        case .sortType:
+            "Sort Type"
+        case .miscellaneous:
+            "Miscellaneous"
+        case .advanced:
+            "Advanced"
+        case .manageSubscription:
+            ""
+        case .about:
+            "About"
+        }
+    }
 }

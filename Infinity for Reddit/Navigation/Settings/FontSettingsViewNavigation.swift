@@ -7,5 +7,11 @@
 
 enum FontSettingsViewNavigation: Hashable {
     case fontPreview
+    
+    var navigationBarTitle: String {
+        switch self {
+        case .fontPreview:
+            return "Font Preview"
+        }
+    }
 }
-

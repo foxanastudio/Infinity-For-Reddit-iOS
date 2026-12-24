@@ -12,6 +12,7 @@ import UniformTypeIdentifiers
 
 struct InterfaceFontSettingsView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
+    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
 
     @AppStorage(InterfaceFontUserDefaultsUtils.fontFamilyKey, store: .interfaceFont) private var fontFamily: Int = 0
     @AppStorage(InterfaceFontUserDefaultsUtils.fontScaleKey, store: .interfaceFont) private var fontSize: Int = 2
@@ -25,14 +26,17 @@ struct InterfaceFontSettingsView: View {
     @State private var uploadErrorMessage = ""
     @State private var customFontDisplayName: String?
     
-    
     var body: some View {
         RootView {
             List {
                 PreferenceEntry(
                     title: "Font Preview"
                 ) {
-                    navigationManager.append(FontSettingsViewNavigation.fontPreview)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(FontSettingsViewNavigation.fontPreview, FontSettingsViewNavigation.fontPreview.navigationBarTitle)
+                    } else {
+                        navigationManager.append(FontSettingsViewNavigation.fontPreview)
+                    }
                 }
                 .listPlainItemNoInsets()
                 

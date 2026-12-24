@@ -11,4 +11,19 @@ enum InterfaceSettingsViewNavigation: Hashable {
     case post
     case postDetails
     case comment
+    
+    var navigationBarTitle: String {
+        return switch self {
+        case .font:
+            "Font"
+        case .timeFormat:
+            "Time Format"
+        case .post:
+            "Post"
+        case .postDetails:
+            "Post Details"
+        case .comment:
+            "Comment"
+        }
+    }
 }

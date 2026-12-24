@@ -10,93 +10,162 @@ import Swinject
 import GRDB
 
 struct SettingsView: View {
-    @EnvironmentObject var navigationManager: NavigationManager
+    @EnvironmentObject private var navigationManager: NavigationManager
+    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
     
     var body: some View {
         RootView {
             List {
                 PreferenceEntryWithBackground(title: "Notification", icon: "bell", top: true) {
-                    navigationManager.append(SettingsViewNavigation.notification)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.notification, SettingsViewNavigation.notification.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.notification)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Interface", icon: "display") {
-                    navigationManager.append(SettingsViewNavigation.interface)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.interface, SettingsViewNavigation.interface.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.interface)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Theme", icon: "paintpalette") {
-                    navigationManager.append(SettingsViewNavigation.theme)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.theme, SettingsViewNavigation.theme.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.theme)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Video", icon: "video") {
-                    navigationManager.append(SettingsViewNavigation.video)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.video, SettingsViewNavigation.video.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.video)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Gestures & Buttons", icon: "hand.point.up.left", bottom: true) {
-                    navigationManager.append(SettingsViewNavigation.gesturesAndButtons)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.gesturesAndButtons, SettingsViewNavigation.gesturesAndButtons.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.gesturesAndButtons)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Security", icon: "lock.shield", top: true) {
-                    navigationManager.append(SettingsViewNavigation.security)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.security, SettingsViewNavigation.security.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.security)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Data Saving Mode", icon: "dollarsign.bank.building") {
-                    navigationManager.append(SettingsViewNavigation.dataSavingMode)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.dataSavingMode)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Proxy", icon: "arrow.trianglehead.branch", bottom: true) {
-                    navigationManager.append(SettingsViewNavigation.proxy)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.proxy, SettingsViewNavigation.proxy.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.proxy)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Post History", icon: "clock", top: true) {
-                    navigationManager.append(SettingsViewNavigation.postHistory)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.postHistory, SettingsViewNavigation.postHistory.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.postHistory)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Content Sensitivity Filter", icon: "figure.child.and.lock") {
-                    navigationManager.append(SettingsViewNavigation.contentSensitivityFilter)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.contentSensitivityFilter, SettingsViewNavigation.contentSensitivityFilter.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.contentSensitivityFilter)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Post Filter", icon: "line.3.horizontal.decrease.circle") {
-                    navigationManager.append(SettingsViewNavigation.postFilter())
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.postFilter(), SettingsViewNavigation.postFilter().navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.postFilter())
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Comment Filter", icon: "line.3.horizontal.decrease.circle", bottom: true) {
-                    navigationManager.append(SettingsViewNavigation.commentFilter())
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.commentFilter())
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Sort Type", icon: "arrow.up.arrow.down.circle", top: true) {
-                    navigationManager.append(SettingsViewNavigation.sortType)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.sortType, SettingsViewNavigation.sortType.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.sortType)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Miscellaneous", icon: "gearshape.2") {
-                    navigationManager.append(SettingsViewNavigation.miscellaneous)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.miscellaneous, SettingsViewNavigation.miscellaneous.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.miscellaneous)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Advanced", icon: "wrench.and.screwdriver", bottom: true) {
-                    navigationManager.append(SettingsViewNavigation.advanced)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.advanced, SettingsViewNavigation.advanced.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.advanced)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "Manage Subscription", icon: "crown", top: true) {
-                    navigationManager.append(SettingsViewNavigation.manageSubscription)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.manageSubscription, SettingsViewNavigation.manageSubscription.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.manageSubscription)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntryWithBackground(title: "About", icon: "questionmark.circle") {
-                    navigationManager.append(SettingsViewNavigation.about)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.about, SettingsViewNavigation.about.navigationBarTitle)
+                    } else {
+                        navigationManager.append(SettingsViewNavigation.about)
+                    }
                 }
                 .listPlainItemNoInsets()
                 

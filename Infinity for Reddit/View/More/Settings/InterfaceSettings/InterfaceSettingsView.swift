@@ -12,6 +12,7 @@ import GRDB
 struct InterfaceSettingsView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     @EnvironmentObject private var accountViewModel: AccountViewModel
+    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
 
     @AppStorage(InterfaceUserDefaultsUtils.defaultSearchResultTabKey, store: .interface) private var defaultSearchResultTab: Int = 0
     @AppStorage(InterfaceUserDefaultsUtils.voteButtonsOnTheRightKey, store: .interface) private var voteButtonsOnTheRight: Bool = false
@@ -29,7 +30,11 @@ struct InterfaceSettingsView: View {
                     title: "Font",
                     icon: "textformat.size"
                 ) {
-                    navigationManager.append(InterfaceSettingsViewNavigation.font)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.font, InterfaceSettingsViewNavigation.font.navigationBarTitle)
+                    } else {
+                        navigationManager.append(InterfaceSettingsViewNavigation.font)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
@@ -60,21 +65,33 @@ struct InterfaceSettingsView: View {
                     title: "Time Format",
                     icon: "clock"
                 ) {
-                    navigationManager.append(InterfaceSettingsViewNavigation.timeFormat)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.timeFormat, InterfaceSettingsViewNavigation.timeFormat.navigationBarTitle)
+                    } else {
+                        navigationManager.append(InterfaceSettingsViewNavigation.timeFormat)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntry(
                     title: "Post"
                 ) {
-                    navigationManager.append(InterfaceSettingsViewNavigation.post)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.post, InterfaceSettingsViewNavigation.post.navigationBarTitle)
+                    } else {
+                        navigationManager.append(InterfaceSettingsViewNavigation.post)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
                 PreferenceEntry(
                     title: "Post Details"
                 ) {
-                    navigationManager.append(InterfaceSettingsViewNavigation.postDetails)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.postDetails, InterfaceSettingsViewNavigation.postDetails.navigationBarTitle)
+                    } else {
+                        navigationManager.append(InterfaceSettingsViewNavigation.postDetails)
+                    }
                 }
                 .listPlainItemNoInsets()
                 
@@ -82,7 +99,11 @@ struct InterfaceSettingsView: View {
                     title: "Comment",
                     icon: "text.bubble"
                 ) {
-                    navigationManager.append(InterfaceSettingsViewNavigation.comment)
+                    if isIpad() {
+                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.comment, InterfaceSettingsViewNavigation.comment.navigationBarTitle)
+                    } else {
+                        navigationManager.append(InterfaceSettingsViewNavigation.comment)
+                    }
                 }
                 .listPlainItemNoInsets()
                 

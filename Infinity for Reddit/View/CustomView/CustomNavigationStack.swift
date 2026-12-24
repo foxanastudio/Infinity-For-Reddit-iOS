@@ -236,7 +236,7 @@ struct CustomNavigationStack<Content: View>: View {
                             .environmentObject(commentSubmissionShareableViewModel)
                             .environmentObject(postEditingShareableViewModel)
                     case .settings:
-                        SettingsView()
+                        SettingsAdaptiveView()
                             .environmentObject(navigationManager)
                     case .test:
                         TestView()

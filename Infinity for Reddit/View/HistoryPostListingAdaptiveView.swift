@@ -31,7 +31,7 @@ struct HistoryPostListingAdaptiveView: View {
     }
     
     var body: some View {
-        if UIDevice.current.userInterfaceIdiom == .pad {
+        if isIpad() {
             RootView {
                 AdaptiveListDetailScaffold(
                     selection: $selectedPost,

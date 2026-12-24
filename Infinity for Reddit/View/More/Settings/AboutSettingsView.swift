@@ -9,6 +9,7 @@ import SwiftUI
 
 struct AboutSettingsView: View {
     @EnvironmentObject var navigationManager: NavigationManager
+    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
     
     var body: some View {
         RootView {
@@ -17,13 +18,21 @@ struct AboutSettingsView: View {
                     PreferenceEntry(
                         title: "Acknowledgement"
                     ) {
-                        navigationManager.append(AboutSettingsViewNavigation.acknowledgement)
+                        if isIpad() {
+                            settingsAdaptiveNavigationSharedViewModel.append(AboutSettingsViewNavigation.acknowledgement, AboutSettingsViewNavigation.acknowledgement.navigationBarTitle)
+                        } else {
+                            navigationManager.append(AboutSettingsViewNavigation.acknowledgement)
+                        }
                     }
                     
                     PreferenceEntry(
                         title: "Credits"
                     ) {
-                        navigationManager.append(AboutSettingsViewNavigation.credits)
+                        if isIpad() {
+                            settingsAdaptiveNavigationSharedViewModel.append(AboutSettingsViewNavigation.credits, AboutSettingsViewNavigation.credits.navigationBarTitle)
+                        } else {
+                            navigationManager.append(AboutSettingsViewNavigation.credits)
+                        }
                     }
                     
                     PreferenceEntry(
