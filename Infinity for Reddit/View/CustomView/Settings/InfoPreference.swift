@@ -33,6 +33,6 @@ struct InfoPreference: View {
             
             CustomDivider()
         }
-        .limitedWidth()
+        .limitedWidth(isInListDetailView: isIpad())
     }
 }

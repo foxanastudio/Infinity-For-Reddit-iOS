@@ -47,6 +47,6 @@ struct SliderPreference: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
-        .limitedWidth()
+        .limitedWidth(isInListDetailView: isIpad())
     }
 }

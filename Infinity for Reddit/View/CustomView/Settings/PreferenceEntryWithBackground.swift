@@ -20,7 +20,14 @@ struct PreferenceEntryWithBackground: View {
     
     let backgroundShape: RoundedCorner
     
-    init(title: String, subtitle: String? = nil, icon: String? = nil, top: Bool = false, bottom: Bool = false, action: @escaping () -> Void) {
+    init(
+        title: String,
+        subtitle: String? = nil,
+        icon: String? = nil,
+        top: Bool = false,
+        bottom: Bool = false,
+        action: @escaping () -> Void
+    ) {
         self.title = title
         self.subtitle = subtitle
         self.icon = icon
@@ -73,6 +80,6 @@ struct PreferenceEntryWithBackground: View {
         }
         .padding(.top, top ? 16 : 2)
         .padding(.horizontal, 16)
-        .limitedWidth()
+        .limitedWidth(isInListDetailView: isIpad())
     }
 }

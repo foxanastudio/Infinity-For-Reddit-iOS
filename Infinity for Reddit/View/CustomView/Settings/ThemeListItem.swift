@@ -25,6 +25,6 @@ struct ThemeListItem: View {
             .padding(16)
             .contentShape(Rectangle())
         }
-        .limitedWidth()
+        .limitedWidth(isInListDetailView: isIpad())
     }
 }

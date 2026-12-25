@@ -50,7 +50,7 @@ struct GenericPickerPreference: View {
                     .primaryIcon()
             }
             .padding(16)
-            .limitedWidth()
+            .limitedWidth(isInListDetailView: isIpad())
         }
         .compositingGroup()
     }

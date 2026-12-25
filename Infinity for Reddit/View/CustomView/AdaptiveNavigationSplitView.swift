@@ -48,7 +48,7 @@ struct AdaptiveNavigationSplitView<
             let detailIsVisibleInCompactMode = !isExpanded && !adaptiveNavigationSplitViewNavigationState.destination.isEmpty
 
             let layout: AnyLayout = isExpanded
-                ? AnyLayout(HStackLayout(spacing: 16))
+                ? AnyLayout(HStackLayout(spacing: 0))
                 : AnyLayout(ZStackLayout(alignment: .leading))
 
             layout {

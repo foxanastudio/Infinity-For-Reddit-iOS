@@ -16,7 +16,11 @@ struct SettingsView: View {
     var body: some View {
         RootView {
             List {
-                PreferenceEntryWithBackground(title: "Notification", icon: "bell", top: true) {
+                PreferenceEntryWithBackground(
+                    title: "Notification",
+                    icon: "bell",
+                    top: true
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.notification, SettingsViewNavigation.notification.navigationBarTitle)
                     } else {
@@ -25,7 +29,10 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Interface", icon: "display") {
+                PreferenceEntryWithBackground(
+                    title: "Interface",
+                    icon: "display"
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.interface, SettingsViewNavigation.interface.navigationBarTitle)
                     } else {
@@ -34,7 +41,10 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Theme", icon: "paintpalette") {
+                PreferenceEntryWithBackground(
+                    title: "Theme",
+                    icon: "paintpalette"
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.theme, SettingsViewNavigation.theme.navigationBarTitle)
                     } else {
@@ -43,7 +53,10 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Video", icon: "video") {
+                PreferenceEntryWithBackground(
+                    title: "Video",
+                    icon: "video"
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.video, SettingsViewNavigation.video.navigationBarTitle)
                     } else {
@@ -52,7 +65,11 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Gestures & Buttons", icon: "hand.point.up.left", bottom: true) {
+                PreferenceEntryWithBackground(
+                    title: "Gestures & Buttons",
+                    icon: "hand.point.up.left",
+                    bottom: true
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.gesturesAndButtons, SettingsViewNavigation.gesturesAndButtons.navigationBarTitle)
                     } else {
@@ -61,7 +78,11 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Security", icon: "lock.shield", top: true) {
+                PreferenceEntryWithBackground(
+                    title: "Security",
+                    icon: "lock.shield",
+                    top: true
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.security, SettingsViewNavigation.security.navigationBarTitle)
                     } else {
@@ -70,7 +91,10 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Data Saving Mode", icon: "dollarsign.bank.building") {
+                PreferenceEntryWithBackground(
+                    title: "Data Saving Mode",
+                    icon: "dollarsign.bank.building"
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
                     } else {
@@ -79,7 +103,11 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Proxy", icon: "arrow.trianglehead.branch", bottom: true) {
+                PreferenceEntryWithBackground(
+                    title: "Proxy",
+                    icon: "arrow.trianglehead.branch",
+                    bottom: true
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.proxy, SettingsViewNavigation.proxy.navigationBarTitle)
                     } else {
@@ -88,7 +116,11 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Post History", icon: "clock", top: true) {
+                PreferenceEntryWithBackground(
+                    title: "Post History",
+                    icon: "clock",
+                    top: true
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.postHistory, SettingsViewNavigation.postHistory.navigationBarTitle)
                     } else {
@@ -97,7 +129,10 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Content Sensitivity Filter", icon: "figure.child.and.lock") {
+                PreferenceEntryWithBackground(
+                    title: "Content Sensitivity Filter",
+                    icon: "figure.child.and.lock"
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.contentSensitivityFilter, SettingsViewNavigation.contentSensitivityFilter.navigationBarTitle)
                     } else {
@@ -106,7 +141,10 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Post Filter", icon: "line.3.horizontal.decrease.circle") {
+                PreferenceEntryWithBackground(
+                    title: "Post Filter",
+                    icon: "line.3.horizontal.decrease.circle"
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.postFilter(), SettingsViewNavigation.postFilter().navigationBarTitle)
                     } else {
@@ -115,7 +153,11 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Comment Filter", icon: "line.3.horizontal.decrease.circle", bottom: true) {
+                PreferenceEntryWithBackground(
+                    title: "Comment Filter",
+                    icon: "line.3.horizontal.decrease.circle",
+                    bottom: true
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
                     } else {
@@ -124,7 +166,11 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Sort Type", icon: "arrow.up.arrow.down.circle", top: true) {
+                PreferenceEntryWithBackground(
+                    title: "Sort Type",
+                    icon: "arrow.up.arrow.down.circle",
+                    top: true
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.sortType, SettingsViewNavigation.sortType.navigationBarTitle)
                     } else {
@@ -133,7 +179,10 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Miscellaneous", icon: "gearshape.2") {
+                PreferenceEntryWithBackground(
+                    title: "Miscellaneous",
+                    icon: "gearshape.2"
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.miscellaneous, SettingsViewNavigation.miscellaneous.navigationBarTitle)
                     } else {
@@ -142,7 +191,11 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Advanced", icon: "wrench.and.screwdriver", bottom: true) {
+                PreferenceEntryWithBackground(
+                    title: "Advanced",
+                    icon: "wrench.and.screwdriver",
+                    bottom: true
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.advanced, SettingsViewNavigation.advanced.navigationBarTitle)
                     } else {
@@ -151,7 +204,11 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Manage Subscription", icon: "crown", top: true) {
+                PreferenceEntryWithBackground(
+                    title: "Manage Subscription",
+                    icon: "crown",
+                    top: true
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.manageSubscription, SettingsViewNavigation.manageSubscription.navigationBarTitle)
                     } else {
@@ -160,7 +217,10 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "About", icon: "questionmark.circle") {
+                PreferenceEntryWithBackground(
+                    title: "About",
+                    icon: "questionmark.circle"
+                ) {
                     if isIpad() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.about, SettingsViewNavigation.about.navigationBarTitle)
                     } else {
@@ -169,17 +229,27 @@ struct SettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Privacy Policy", icon: "hand.raised.circle") {
+                PreferenceEntryWithBackground(
+                    title: "Privacy Policy",
+                    icon: "hand.raised.circle"
+                ) {
                     navigationManager.openLink("https://foxanastudio.com/infinity-privacy")
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Terms of Use", icon: "doc.text") {
+                PreferenceEntryWithBackground(
+                    title: "Terms of Use",
+                    icon: "doc.text"
+                ) {
                     navigationManager.openLink("https://www.apple.com/legal/internet-services/itunes/dev/stdeula")
                 }
                 .listPlainItemNoInsets()
                 
-                PreferenceEntryWithBackground(title: "Reddit User Agreement", icon: "text.document", bottom: true) {
+                PreferenceEntryWithBackground(
+                    title: "Reddit User Agreement",
+                    icon: "text.document",
+                    bottom: true
+                ) {
                     navigationManager.openLink("https://www.redditinc.com/policies/user-agreement")
                 }
                 .listPlainItemNoInsets()
