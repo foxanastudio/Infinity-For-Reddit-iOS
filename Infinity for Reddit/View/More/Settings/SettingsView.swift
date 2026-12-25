@@ -11,14 +11,14 @@ import GRDB
 
 struct SettingsView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
-    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
+    @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
     
     var body: some View {
         RootView {
             List {
                 PreferenceEntryWithBackground(title: "Notification", icon: "bell", top: true) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.notification, SettingsViewNavigation.notification.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.notification, SettingsViewNavigation.notification.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.notification)
                     }
@@ -27,7 +27,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Interface", icon: "display") {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.interface, SettingsViewNavigation.interface.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.interface, SettingsViewNavigation.interface.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.interface)
                     }
@@ -36,7 +36,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Theme", icon: "paintpalette") {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.theme, SettingsViewNavigation.theme.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.theme, SettingsViewNavigation.theme.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.theme)
                     }
@@ -45,7 +45,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Video", icon: "video") {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.video, SettingsViewNavigation.video.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.video, SettingsViewNavigation.video.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.video)
                     }
@@ -54,7 +54,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Gestures & Buttons", icon: "hand.point.up.left", bottom: true) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.gesturesAndButtons, SettingsViewNavigation.gesturesAndButtons.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.gesturesAndButtons, SettingsViewNavigation.gesturesAndButtons.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.gesturesAndButtons)
                     }
@@ -63,7 +63,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Security", icon: "lock.shield", top: true) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.security, SettingsViewNavigation.security.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.security, SettingsViewNavigation.security.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.security)
                     }
@@ -72,7 +72,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Data Saving Mode", icon: "dollarsign.bank.building") {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.dataSavingMode)
                     }
@@ -81,7 +81,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Proxy", icon: "arrow.trianglehead.branch", bottom: true) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.proxy, SettingsViewNavigation.proxy.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.proxy, SettingsViewNavigation.proxy.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.proxy)
                     }
@@ -90,7 +90,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Post History", icon: "clock", top: true) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.postHistory, SettingsViewNavigation.postHistory.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.postHistory, SettingsViewNavigation.postHistory.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.postHistory)
                     }
@@ -99,7 +99,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Content Sensitivity Filter", icon: "figure.child.and.lock") {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.contentSensitivityFilter, SettingsViewNavigation.contentSensitivityFilter.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.contentSensitivityFilter, SettingsViewNavigation.contentSensitivityFilter.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.contentSensitivityFilter)
                     }
@@ -108,7 +108,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Post Filter", icon: "line.3.horizontal.decrease.circle") {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.postFilter(), SettingsViewNavigation.postFilter().navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.postFilter(), SettingsViewNavigation.postFilter().navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.postFilter())
                     }
@@ -117,7 +117,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Comment Filter", icon: "line.3.horizontal.decrease.circle", bottom: true) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.commentFilter())
                     }
@@ -126,7 +126,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Sort Type", icon: "arrow.up.arrow.down.circle", top: true) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.sortType, SettingsViewNavigation.sortType.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.sortType, SettingsViewNavigation.sortType.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.sortType)
                     }
@@ -135,7 +135,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Miscellaneous", icon: "gearshape.2") {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.miscellaneous, SettingsViewNavigation.miscellaneous.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.miscellaneous, SettingsViewNavigation.miscellaneous.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.miscellaneous)
                     }
@@ -144,7 +144,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Advanced", icon: "wrench.and.screwdriver", bottom: true) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.advanced, SettingsViewNavigation.advanced.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.advanced, SettingsViewNavigation.advanced.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.advanced)
                     }
@@ -153,7 +153,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "Manage Subscription", icon: "crown", top: true) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.manageSubscription, SettingsViewNavigation.manageSubscription.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.manageSubscription, SettingsViewNavigation.manageSubscription.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.manageSubscription)
                     }
@@ -162,7 +162,7 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(title: "About", icon: "questionmark.circle") {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(SettingsViewNavigation.about, SettingsViewNavigation.about.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.about, SettingsViewNavigation.about.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.about)
                     }

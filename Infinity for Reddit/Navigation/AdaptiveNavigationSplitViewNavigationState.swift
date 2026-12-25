@@ -1,5 +1,5 @@
 //
-//  SettingsAdaptiveNavigationSharedViewModel.swift
+//  AdaptiveNavigationSplitViewNavigationState.swift
 //  Infinity for Reddit
 //
 //  Created by Docile Alligator on 2026-12-24.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-class SettingsAdaptiveNavigationSharedViewModel: ObservableObject {
+class AdaptiveNavigationSplitViewNavigationState: ObservableObject {
     @Published var destination: [AnyHashable] = []
     @Published var navigationBarTitle: [String] = []
     

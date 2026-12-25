@@ -10,20 +10,19 @@ import SwiftUI
 struct SettingsAdaptiveView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     
-    @StateObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel = SettingsAdaptiveNavigationSharedViewModel()
-    
-    @State private var columnVisibility = NavigationSplitViewVisibility.all
+    @StateObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState = AdaptiveNavigationSplitViewNavigationState()
     
     var body: some View {
         if isIpad() {
             RootView {
-                NavigationSplitView(columnVisibility: $columnVisibility) {
-                    SettingsView()
-                        .environmentObject(navigationManager)
-                        .environmentObject(settingsAdaptiveNavigationSharedViewModel)
-                } detail: {
-                    RootView {
-                        if let destination = settingsAdaptiveNavigationSharedViewModel.destination.last as? SettingsViewNavigation {
+                AdaptiveNavigationSplitView(
+                    adaptiveNavigationSplitViewNavigationState: adaptiveNavigationSplitViewNavigationState,
+                    content: {
+                        SettingsView()
+                            .environmentObject(navigationManager)
+                    },
+                    detail: { destination, isCompact in
+                        if let destination = destination as? SettingsViewNavigation {
                             switch destination {
                             case SettingsViewNavigation.notification:
                                 NotificationSettingsView()
@@ -31,11 +30,9 @@ struct SettingsAdaptiveView: View {
                             case .interface:
                                 InterfaceSettingsView()
                                     .environmentObject(navigationManager)
-                                    .environmentObject(settingsAdaptiveNavigationSharedViewModel)
                             case .theme:
                                 CustomThemeSettingsView()
                                     .environmentObject(navigationManager)
-                                    .environmentObject(settingsAdaptiveNavigationSharedViewModel)
                             case .video:
                                 VideoSettingsView()
                                     .environmentObject(navigationManager)
@@ -88,14 +85,12 @@ struct SettingsAdaptiveView: View {
                             case .about:
                                 AboutSettingsView()
                                     .environmentObject(navigationManager)
-                                    .environmentObject(settingsAdaptiveNavigationSharedViewModel)
                             }
-                        } else if let destination = settingsAdaptiveNavigationSharedViewModel.destination.last as? InterfaceSettingsViewNavigation {
+                        } else if let destination = destination as? InterfaceSettingsViewNavigation {
                             switch destination {
                             case .font:
                                 InterfaceFontSettingsView()
                                     .environmentObject(navigationManager)
-                                    .environmentObject(settingsAdaptiveNavigationSharedViewModel)
                             case .timeFormat:
                                 InterfaceTimeFormatSettingsView()
                             case .post:
@@ -105,7 +100,7 @@ struct SettingsAdaptiveView: View {
                             case .comment:
                                 InterfaceCommentSettingsView()
                             }
-                        } else if let destination = settingsAdaptiveNavigationSharedViewModel.destination.last as? AboutSettingsViewNavigation {
+                        } else if let destination = destination as? AboutSettingsViewNavigation {
                             switch destination {
                             case .acknowledgement:
                                 AcknowledgementView()
@@ -114,7 +109,7 @@ struct SettingsAdaptiveView: View {
                                 CreditsView()
                                     .environmentObject(navigationManager)
                             }
-                        } else if let destination = settingsAdaptiveNavigationSharedViewModel.destination.last as? CustomThemeSettingsViewNavigation {
+                        } else if let destination = destination as? CustomThemeSettingsViewNavigation {
                             switch destination {
                             case .customizeCustomTheme(let customThemeId, let predefindCustomThemeName, let importedCustomTheme):
                                 CustomizeCustomThemeView(
@@ -126,43 +121,27 @@ struct SettingsAdaptiveView: View {
                             case .customThemeListing:
                                 CustomThemeListingView()
                                     .environmentObject(navigationManager)
-                                    .environmentObject(settingsAdaptiveNavigationSharedViewModel)
                             }
-                        } else if let destination = settingsAdaptiveNavigationSharedViewModel.destination.last as? FontSettingsViewNavigation {
+                        } else if let destination = destination as? FontSettingsViewNavigation {
                             switch destination {
                             case .fontPreview:
                                 InterfaceFontFontPreviewSettingsView()
                             }
-                        } else {
-                            RootView {
-                                ContentUnavailableView(
-                                    "Select a Setting",
-                                    systemImage: "gearshape",
-                                    description: Text("Choose a setting to view and customize.")
-                                )
-                            }
                         }
+                    },
+                    emptyDetailView: {
+                        ContentUnavailableView(
+                            "Select a Setting",
+                            systemImage: "gearshape",
+                            description: Text("Choose a setting to view and customize.")
+                        )
                     }
-                    .themedNavigationBar()
-                    .addTitleToInlineNavigationBar(settingsAdaptiveNavigationSharedViewModel.navigationBarTitle.last ?? "")
-                    .toolbar {
-                        if !settingsAdaptiveNavigationSharedViewModel.destination.isEmpty {
-                            ToolbarItem(placement: .topBarLeading) {
-                                Button {
-                                    settingsAdaptiveNavigationSharedViewModel.goBack()
-                                } label: {
-                                    SwiftUI.Image(systemName: "chevron.backward")
-                                        .navigationBarImage()
-                                }
-                            }
-                        }
-                    }
-                }
+                )
             }
         } else {
             SettingsView()
                 .environmentObject(navigationManager)
-                .environmentObject(settingsAdaptiveNavigationSharedViewModel)
+                .environmentObject(adaptiveNavigationSplitViewNavigationState)
         }
     }
 }

@@ -12,7 +12,7 @@ import UniformTypeIdentifiers
 
 struct InterfaceFontSettingsView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
-    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
+    @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
 
     @AppStorage(InterfaceFontUserDefaultsUtils.fontFamilyKey, store: .interfaceFont) private var fontFamily: Int = 0
     @AppStorage(InterfaceFontUserDefaultsUtils.fontScaleKey, store: .interfaceFont) private var fontSize: Int = 2
@@ -33,7 +33,7 @@ struct InterfaceFontSettingsView: View {
                     title: "Font Preview"
                 ) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(FontSettingsViewNavigation.fontPreview, FontSettingsViewNavigation.fontPreview.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(FontSettingsViewNavigation.fontPreview, FontSettingsViewNavigation.fontPreview.navigationBarTitle)
                     } else {
                         navigationManager.append(FontSettingsViewNavigation.fontPreview)
                     }

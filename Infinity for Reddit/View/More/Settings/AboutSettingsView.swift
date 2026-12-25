@@ -9,7 +9,7 @@ import SwiftUI
 
 struct AboutSettingsView: View {
     @EnvironmentObject var navigationManager: NavigationManager
-    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
+    @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
     
     var body: some View {
         RootView {
@@ -19,7 +19,7 @@ struct AboutSettingsView: View {
                         title: "Acknowledgement"
                     ) {
                         if isIpad() {
-                            settingsAdaptiveNavigationSharedViewModel.append(AboutSettingsViewNavigation.acknowledgement, AboutSettingsViewNavigation.acknowledgement.navigationBarTitle)
+                            adaptiveNavigationSplitViewNavigationState.append(AboutSettingsViewNavigation.acknowledgement, AboutSettingsViewNavigation.acknowledgement.navigationBarTitle)
                         } else {
                             navigationManager.append(AboutSettingsViewNavigation.acknowledgement)
                         }
@@ -29,7 +29,7 @@ struct AboutSettingsView: View {
                         title: "Credits"
                     ) {
                         if isIpad() {
-                            settingsAdaptiveNavigationSharedViewModel.append(AboutSettingsViewNavigation.credits, AboutSettingsViewNavigation.credits.navigationBarTitle)
+                            adaptiveNavigationSplitViewNavigationState.append(AboutSettingsViewNavigation.credits, AboutSettingsViewNavigation.credits.navigationBarTitle)
                         } else {
                             navigationManager.append(AboutSettingsViewNavigation.credits)
                         }

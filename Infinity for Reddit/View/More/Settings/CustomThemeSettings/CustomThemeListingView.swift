@@ -11,7 +11,7 @@ import GRDB
 
 struct CustomThemeListingView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
-    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
+    @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
     
     @StateObject private var customThemeListingViewModel: CustomThemeListingViewModel
     
@@ -31,7 +31,7 @@ struct CustomThemeListingView: View {
                 ForEach(customThemeListingViewModel.customThemes, id: \.self.id) { customTheme in
                     ThemeListItem(themeName: customTheme.name, primaryColor: Color(hex: customTheme.colorPrimary)) {
                         if isIpad() {
-                            settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customTheme.id), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
+                            adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customTheme.id), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customTheme.id))
                         }

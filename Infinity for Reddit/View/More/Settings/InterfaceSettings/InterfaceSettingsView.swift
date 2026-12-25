@@ -12,7 +12,7 @@ import GRDB
 struct InterfaceSettingsView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     @EnvironmentObject private var accountViewModel: AccountViewModel
-    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
+    @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
 
     @AppStorage(InterfaceUserDefaultsUtils.defaultSearchResultTabKey, store: .interface) private var defaultSearchResultTab: Int = 0
     @AppStorage(InterfaceUserDefaultsUtils.voteButtonsOnTheRightKey, store: .interface) private var voteButtonsOnTheRight: Bool = false
@@ -31,7 +31,7 @@ struct InterfaceSettingsView: View {
                     icon: "textformat.size"
                 ) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.font, InterfaceSettingsViewNavigation.font.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.font, InterfaceSettingsViewNavigation.font.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.font)
                     }
@@ -66,7 +66,7 @@ struct InterfaceSettingsView: View {
                     icon: "clock"
                 ) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.timeFormat, InterfaceSettingsViewNavigation.timeFormat.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.timeFormat, InterfaceSettingsViewNavigation.timeFormat.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.timeFormat)
                     }
@@ -77,7 +77,7 @@ struct InterfaceSettingsView: View {
                     title: "Post"
                 ) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.post, InterfaceSettingsViewNavigation.post.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.post, InterfaceSettingsViewNavigation.post.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.post)
                     }
@@ -88,7 +88,7 @@ struct InterfaceSettingsView: View {
                     title: "Post Details"
                 ) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.postDetails, InterfaceSettingsViewNavigation.postDetails.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.postDetails, InterfaceSettingsViewNavigation.postDetails.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.postDetails)
                     }
@@ -100,7 +100,7 @@ struct InterfaceSettingsView: View {
                     icon: "text.bubble"
                 ) {
                     if isIpad() {
-                        settingsAdaptiveNavigationSharedViewModel.append(InterfaceSettingsViewNavigation.comment, InterfaceSettingsViewNavigation.comment.navigationBarTitle)
+                        adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.comment, InterfaceSettingsViewNavigation.comment.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.comment)
                     }

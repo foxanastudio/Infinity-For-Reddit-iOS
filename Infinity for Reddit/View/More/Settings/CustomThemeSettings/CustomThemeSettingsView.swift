@@ -13,7 +13,7 @@ struct CustomThemeSettingsView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     @EnvironmentObject private var customThemeViewModel: CustomThemeViewModel
     @EnvironmentObject private var snackbarManager: SnackbarManager
-    @EnvironmentObject private var settingsAdaptiveNavigationSharedViewModel: SettingsAdaptiveNavigationSharedViewModel
+    @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
     
     @AppStorage(CustomThemeUserDefaultsUtils.themeKey, store: .theme) private var theme: Int = CustomThemeUserDefaultsUtils.themeDeviceDefault
     @AppStorage(CustomThemeUserDefaultsUtils.amoledDarkKey, store: .theme) private var amoledDark: Bool = false
@@ -45,7 +45,7 @@ struct CustomThemeSettingsView: View {
                         icon: "sun.max"
                     ) {
                         if isIpad() {
-                            settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
+                            adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"))
                         }
@@ -58,7 +58,7 @@ struct CustomThemeSettingsView: View {
                         icon: "moon"
                     ) {
                         if isIpad() {
-                            settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
+                            adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"))
                         }
@@ -71,7 +71,7 @@ struct CustomThemeSettingsView: View {
                         icon: "moon"
                     ) {
                         if isIpad() {
-                            settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
+                            adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"))
                         }
@@ -83,7 +83,7 @@ struct CustomThemeSettingsView: View {
                         icon: "pencil"
                     ) {
                         if isIpad() {
-                            settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customThemeListing, CustomThemeSettingsViewNavigation.customThemeListing.navigationBarTitle)
+                            adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customThemeListing, CustomThemeSettingsViewNavigation.customThemeListing.navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customThemeListing)
                         }
@@ -95,7 +95,7 @@ struct CustomThemeSettingsView: View {
                     ForEach(CustomTheme.predefinedCustomThemes, id: \.self.name) { customTheme in
                         ThemeListItem(themeName: customTheme.name, primaryColor: Color(hex: customTheme.colorPrimary)) {
                             if isIpad() {
-                                settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(predefindCustomThemeName: customTheme.name), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
+                                adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(predefindCustomThemeName: customTheme.name), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                             } else {
                                 navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(predefindCustomThemeName: customTheme.name))
                             }
@@ -126,19 +126,19 @@ struct CustomThemeSettingsView: View {
         .wrapContentSheet(isPresented: $showCreateThemeSheet) {
             CreateThemeSheet(onCreateLightTheme: {
                 if isIpad() {
-                    settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
+                    adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                 } else {
                     navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"))
                 }
             }, onCreateDarkTheme: {
                 if isIpad() {
-                    settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
+                    adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                 } else {
                     navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"))
                 }
             }, onCreateAmoledTheme: {
                 if isIpad() {
-                    settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
+                    adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                 } else {
                     navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"))
                 }
@@ -147,7 +147,7 @@ struct CustomThemeSettingsView: View {
                     do {
                         let customTheme = try CustomTheme.fromJSON(clipboardText)
                         if isIpad() {
-                            settingsAdaptiveNavigationSharedViewModel.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(importedCustomTheme: customTheme), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
+                            adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(importedCustomTheme: customTheme), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(importedCustomTheme: customTheme))
                         }
