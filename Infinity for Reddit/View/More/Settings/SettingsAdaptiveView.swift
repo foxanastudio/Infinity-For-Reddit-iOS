@@ -138,6 +138,7 @@ struct SettingsAdaptiveView: View {
                     }
                 )
             }
+            .addTitleToInlineNavigationBar(adaptiveNavigationSplitViewNavigationState.navigationBarTitle.last ?? "Settings")
         } else {
             SettingsView()
                 .environmentObject(navigationManager)
