@@ -31,7 +31,7 @@ struct HistoryPostListingAdaptiveView: View {
     }
     
     var body: some View {
-        if isIpad() {
+        if shouldShowAdaptiveLayout() {
             RootView {
                 AdaptiveListDetailScaffold(
                     selection: $selectedPost,

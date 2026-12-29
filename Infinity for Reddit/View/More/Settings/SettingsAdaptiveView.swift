@@ -12,8 +12,10 @@ struct SettingsAdaptiveView: View {
     
     @StateObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState = AdaptiveNavigationSplitViewNavigationState()
     
+    @State private var showAdaptiveLayout = shouldShowAdaptiveLayout()
+    
     var body: some View {
-        if isIpad() {
+        if showAdaptiveLayout {
             RootView {
                 AdaptiveNavigationSplitView(
                     adaptiveNavigationSplitViewNavigationState: adaptiveNavigationSplitViewNavigationState,

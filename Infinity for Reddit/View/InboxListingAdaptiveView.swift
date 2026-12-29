@@ -26,7 +26,7 @@ struct InboxListingAdaptiveView: View {
     }
     
     var body: some View {
-        if isIpad() && messageWhere == MessageWhere.messages {
+        if shouldShowAdaptiveLayout() && messageWhere == MessageWhere.messages {
             AdaptiveListDetailScaffold(
                 selection: $selectedInbox,
                 list: { inbox in

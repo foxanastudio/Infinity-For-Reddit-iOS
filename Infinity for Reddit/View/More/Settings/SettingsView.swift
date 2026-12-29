@@ -21,7 +21,7 @@ struct SettingsView: View {
                     icon: "bell",
                     top: true
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.notification, SettingsViewNavigation.notification.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.notification)
@@ -33,7 +33,7 @@ struct SettingsView: View {
                     title: "Interface",
                     icon: "display"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.interface, SettingsViewNavigation.interface.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.interface)
@@ -45,7 +45,7 @@ struct SettingsView: View {
                     title: "Theme",
                     icon: "paintpalette"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.theme, SettingsViewNavigation.theme.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.theme)
@@ -57,7 +57,7 @@ struct SettingsView: View {
                     title: "Video",
                     icon: "video"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.video, SettingsViewNavigation.video.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.video)
@@ -70,7 +70,7 @@ struct SettingsView: View {
                     icon: "hand.point.up.left",
                     bottom: true
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.gesturesAndButtons, SettingsViewNavigation.gesturesAndButtons.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.gesturesAndButtons)
@@ -83,7 +83,7 @@ struct SettingsView: View {
                     icon: "lock.shield",
                     top: true
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.security, SettingsViewNavigation.security.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.security)
@@ -95,7 +95,7 @@ struct SettingsView: View {
                     title: "Data Saving Mode",
                     icon: "dollarsign.bank.building"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.dataSavingMode)
@@ -108,7 +108,7 @@ struct SettingsView: View {
                     icon: "arrow.trianglehead.branch",
                     bottom: true
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.proxy, SettingsViewNavigation.proxy.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.proxy)
@@ -121,7 +121,7 @@ struct SettingsView: View {
                     icon: "clock",
                     top: true
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.postHistory, SettingsViewNavigation.postHistory.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.postHistory)
@@ -133,7 +133,7 @@ struct SettingsView: View {
                     title: "Content Sensitivity Filter",
                     icon: "figure.child.and.lock"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.contentSensitivityFilter, SettingsViewNavigation.contentSensitivityFilter.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.contentSensitivityFilter)
@@ -145,7 +145,7 @@ struct SettingsView: View {
                     title: "Post Filter",
                     icon: "line.3.horizontal.decrease.circle"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.postFilter(), SettingsViewNavigation.postFilter().navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.postFilter())
@@ -158,7 +158,7 @@ struct SettingsView: View {
                     icon: "line.3.horizontal.decrease.circle",
                     bottom: true
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.commentFilter())
@@ -171,7 +171,7 @@ struct SettingsView: View {
                     icon: "arrow.up.arrow.down.circle",
                     top: true
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.sortType, SettingsViewNavigation.sortType.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.sortType)
@@ -183,7 +183,7 @@ struct SettingsView: View {
                     title: "Miscellaneous",
                     icon: "gearshape.2"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.miscellaneous, SettingsViewNavigation.miscellaneous.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.miscellaneous)
@@ -196,7 +196,7 @@ struct SettingsView: View {
                     icon: "wrench.and.screwdriver",
                     bottom: true
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.advanced, SettingsViewNavigation.advanced.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.advanced)
@@ -209,7 +209,7 @@ struct SettingsView: View {
                     icon: "crown",
                     top: true
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.manageSubscription, SettingsViewNavigation.manageSubscription.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.manageSubscription)
@@ -221,7 +221,7 @@ struct SettingsView: View {
                     title: "About",
                     icon: "questionmark.circle"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.about, SettingsViewNavigation.about.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.about)

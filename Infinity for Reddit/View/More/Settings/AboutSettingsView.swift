@@ -18,7 +18,7 @@ struct AboutSettingsView: View {
                     PreferenceEntry(
                         title: "Acknowledgement"
                     ) {
-                        if isIpad() {
+                        if shouldShowAdaptiveLayout() {
                             adaptiveNavigationSplitViewNavigationState.append(AboutSettingsViewNavigation.acknowledgement, AboutSettingsViewNavigation.acknowledgement.navigationBarTitle)
                         } else {
                             navigationManager.append(AboutSettingsViewNavigation.acknowledgement)
@@ -28,7 +28,7 @@ struct AboutSettingsView: View {
                     PreferenceEntry(
                         title: "Credits"
                     ) {
-                        if isIpad() {
+                        if shouldShowAdaptiveLayout() {
                             adaptiveNavigationSplitViewNavigationState.append(AboutSettingsViewNavigation.credits, AboutSettingsViewNavigation.credits.navigationBarTitle)
                         } else {
                             navigationManager.append(AboutSettingsViewNavigation.credits)

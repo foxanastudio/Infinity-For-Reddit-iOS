@@ -7,8 +7,8 @@
 
 import UIKit
 
-func isIpad() -> Bool {
-    return UIDevice.current.userInterfaceIdiom == .pad
+func shouldShowAdaptiveLayout() -> Bool {
+    return UIDevice.current.userInterfaceIdiom == .pad || InterfaceUserDefaultsUtils.useAdaptiveDetailLayoutIphoneDuo
 }
 
 enum LayoutConstants {

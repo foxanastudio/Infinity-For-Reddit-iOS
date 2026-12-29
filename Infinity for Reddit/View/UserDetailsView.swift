@@ -252,7 +252,7 @@ struct UserDetailsView: View {
                 }
             }
             
-            if !isIpad() {
+            if !shouldShowAdaptiveLayout() {
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationBarMenu()
                 }

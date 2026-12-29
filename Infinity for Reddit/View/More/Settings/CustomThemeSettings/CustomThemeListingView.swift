@@ -30,7 +30,7 @@ struct CustomThemeListingView: View {
             List {
                 ForEach(customThemeListingViewModel.customThemes, id: \.self.id) { customTheme in
                     ThemeListItem(themeName: customTheme.name, primaryColor: Color(hex: customTheme.colorPrimary)) {
-                        if isIpad() {
+                        if shouldShowAdaptiveLayout() {
                             adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customTheme.id), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customTheme.id))

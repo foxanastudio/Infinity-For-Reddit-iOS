@@ -217,7 +217,7 @@ struct SubredditDetailsView: View {
                         .navigationBarImage()
                 }
                 
-                if !isIpad() {
+                if !shouldShowAdaptiveLayout() {
                     NavigationBarMenu()
                 }
             }

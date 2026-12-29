@@ -54,15 +54,15 @@ struct PostListingAdaptiveView: View {
             isSubredditPostListing = true
         }
         self.showFilterPostsOption = showFilterPostsOption
-        self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
         self.onStartLazyMode = onStartLazyMode
         self.onStopLazyMode = onStopLazyMode
         self.onScroll = onScroll
         self.isPresented = isPresented
+        self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
     }
     
-    var body: some View {
-        if isIpad() {
+    var body: some View {        
+        if shouldShowAdaptiveLayout() {
             RootView {
                 AdaptiveListDetailScaffold(
                     selection: $selectedPost,

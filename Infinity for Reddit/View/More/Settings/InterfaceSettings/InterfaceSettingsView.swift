@@ -16,6 +16,7 @@ struct InterfaceSettingsView: View {
 
     @AppStorage(InterfaceUserDefaultsUtils.defaultSearchResultTabKey, store: .interface) private var defaultSearchResultTab: Int = 0
     @AppStorage(InterfaceUserDefaultsUtils.voteButtonsOnTheRightKey, store: .interface) private var voteButtonsOnTheRight: Bool = false
+    @AppStorage(InterfaceUserDefaultsUtils.useAdaptiveDetailLayoutIphoneDuoKey, store: .interface) private var useAdaptiveDetailLayoutIphoneDuo: Bool = false
     @AppStorage(InterfaceUserDefaultsUtils.lazyModeIntervalKey, store: .interface) private var lazyModeInterval: Double = 2.5
     @AppStorage(InterfaceUserDefaultsUtils.showAbsoluteNumberOfVotesKey, store: .interface) private var showAbsoluteNumberOfVotes: Bool = true
     
@@ -30,7 +31,7 @@ struct InterfaceSettingsView: View {
                     title: "Font",
                     icon: "textformat.size"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.font, InterfaceSettingsViewNavigation.font.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.font)
@@ -65,7 +66,7 @@ struct InterfaceSettingsView: View {
                     title: "Time Format",
                     icon: "clock"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.timeFormat, InterfaceSettingsViewNavigation.timeFormat.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.timeFormat)
@@ -76,7 +77,7 @@ struct InterfaceSettingsView: View {
                 PreferenceEntry(
                     title: "Post"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.post, InterfaceSettingsViewNavigation.post.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.post)
@@ -87,7 +88,7 @@ struct InterfaceSettingsView: View {
                 PreferenceEntry(
                     title: "Post Details"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.postDetails, InterfaceSettingsViewNavigation.postDetails.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.postDetails)
@@ -99,7 +100,7 @@ struct InterfaceSettingsView: View {
                     title: "Comment",
                     icon: "text.bubble"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.comment, InterfaceSettingsViewNavigation.comment.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.comment)
@@ -124,6 +125,15 @@ struct InterfaceSettingsView: View {
                     }
                 }
                 .listPlainItemNoInsets()
+                
+                if !shouldShowAdaptiveLayout() {
+                    TogglePreference(
+                        isEnabled: $useAdaptiveDetailLayoutIphoneDuo,
+                        title: "Use Adaptive Detail Layout When Available",
+                        subtitle: "Designed for iPhone Duo. May result in a less optimal layout on other iPhone models."
+                    )
+                    .listPlainItemNoInsets()
+                }
                 
                 CustomListSection("Post and Comment") {
                     TogglePreference(isEnabled: $voteButtonsOnTheRight, title: "Vote Buttons on the Right")

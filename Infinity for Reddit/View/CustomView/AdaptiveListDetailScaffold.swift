@@ -15,10 +15,12 @@ struct AdaptiveListDetailScaffold<
 >: View {
     @EnvironmentObject private var snackbarManager: SnackbarManager
     
-    @Binding private var selection: Item?
+    @State private var useAdaptiveDetailLayoutIphoneDuo = InterfaceUserDefaultsUtils.useAdaptiveDetailLayoutIphoneDuo
+    @State private var duoLeftPaneWidth: CGFloat?
+    @State private var duoRightPaneWidth: CGFloat?
+    @State private var duoHingeWidth: CGFloat?
     
-//    @State private var canGoBack: Bool = false
-//    @State private var relockCanGoBackTask: Task<Void, Never>?
+    @Binding private var selection: Item?
 
     private let expandedWidth: CGFloat
     private let listWidth: CGFloat
@@ -60,18 +62,27 @@ struct AdaptiveListDetailScaffold<
 
     var body: some View {
         GeometryReader { proxy in
-            let isExpanded = proxy.size.width >= expandedWidth
+            Color.clear
+                .onAppear {
+                    if useAdaptiveDetailLayoutIphoneDuo {
+                        if #available(anyAppleOS 27.1, *) {
+                            updateDuoDivision(proxy)
+                        }
+                    }
+                }
+            
+            let isExpanded = proxy.size.width >= expandedWidth || duoRightPaneWidth != nil
             let detailIsVisibleInCompactMode = !isExpanded && selection != nil
 
             let layout: AnyLayout = isExpanded
-                ? AnyLayout(HStackLayout(spacing: 16))
+            ? AnyLayout(HStackLayout(spacing: duoHingeWidth ?? 16))
                 : AnyLayout(ZStackLayout(alignment: .leading))
 
             layout {
                 list($selection)
                     //.frame(width: isExpanded ? listWidth : nil)
                     //.frame(maxWidth: isExpanded ? nil : .infinity, maxHeight: .infinity)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: duoLeftPaneWidth ?? .infinity, maxHeight: .infinity)
                     .offset(x: detailIsVisibleInCompactMode ? -48 : 0)
                     .scaleEffect(detailIsVisibleInCompactMode ? 0.97 : 1.0, anchor: .center)
                     .opacity(!detailIsVisibleInCompactMode ? 1 : 0)
@@ -99,7 +110,7 @@ struct AdaptiveListDetailScaffold<
                             .transition(.opacity)
                     }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: duoRightPaneWidth ?? .infinity, maxHeight: .infinity)
                 .offset(x: !isExpanded && selection == nil ? 320 : 0)
                 .opacity(isExpanded || selection != nil ? 1 : 0)
                 .allowsHitTesting(isExpanded || selection != nil)
@@ -120,141 +131,32 @@ struct AdaptiveListDetailScaffold<
             }
             .animation(detailAnimation, value: selection?.id)
             .animation(detailAnimation, value: isExpanded)
-//            .background {
-//                PopGestureInterceptor {
-//                    if isExpanded || selection == nil {
-//                        snackbarManager.dismiss()
-//                        return true
-//                    }
-//                    
-//                    if canGoBack {
-//                        snackbarManager.dismiss()
-//                        relockCanGoBackTask?.cancel()
-//                        relockCanGoBackTask = nil
-//                        selection = nil
-//                        return false
-//                    }
-//                    
-//                    snackbarManager.showSnackbar(.info("Press again to go back"), autoDismiss: false)
-//                    
-//                    if relockCanGoBackTask == nil {
-//                        relockCanGoBackTask = Task {
-//                            try? await Task.sleep(for: .seconds(0.3))
-//                            
-//                            canGoBack = true
-//                            
-//                            try? await Task.sleep(for: .seconds(1))
-//                            
-//                            canGoBack = false
-//                            snackbarManager.dismiss()
-//                            
-//                            relockCanGoBackTask = nil
-//                        }
-//                    }
-//                    
-//                    return false
-//                }
-//            }
+        }
+    }
+    
+    @available(anyAppleOS 27.1, *)
+    func updateDuoDivision(_ proxy: GeometryProxy) {
+        let division = proxy.reservedRegions(kind: .division).first {
+            $0.frame.height > $0.frame.width
+        }
+        if let division {
+            let leftPane = division.frame.minX
+            let rightPane = proxy.size.width - division.frame.maxX
+            let hingeWidth = division.frame.width
+            
+            if leftPane < 200 || rightPane < 200 {
+                duoLeftPaneWidth = nil
+                duoRightPaneWidth = nil
+                duoHingeWidth = nil
+            } else {
+                duoLeftPaneWidth = leftPane
+                duoRightPaneWidth = rightPane
+                duoHingeWidth = hingeWidth
+            }
+        } else {
+            duoLeftPaneWidth = nil
+            duoRightPaneWidth = nil
+            duoHingeWidth = nil
         }
     }
 }
-
-//struct PopGestureInterceptor: UIViewControllerRepresentable {
-//
-//    var onBackAttempt: () -> Bool
-//
-//    class Coordinator: NSObject, UIGestureRecognizerDelegate {
-//
-//        var onBackAttempt: (() -> Bool)?
-//
-//        weak var edgeGesture: UIGestureRecognizer?
-//        weak var contentGesture: UIGestureRecognizer?
-//
-//        weak var previousEdgeDelegate: (any UIGestureRecognizerDelegate)?
-//        weak var previousContentDelegate: (any UIGestureRecognizerDelegate)?
-//
-//        func gestureRecognizerShouldBegin(
-//            _ gestureRecognizer: UIGestureRecognizer
-//        ) -> Bool {
-//
-//            if gestureRecognizer === edgeGesture ||
-//               gestureRecognizer === contentGesture {
-//
-//                return onBackAttempt?() ?? true
-//            }
-//
-//            return true
-//        }
-//    }
-//
-//    func makeCoordinator() -> Coordinator {
-//        let coordinator = Coordinator()
-//        coordinator.onBackAttempt = onBackAttempt
-//        return coordinator
-//    }
-//
-//    func makeUIViewController(
-//        context: Context
-//    ) -> UIViewController {
-//        UIViewController()
-//    }
-//
-//    func updateUIViewController(
-//        _ controller: UIViewController,
-//        context: Context
-//    ) {
-//        DispatchQueue.main.async {
-//            guard let nav = controller.navigationController,
-//                  let edge = nav.interactivePopGestureRecognizer
-//            else {
-//                return
-//            }
-//
-//            let coordinator = context.coordinator
-//
-//            // Traditional edge swipe
-//            if edge.delegate !== coordinator {
-//                coordinator.previousEdgeDelegate = edge.delegate
-//                edge.delegate = coordinator
-//            }
-//
-//            coordinator.edgeGesture = edge
-//            edge.isEnabled = true
-//
-//            // iOS 26 full-screen swipe
-//            if #available(iOS 26.0, *) {
-//                if let content = nav.interactiveContentPopGestureRecognizer {
-//
-//                    if content.delegate !== coordinator {
-//                        coordinator.previousContentDelegate = content.delegate
-//                        content.delegate = coordinator
-//                    }
-//
-//                    coordinator.contentGesture = content
-//                    content.isEnabled = true
-//                }
-//            }
-//        }
-//    }
-//
-//    static func dismantleUIViewController(
-//        _ controller: UIViewController,
-//        coordinator: Coordinator
-//    ) {
-//        guard let nav = controller.navigationController else {
-//            return
-//        }
-//
-//        if let edge = nav.interactivePopGestureRecognizer,
-//           edge.delegate === coordinator {
-//            edge.delegate = coordinator.previousEdgeDelegate
-//        }
-//
-//        if #available(iOS 26.0, *) {
-//            if let content = nav.interactiveContentPopGestureRecognizer,
-//               content.delegate === coordinator {
-//                content.delegate = coordinator.previousContentDelegate
-//            }
-//        }
-//    }
-//}

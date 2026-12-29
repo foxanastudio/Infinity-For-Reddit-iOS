@@ -56,7 +56,7 @@ struct PickerPreference: View {
                     .primaryIcon()
             }
             .padding(16)
-            .limitedWidth(isInListDetailView: isIpad())
+            .limitedWidth(isInListDetailView: shouldShowAdaptiveLayout())
         }
         .compositingGroup()
     }

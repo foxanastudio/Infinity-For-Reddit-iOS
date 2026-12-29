@@ -84,7 +84,7 @@ struct SearchResultsView: View {
         .themedNavigationBar()
         .addTitleToInlineNavigationBar(searchResultsViewModel.query)
         .toolbar {
-            if !isIpad() {
+            if !shouldShowAdaptiveLayout() {
                 NavigationBarMenu()
             }
         }

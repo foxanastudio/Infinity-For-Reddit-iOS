@@ -32,7 +32,7 @@ struct InterfaceFontSettingsView: View {
                 PreferenceEntry(
                     title: "Font Preview"
                 ) {
-                    if isIpad() {
+                    if shouldShowAdaptiveLayout() {
                         adaptiveNavigationSplitViewNavigationState.append(FontSettingsViewNavigation.fontPreview, FontSettingsViewNavigation.fontPreview.navigationBarTitle)
                     } else {
                         navigationManager.append(FontSettingsViewNavigation.fontPreview)

@@ -80,6 +80,6 @@ struct PreferenceEntryWithBackground: View {
         }
         .padding(.top, top ? 16 : 2)
         .padding(.horizontal, 16)
-        .limitedWidth(isInListDetailView: isIpad())
+        .limitedWidth(isInListDetailView: shouldShowAdaptiveLayout())
     }
 }

@@ -47,4 +47,9 @@ class InterfaceUserDefaultsUtils {
     static var showAbsoluteNumberOfVotes: Bool {
         return UserDefaults.interface.bool(forKey: showAbsoluteNumberOfVotesKey, true)
     }
+    
+    static let useAdaptiveDetailLayoutIphoneDuoKey = "use_adaptive_detail_layout_iphone_duo"
+    static var useAdaptiveDetailLayoutIphoneDuo: Bool {
+        return UserDefaults.interface.bool(forKey: useAdaptiveDetailLayoutIphoneDuoKey)
+    }
 }
