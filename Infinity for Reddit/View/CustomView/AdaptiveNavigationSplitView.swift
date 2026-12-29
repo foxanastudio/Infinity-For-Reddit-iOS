@@ -13,6 +13,11 @@ struct AdaptiveNavigationSplitView<
     EmptyDetail: View
 >: View {
     @ObservedObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
+    
+    @State private var useAdaptiveDetailLayoutIphoneDuo = InterfaceUserDefaultsUtils.useAdaptiveDetailLayoutIphoneDuo
+    @State private var duoLeftPaneWidth: CGFloat?
+    @State private var duoRightPaneWidth: CGFloat?
+    @State private var duoHingeWidth: CGFloat?
 
     private let expandedWidth: CGFloat
     private let contentWidth: CGFloat
@@ -44,18 +49,29 @@ struct AdaptiveNavigationSplitView<
 
     var body: some View {
         GeometryReader { proxy in
-            let isExpanded = proxy.size.width >= expandedWidth
+            if #available(anyAppleOS 27.1, *) {
+                if useAdaptiveDetailLayoutIphoneDuo {
+                    IphoneDuoLayoutObserverView(proxy: proxy) {
+                        (duoLeftPaneWidth, duoRightPaneWidth, duoHingeWidth) = $0
+                        print("\(duoLeftPaneWidth)")
+                        print("\(duoRightPaneWidth)")
+                        print("\(duoHingeWidth)")
+                    }
+                }
+            }
+            
+            let isExpanded = proxy.size.width >= expandedWidth || duoRightPaneWidth != nil
             let detailIsVisibleInCompactMode = !isExpanded && !adaptiveNavigationSplitViewNavigationState.destination.isEmpty
 
             let layout: AnyLayout = isExpanded
-                ? AnyLayout(HStackLayout(spacing: 0))
+                ? AnyLayout(HStackLayout(spacing: duoHingeWidth ?? 0))
                 : AnyLayout(ZStackLayout(alignment: .leading))
 
             layout {
                 content()
                     //.frame(width: isExpanded ? listWidth : nil)
                     //.frame(maxWidth: isExpanded ? nil : .infinity, maxHeight: .infinity)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(maxWidth: duoLeftPaneWidth ?? .infinity, maxHeight: .infinity)
                     .offset(x: detailIsVisibleInCompactMode ? -48 : 0)
                     .scaleEffect(detailIsVisibleInCompactMode ? 0.97 : 1.0, anchor: .center)
                     .opacity(!detailIsVisibleInCompactMode ? 1 : 0)
@@ -76,7 +92,7 @@ struct AdaptiveNavigationSplitView<
                             .transition(.opacity)
                     }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: duoRightPaneWidth ?? .infinity, maxHeight: .infinity)
                 .offset(x: !isExpanded && adaptiveNavigationSplitViewNavigationState.destination.isEmpty ? 320 : 0)
                 .opacity(isExpanded || !adaptiveNavigationSplitViewNavigationState.destination.isEmpty ? 1 : 0)
                 .allowsHitTesting(isExpanded || !adaptiveNavigationSplitViewNavigationState.destination.isEmpty)

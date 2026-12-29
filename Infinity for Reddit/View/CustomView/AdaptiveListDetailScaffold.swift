@@ -62,14 +62,16 @@ struct AdaptiveListDetailScaffold<
 
     var body: some View {
         GeometryReader { proxy in
-            Color.clear
-                .onAppear {
-                    if useAdaptiveDetailLayoutIphoneDuo {
-                        if #available(anyAppleOS 27.1, *) {
-                            updateDuoDivision(proxy)
-                        }
+            if #available(anyAppleOS 27.1, *) {
+                if useAdaptiveDetailLayoutIphoneDuo {
+                    IphoneDuoLayoutObserverView(proxy: proxy) {
+                        (duoLeftPaneWidth, duoRightPaneWidth, duoHingeWidth) = $0
+                        print("\(duoLeftPaneWidth)")
+                        print("\(duoRightPaneWidth)")
+                        print("\(duoHingeWidth)")
                     }
                 }
+            }
             
             let isExpanded = proxy.size.width >= expandedWidth || duoRightPaneWidth != nil
             let detailIsVisibleInCompactMode = !isExpanded && selection != nil
@@ -131,32 +133,6 @@ struct AdaptiveListDetailScaffold<
             }
             .animation(detailAnimation, value: selection?.id)
             .animation(detailAnimation, value: isExpanded)
-        }
-    }
-    
-    @available(anyAppleOS 27.1, *)
-    func updateDuoDivision(_ proxy: GeometryProxy) {
-        let division = proxy.reservedRegions(kind: .division).first {
-            $0.frame.height > $0.frame.width
-        }
-        if let division {
-            let leftPane = division.frame.minX
-            let rightPane = proxy.size.width - division.frame.maxX
-            let hingeWidth = division.frame.width
-            
-            if leftPane < 200 || rightPane < 200 {
-                duoLeftPaneWidth = nil
-                duoRightPaneWidth = nil
-                duoHingeWidth = nil
-            } else {
-                duoLeftPaneWidth = leftPane
-                duoRightPaneWidth = rightPane
-                duoHingeWidth = hingeWidth
-            }
-        } else {
-            duoLeftPaneWidth = nil
-            duoRightPaneWidth = nil
-            duoHingeWidth = nil
         }
     }
 }
