@@ -258,10 +258,10 @@ struct CustomNavigationStack<Content: View>: View {
                         NotificationSettingsView()
                             .environmentObject(navigationManager)
                     case .interface:
-                        InterfaceSettingsView()
+                        InterfaceSettingsView(isInAdaptiveView: false)
                             .environmentObject(navigationManager)
                     case .theme:
-                        CustomThemeSettingsView()
+                        CustomThemeSettingsView(isInAdaptiveView: false)
                             .environmentObject(navigationManager)
                     case .video:
                         VideoSettingsView()
@@ -313,7 +313,7 @@ struct CustomNavigationStack<Content: View>: View {
                         ManageSubscriptionSettingsView()
                             .environmentObject(navigationManager)
                     case .about:
-                        AboutSettingsView()
+                        AboutSettingsView(isInAdaptiveView: false)
                             .environmentObject(navigationManager)
                     }
                 }
@@ -327,14 +327,14 @@ struct CustomNavigationStack<Content: View>: View {
                         )
                         .environmentObject(navigationManager)
                     case .customThemeListing:
-                        CustomThemeListingView()
+                        CustomThemeListingView(isInAdaptiveView: false)
                             .environmentObject(navigationManager)
                     }
                 }
                 .navigationDestination(for: InterfaceSettingsViewNavigation.self) { destination in
                     switch destination {
                     case .font:
-                        InterfaceFontSettingsView()
+                        InterfaceFontSettingsView(isInAdaptiveView: false)
                             .environmentObject(navigationManager)
                     case .timeFormat:
                         InterfaceTimeFormatSettingsView()

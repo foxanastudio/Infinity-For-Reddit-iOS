@@ -11,6 +11,8 @@ struct AboutSettingsView: View {
     @EnvironmentObject var navigationManager: NavigationManager
     @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
     
+    let isInAdaptiveView: Bool
+    
     var body: some View {
         RootView {
             ScrollView {
@@ -18,7 +20,7 @@ struct AboutSettingsView: View {
                     PreferenceEntry(
                         title: "Acknowledgement"
                     ) {
-                        if shouldShowAdaptiveLayout() {
+                        if isInAdaptiveView {
                             adaptiveNavigationSplitViewNavigationState.append(AboutSettingsViewNavigation.acknowledgement, AboutSettingsViewNavigation.acknowledgement.navigationBarTitle)
                         } else {
                             navigationManager.append(AboutSettingsViewNavigation.acknowledgement)
@@ -28,7 +30,7 @@ struct AboutSettingsView: View {
                     PreferenceEntry(
                         title: "Credits"
                     ) {
-                        if shouldShowAdaptiveLayout() {
+                        if isInAdaptiveView {
                             adaptiveNavigationSplitViewNavigationState.append(AboutSettingsViewNavigation.credits, AboutSettingsViewNavigation.credits.navigationBarTitle)
                         } else {
                             navigationManager.append(AboutSettingsViewNavigation.credits)

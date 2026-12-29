@@ -26,13 +26,15 @@ struct InterfaceFontSettingsView: View {
     @State private var uploadErrorMessage = ""
     @State private var customFontDisplayName: String?
     
+    let isInAdaptiveView: Bool
+    
     var body: some View {
         RootView {
             List {
                 PreferenceEntry(
                     title: "Font Preview"
                 ) {
-                    if shouldShowAdaptiveLayout() {
+                    if isInAdaptiveView {
                         adaptiveNavigationSplitViewNavigationState.append(FontSettingsViewNavigation.fontPreview, FontSettingsViewNavigation.fontPreview.navigationBarTitle)
                     } else {
                         navigationManager.append(FontSettingsViewNavigation.fontPreview)

@@ -20,7 +20,7 @@ struct SettingsAdaptiveView: View {
                 AdaptiveNavigationSplitView(
                     adaptiveNavigationSplitViewNavigationState: adaptiveNavigationSplitViewNavigationState,
                     content: {
-                        SettingsView()
+                        SettingsView(isInAdaptiveView: true)
                             .environmentObject(navigationManager)
                     },
                     detail: { destination, isCompact in
@@ -30,10 +30,10 @@ struct SettingsAdaptiveView: View {
                                 NotificationSettingsView()
                                     .environmentObject(navigationManager)
                             case .interface:
-                                InterfaceSettingsView()
+                                InterfaceSettingsView(isInAdaptiveView: true)
                                     .environmentObject(navigationManager)
                             case .theme:
-                                CustomThemeSettingsView()
+                                CustomThemeSettingsView(isInAdaptiveView: true)
                                     .environmentObject(navigationManager)
                             case .video:
                                 VideoSettingsView()
@@ -85,13 +85,13 @@ struct SettingsAdaptiveView: View {
                                 ManageSubscriptionSettingsView()
                                     .environmentObject(navigationManager)
                             case .about:
-                                AboutSettingsView()
+                                AboutSettingsView(isInAdaptiveView: true)
                                     .environmentObject(navigationManager)
                             }
                         } else if let destination = destination as? InterfaceSettingsViewNavigation {
                             switch destination {
                             case .font:
-                                InterfaceFontSettingsView()
+                                InterfaceFontSettingsView(isInAdaptiveView: true)
                                     .environmentObject(navigationManager)
                             case .timeFormat:
                                 InterfaceTimeFormatSettingsView()
@@ -121,7 +121,7 @@ struct SettingsAdaptiveView: View {
                                 )
                                 .environmentObject(navigationManager)
                             case .customThemeListing:
-                                CustomThemeListingView()
+                                CustomThemeListingView(isInAdaptiveView: true)
                                     .environmentObject(navigationManager)
                             }
                         } else if let destination = destination as? FontSettingsViewNavigation {
@@ -142,7 +142,7 @@ struct SettingsAdaptiveView: View {
             }
             .addTitleToInlineNavigationBar(adaptiveNavigationSplitViewNavigationState.navigationBarTitle.last ?? "Settings")
         } else {
-            SettingsView()
+            SettingsView(isInAdaptiveView: false)
                 .environmentObject(navigationManager)
                 .environmentObject(adaptiveNavigationSplitViewNavigationState)
         }

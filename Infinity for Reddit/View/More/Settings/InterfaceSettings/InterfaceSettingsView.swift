@@ -24,6 +24,8 @@ struct InterfaceSettingsView: View {
     @State private var nameOfHomeTabPostFeed: String = ""
     @State private var showHomeTabPostFeedSelectionSheet: Bool = false
     
+    let isInAdaptiveView: Bool
+    
     var body: some View {
         RootView {
             List {
@@ -31,7 +33,7 @@ struct InterfaceSettingsView: View {
                     title: "Font",
                     icon: "textformat.size"
                 ) {
-                    if shouldShowAdaptiveLayout() {
+                    if isInAdaptiveView {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.font, InterfaceSettingsViewNavigation.font.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.font)
@@ -66,7 +68,7 @@ struct InterfaceSettingsView: View {
                     title: "Time Format",
                     icon: "clock"
                 ) {
-                    if shouldShowAdaptiveLayout() {
+                    if isInAdaptiveView {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.timeFormat, InterfaceSettingsViewNavigation.timeFormat.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.timeFormat)
@@ -77,7 +79,7 @@ struct InterfaceSettingsView: View {
                 PreferenceEntry(
                     title: "Post"
                 ) {
-                    if shouldShowAdaptiveLayout() {
+                    if isInAdaptiveView {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.post, InterfaceSettingsViewNavigation.post.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.post)
@@ -88,7 +90,7 @@ struct InterfaceSettingsView: View {
                 PreferenceEntry(
                     title: "Post Details"
                 ) {
-                    if shouldShowAdaptiveLayout() {
+                    if isInAdaptiveView {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.postDetails, InterfaceSettingsViewNavigation.postDetails.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.postDetails)
@@ -100,7 +102,7 @@ struct InterfaceSettingsView: View {
                     title: "Comment",
                     icon: "text.bubble"
                 ) {
-                    if shouldShowAdaptiveLayout() {
+                    if isInAdaptiveView {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.comment, InterfaceSettingsViewNavigation.comment.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.comment)
@@ -126,7 +128,7 @@ struct InterfaceSettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                if !shouldShowAdaptiveLayout() {
+                if !isInAdaptiveView {
                     TogglePreference(
                         isEnabled: $useAdaptiveDetailLayoutIphoneDuo,
                         title: "Use Adaptive Detail Layout When Available",

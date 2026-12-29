@@ -15,6 +15,7 @@ struct PostListingAdaptiveView: View {
     @State private var videoPlaybackTime: Double = 0
     @State private var handlePostListingNavigationBarMenu: Bool = true
     @State private var pauseLazyModeExternalFlag: Bool = false
+    @State private var showAdaptiveLayout = shouldShowAdaptiveLayout()
     
     private let postListingMetadata: PostListingMetadata
     private let externalPostFilter: PostFilter?
@@ -62,7 +63,7 @@ struct PostListingAdaptiveView: View {
     }
     
     var body: some View {        
-        if shouldShowAdaptiveLayout() {
+        if showAdaptiveLayout {
             RootView {
                 AdaptiveListDetailScaffold(
                     selection: $selectedPost,
