@@ -66,9 +66,6 @@ struct AdaptiveListDetailScaffold<
                 if useAdaptiveDetailLayoutIphoneDuo {
                     IphoneDuoLayoutObserverView(proxy: proxy) {
                         (duoLeftPaneWidth, duoRightPaneWidth, duoHingeWidth) = $0
-                        print("\(duoLeftPaneWidth)")
-                        print("\(duoRightPaneWidth)")
-                        print("\(duoHingeWidth)")
                     }
                 }
             }

@@ -17,13 +17,10 @@ struct IphoneDuoLayoutObserverView: View {
             .onAppear {
                 onUpdateDuoLayout(getDuoDivision(proxy))
             }
-            .onGeometryChange(for: ReservedRegion?.self) { proxy in
-                proxy.reservedRegions(kind: .division).first
+            .onGeometryChange(for: Bool.self) { proxy in
+                proxy.reservedRegions(kind: .division).first == nil
             } action: { _ in
                 onUpdateDuoLayout(getDuoDivision(proxy))
-//                        print("\(duoLeftPaneWidth)")
-//                        print("\(duoRightPaneWidth)")
-//                        print("\(duoHingeWidth)")
             }
     }
 }
