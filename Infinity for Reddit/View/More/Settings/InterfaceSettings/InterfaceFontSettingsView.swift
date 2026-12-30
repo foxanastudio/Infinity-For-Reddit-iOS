@@ -26,15 +26,16 @@ struct InterfaceFontSettingsView: View {
     @State private var uploadErrorMessage = ""
     @State private var customFontDisplayName: String?
     
-    let isInAdaptiveView: Bool
+    let isInAdaptiveLayout: Bool
     
     var body: some View {
         RootView {
             List {
                 PreferenceEntry(
-                    title: "Font Preview"
+                    title: "Font Preview",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(FontSettingsViewNavigation.fontPreview, FontSettingsViewNavigation.fontPreview.navigationBarTitle)
                     } else {
                         navigationManager.append(FontSettingsViewNavigation.fontPreview)
@@ -46,7 +47,8 @@ struct InterfaceFontSettingsView: View {
                     BarebonePickerPreference(
                         selected: $fontFamily,
                         items: InterfaceFontUserDefaultsUtils.fontFamilies,
-                        title: "Font Family"
+                        title: "Font Family",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { family in
                         InterfaceFontUserDefaultsUtils.fontFamiliesText[family]
                     }
@@ -55,7 +57,8 @@ struct InterfaceFontSettingsView: View {
                     if fontFamily == 16 {
                         PreferenceEntry(
                             title: "Custom Font Family",
-                            subtitle: InterfaceFontUserDefaultsUtils.hasCustomFont ? (customFontDisplayName ?? "Font Uploaded") : "Tap to upload font"
+                            subtitle: InterfaceFontUserDefaultsUtils.hasCustomFont ? (customFontDisplayName ?? "Font Uploaded") : "Tap to upload font",
+                            isInAdaptiveLayout: isInAdaptiveLayout
                         ) {
                             showFontPicker = true
                         }
@@ -65,7 +68,8 @@ struct InterfaceFontSettingsView: View {
                     BarebonePickerPreference(
                         selected: $fontSize,
                         items: InterfaceFontUserDefaultsUtils.fontScales,
-                        title: "Font Size"
+                        title: "Font Size",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { size in
                         InterfaceFontUserDefaultsUtils.fontScalesText[size]
                     }
@@ -76,7 +80,8 @@ struct InterfaceFontSettingsView: View {
                     BarebonePickerPreference(
                         selected: $postTitleFontFamily,
                         items: InterfaceFontUserDefaultsUtils.fontFamilies,
-                        title: "Title Font Family"
+                        title: "Title Font Family",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { family in
                         InterfaceFontUserDefaultsUtils.fontFamiliesText[family]
                     }
@@ -85,7 +90,8 @@ struct InterfaceFontSettingsView: View {
                     if postTitleFontFamily == 16 {
                         PreferenceEntry(
                             title: "Custom Font Family",
-                            subtitle: InterfaceFontUserDefaultsUtils.hasCustomFont ? (customFontDisplayName ?? "Font Uploaded") : "Tap to upload font"
+                            subtitle: InterfaceFontUserDefaultsUtils.hasCustomFont ? (customFontDisplayName ?? "Font Uploaded") : "Tap to upload font",
+                            isInAdaptiveLayout: isInAdaptiveLayout
                         ) {
                             showFontPicker = true
                         }
@@ -95,7 +101,8 @@ struct InterfaceFontSettingsView: View {
                     BarebonePickerPreference(
                         selected: $postTitleFontSize,
                         items: InterfaceFontUserDefaultsUtils.fontScales,
-                        title: "Title Font Size"
+                        title: "Title Font Size",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { size in
                         InterfaceFontUserDefaultsUtils.fontScalesText[size]
                     }
@@ -106,7 +113,8 @@ struct InterfaceFontSettingsView: View {
                     BarebonePickerPreference(
                         selected: $contentFontFamily,
                         items: InterfaceFontUserDefaultsUtils.fontFamilies,
-                        title: "Content Font Family"
+                        title: "Content Font Family",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { family in
                         InterfaceFontUserDefaultsUtils.fontFamiliesText[family]
                     }
@@ -115,7 +123,8 @@ struct InterfaceFontSettingsView: View {
                     if contentFontFamily == 16 {
                         PreferenceEntry(
                             title: "Custom Font Family",
-                            subtitle: InterfaceFontUserDefaultsUtils.hasCustomFont ? (customFontDisplayName ?? "Font Uploaded") : "Tap to upload font"
+                            subtitle: InterfaceFontUserDefaultsUtils.hasCustomFont ? (customFontDisplayName ?? "Font Uploaded") : "Tap to upload font",
+                            isInAdaptiveLayout: isInAdaptiveLayout
                         ) {
                             showFontPicker = true
                         }
@@ -125,7 +134,8 @@ struct InterfaceFontSettingsView: View {
                     BarebonePickerPreference(
                         selected: $contentFontSize,
                         items: InterfaceFontUserDefaultsUtils.contentFontSizes,
-                        title: "Content Font Size"
+                        title: "Content Font Size",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { size in
                         InterfaceFontUserDefaultsUtils.contentFontSizesText[size]
                     }

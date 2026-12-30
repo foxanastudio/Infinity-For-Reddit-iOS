@@ -15,21 +15,29 @@ struct InterfaceTimeFormatSettingsView: View {
     
     @State private var showElapsedTimeMirror: Bool
     
-    init() {
+    let isInAdaptiveLayout: Bool
+    
+    init(isInAdaptiveLayout: Bool) {
         showElapsedTimeMirror = InterfaceTimeFormatUserDefaultsUtils.showElapsedTime
+        self.isInAdaptiveLayout = isInAdaptiveLayout
     }
 
     var body: some View {
         RootView {
             List {
-                TogglePreference(isEnabled: $showElapsedTime, title: "Show Elapsed Time")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $showElapsedTime,
+                    title: "Show Elapsed Time",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
                 if !showElapsedTimeMirror {
                     BarebonePickerPreference(
                         selected: $timeFormat,
                         items: InterfaceTimeFormatUserDefaultsUtils.timeFormats,
-                        title: "Time Format"
+                        title: "Time Format",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { format in
                         InterfaceTimeFormatUserDefaultsUtils.timeFormatsText[InterfaceTimeFormatUserDefaultsUtils.timeFormats.firstIndex(of: format) ?? 0]
                     }

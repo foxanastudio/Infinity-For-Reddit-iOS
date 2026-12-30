@@ -12,6 +12,7 @@ struct PreferenceEntry: View {
     let title: String
     var subtitle: String? = nil
     var icon: String? = nil
+    let isInAdaptiveLayout: Bool
     var onClick: (() -> Void)?
     
     var body: some View {
@@ -41,7 +42,7 @@ struct PreferenceEntry: View {
                 }
                 .padding(.horizontal, 16)
             }
-            .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+            .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
         } else {
             HStack(spacing: 0) {
                 if let icon = icon {
@@ -66,7 +67,7 @@ struct PreferenceEntry: View {
                 .padding(.vertical, 16)
             }
             .padding(.horizontal, 16)
-            .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+            .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
         }
     }
 }

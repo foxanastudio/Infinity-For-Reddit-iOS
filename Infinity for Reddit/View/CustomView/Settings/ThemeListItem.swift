@@ -10,6 +10,7 @@ import SwiftUI
 struct ThemeListItem: View {
     let themeName: String
     let primaryColor: Color
+    let isInAdaptiveLayout: Bool
     let onTap: () -> Void
     
     var body: some View {
@@ -25,6 +26,6 @@ struct ThemeListItem: View {
             .padding(16)
             .contentShape(Rectangle())
         }
-        .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
     }
 }

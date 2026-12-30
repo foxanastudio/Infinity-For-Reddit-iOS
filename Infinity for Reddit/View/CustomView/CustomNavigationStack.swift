@@ -134,7 +134,10 @@ struct CustomNavigationStack<Content: View>: View {
                         SubmitPollPostView()
                             .environmentObject(navigationManager)
                     case .filterPosts(let postListingMetadata):
-                        CustomizePostFilterView(PostFilter()) { postFilter in
+                        CustomizePostFilterView(
+                            PostFilter(),
+                            isInAdaptiveLayout: false
+                        ) { postFilter in
                             navigationManager.replaceCurrentScreen(AppNavigation.filteredPosts(
                                 postListingMetadata: postListingMetadata,
                                 postFilter: postFilter
@@ -142,7 +145,10 @@ struct CustomNavigationStack<Content: View>: View {
                         }
                         .environmentObject(navigationManager)
                     case .filterHistoryPosts(let historyPostListingMetadata):
-                        CustomizePostFilterView(PostFilter()) { postFilter in
+                        CustomizePostFilterView(
+                            PostFilter(),
+                            isInAdaptiveLayout: false
+                        ) { postFilter in
                             navigationManager.replaceCurrentScreen(AppNavigation.filteredHistoryPosts(
                                 historyPostListingMetadata: historyPostListingMetadata,
                                 postFilter: postFilter
@@ -255,65 +261,91 @@ struct CustomNavigationStack<Content: View>: View {
                 .navigationDestination(for: SettingsViewNavigation.self) { destination in
                     switch destination {
                     case .notification:
-                        NotificationSettingsView()
+                        NotificationSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .interface:
-                        InterfaceSettingsView(isInAdaptiveView: false)
+                        InterfaceSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .theme:
-                        CustomThemeSettingsView(isInAdaptiveView: false)
+                        CustomThemeSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .video:
-                        VideoSettingsView()
+                        VideoSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .gesturesAndButtons:
-                        GestureButtonsSettingsView()
+                        GestureButtonsSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .security:
-                        SecuritySettingsView()
+                        SecuritySettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .dataSavingMode:
-                        DataSavingModeSettingsView()
+                        DataSavingModeSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .proxy:
-                        ProxySettingsView()
+                        ProxySettingsView(isInAdaptiveLayout: false)
                     case .postHistory:
-                        PostHistorySettingsView()
+                        PostHistorySettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .contentSensitivityFilter:
-                        ContentSensitivityFilterSettingsView()
+                        ContentSensitivityFilterSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .postFilter(let postToBeAdded, let subredditToBeAdded, let userToBeAdded):
-                        PostFilterSettingsView(postToBeAdded: postToBeAdded, subredditToBeAdded: subredditToBeAdded, userToBeAdded: userToBeAdded)
+                        PostFilterSettingsView(
+                            postToBeAdded: postToBeAdded,
+                            subredditToBeAdded: subredditToBeAdded,
+                            userToBeAdded: userToBeAdded,
+                            isInAdaptiveLayout: false
+                        )
                             .environmentObject(navigationManager)
                     case .createOrEditPostFilter(let postFilter, let postToBeAdded, let subredditToBeAdded, let userToBeAdded, let selectedFieldsToAddToPostFilter):
-                        CustomizePostFilterView(postFilter, postToBeAdded: postToBeAdded, subredditToBeAdded: subredditToBeAdded, userToBeAdded: userToBeAdded, selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter)
+                        CustomizePostFilterView(
+                            postFilter,
+                            postToBeAdded: postToBeAdded,
+                            subredditToBeAdded: subredditToBeAdded,
+                            userToBeAdded: userToBeAdded,
+                            selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter,
+                            isInAdaptiveLayout: false
+                        )
                             .environmentObject(navigationManager)
                     case .postFilterUsageListing(let postFilterId):
-                        PostFilterUsageListingView(postFilterId: postFilterId)
+                        PostFilterUsageListingView(
+                            postFilterId: postFilterId,
+                            isInAdaptiveLayout: false
+                        )
                             .environmentObject(navigationManager)
                     case .commentFilter(let commentToBeAdded):
-                        CommentFilterSettingsView(commentToBeAdded: commentToBeAdded)
+                        CommentFilterSettingsView(
+                            commentToBeAdded: commentToBeAdded,
+                            isInAdaptiveLayout: false
+                        )
                             .environmentObject(navigationManager)
                     case .createOrEditCommentFilter(let commentFilter, let commentToBeAdded, let selectedFieldsToAddToCommentFilter):
-                        CustomizeCommentFilterView(commentFilter, commentToBeAdded: commentToBeAdded, selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter)
+                        CustomizeCommentFilterView(
+                            commentFilter,
+                            commentToBeAdded: commentToBeAdded,
+                            selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter,
+                            isInAdaptiveLayout: false
+                        )
                             .environmentObject(navigationManager)
                     case .commentFilterUsageListing(let commentFilterId):
-                        CommentFilterUsageListingView(commentFilterId: commentFilterId)
+                        CommentFilterUsageListingView(
+                            commentFilterId: commentFilterId,
+                            isInAdaptiveLayout: false
+                        )
                             .environmentObject(navigationManager)
                     case .sortType:
-                        SortTypeSettingsView()
+                        SortTypeSettingsView(isInAdaptiveLayout: false)
                     case .miscellaneous:
-                        MiscellaneousSettingsView()
+                        MiscellaneousSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .advanced:
-                        AdvancedSettingsView()
+                        AdvancedSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .manageSubscription:
                         ManageSubscriptionSettingsView()
                             .environmentObject(navigationManager)
                     case .about:
-                        AboutSettingsView(isInAdaptiveView: false)
+                        AboutSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     }
                 }
@@ -323,43 +355,44 @@ struct CustomNavigationStack<Content: View>: View {
                         CustomizeCustomThemeView(
                             customThemeId: customThemeId,
                             predefindCustomThemeName: predefindCustomThemeName,
-                            importedCustomTheme: importedCustomTheme
+                            importedCustomTheme: importedCustomTheme,
+                            isInAdaptiveLayout: false
                         )
                         .environmentObject(navigationManager)
                     case .customThemeListing:
-                        CustomThemeListingView(isInAdaptiveView: false)
+                        CustomThemeListingView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     }
                 }
                 .navigationDestination(for: InterfaceSettingsViewNavigation.self) { destination in
                     switch destination {
                     case .font:
-                        InterfaceFontSettingsView(isInAdaptiveView: false)
+                        InterfaceFontSettingsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .timeFormat:
-                        InterfaceTimeFormatSettingsView()
+                        InterfaceTimeFormatSettingsView(isInAdaptiveLayout: false)
                     case .post:
-                        InterfacePostSettingsView()
+                        InterfacePostSettingsView(isInAdaptiveLayout: false)
                     case .postDetails:
-                        InterfacePostDetailsSettingsView()
+                        InterfacePostDetailsSettingsView(isInAdaptiveLayout: false)
                     case .comment:
-                        InterfaceCommentSettingsView()
+                        InterfaceCommentSettingsView(isInAdaptiveLayout: false)
                     }
                 }
                 .navigationDestination(for: AboutSettingsViewNavigation.self) { destination in
                     switch destination {
                     case .acknowledgement:
-                        AcknowledgementView()
+                        AcknowledgementView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .credits:
-                        CreditsView()
+                        CreditsView(isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     }
                 }
                 .navigationDestination(for: FontSettingsViewNavigation.self) { destination in
                     switch destination {
                     case .fontPreview:
-                        InterfaceFontFontPreviewSettingsView()
+                        InterfaceFontFontPreviewSettingsView(isInAdaptiveLayout: false)
                     }
                 }
                 .environmentObject(navigationManager)

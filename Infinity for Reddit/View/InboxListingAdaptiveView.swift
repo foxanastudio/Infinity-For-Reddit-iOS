@@ -9,6 +9,7 @@ import SwiftUI
 
 struct InboxListingAdaptiveView: View {
     @State private var selectedInbox: Inbox?
+    @State private var showAdaptiveLayout = shouldShowAdaptiveLayout()
     
     @Binding private var hasReadAllMessages: Bool
     
@@ -26,7 +27,7 @@ struct InboxListingAdaptiveView: View {
     }
     
     var body: some View {
-        if shouldShowAdaptiveLayout() && messageWhere == MessageWhere.messages {
+        if showAdaptiveLayout && messageWhere == MessageWhere.messages {
             AdaptiveListDetailScaffold(
                 selection: $selectedInbox,
                 list: { inbox in

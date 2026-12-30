@@ -12,6 +12,7 @@ struct PickerPreference: View {
     let items: [String]
     let title: String
     var icon: String? = nil
+    let isInAdaptiveLayout: Bool
     
     private var selectedItem: String {
         guard items.indices.contains(selectedIndex) else {
@@ -56,7 +57,7 @@ struct PickerPreference: View {
                     .primaryIcon()
             }
             .padding(16)
-            .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+            .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
         }
         .compositingGroup()
     }

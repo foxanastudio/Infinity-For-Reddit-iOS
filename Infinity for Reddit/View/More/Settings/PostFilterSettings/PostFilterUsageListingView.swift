@@ -15,7 +15,13 @@ struct PostFilterUsageListingView: View {
     @State private var showSelectUsersSheet: Bool = false
     @State private var showSelectCustomFeedsSheet: Bool = false
     
-    init(postFilterId: Int) {
+    let isInAdaptiveLayout: Bool
+    
+    init(
+        postFilterId: Int,
+        isInAdaptiveLayout: Bool
+    ) {
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         _postFilterUsageViewModel = StateObject(
             wrappedValue: PostFilterUsageListingViewModel(
                 postFilterId: postFilterId,
@@ -70,6 +76,7 @@ struct PostFilterUsageListingView: View {
                             .tint(.red)
                         }
                         .listPlainItemNoInsets()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                     }
                 }
                 .themedList()

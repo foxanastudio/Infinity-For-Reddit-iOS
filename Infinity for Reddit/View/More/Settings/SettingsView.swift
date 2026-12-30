@@ -13,7 +13,7 @@ struct SettingsView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
     
-    let isInAdaptiveView: Bool
+    let isInAdaptiveLayout: Bool
     
     var body: some View {
         RootView {
@@ -21,9 +21,10 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Notification",
                     icon: "bell",
-                    top: true
+                    top: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.notification, SettingsViewNavigation.notification.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.notification)
@@ -33,9 +34,10 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "Interface",
-                    icon: "display"
+                    icon: "display",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.interface, SettingsViewNavigation.interface.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.interface)
@@ -45,9 +47,10 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "Theme",
-                    icon: "paintpalette"
+                    icon: "paintpalette",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.theme, SettingsViewNavigation.theme.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.theme)
@@ -57,9 +60,10 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "Video",
-                    icon: "video"
+                    icon: "video",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.video, SettingsViewNavigation.video.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.video)
@@ -70,9 +74,10 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Gestures & Buttons",
                     icon: "hand.point.up.left",
-                    bottom: true
+                    bottom: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.gesturesAndButtons, SettingsViewNavigation.gesturesAndButtons.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.gesturesAndButtons)
@@ -83,9 +88,10 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Security",
                     icon: "lock.shield",
-                    top: true
+                    top: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.security, SettingsViewNavigation.security.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.security)
@@ -95,9 +101,10 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "Data Saving Mode",
-                    icon: "dollarsign.bank.building"
+                    icon: "dollarsign.bank.building",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.dataSavingMode)
@@ -108,9 +115,10 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Proxy",
                     icon: "arrow.trianglehead.branch",
-                    bottom: true
+                    bottom: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.proxy, SettingsViewNavigation.proxy.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.proxy)
@@ -121,9 +129,10 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Post History",
                     icon: "clock",
-                    top: true
+                    top: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.postHistory, SettingsViewNavigation.postHistory.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.postHistory)
@@ -133,9 +142,10 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "Content Sensitivity Filter",
-                    icon: "figure.child.and.lock"
+                    icon: "figure.child.and.lock",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.contentSensitivityFilter, SettingsViewNavigation.contentSensitivityFilter.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.contentSensitivityFilter)
@@ -145,9 +155,10 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "Post Filter",
-                    icon: "line.3.horizontal.decrease.circle"
+                    icon: "line.3.horizontal.decrease.circle",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.postFilter(), SettingsViewNavigation.postFilter().navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.postFilter())
@@ -158,10 +169,11 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Comment Filter",
                     icon: "line.3.horizontal.decrease.circle",
-                    bottom: true
+                    bottom: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
-                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.dataSavingMode, SettingsViewNavigation.dataSavingMode.navigationBarTitle)
+                    if isInAdaptiveLayout {
+                        adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.commentFilter(), SettingsViewNavigation.commentFilter().navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.commentFilter())
                     }
@@ -171,9 +183,10 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Sort Type",
                     icon: "arrow.up.arrow.down.circle",
-                    top: true
+                    top: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.sortType, SettingsViewNavigation.sortType.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.sortType)
@@ -183,9 +196,10 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "Miscellaneous",
-                    icon: "gearshape.2"
+                    icon: "gearshape.2",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.miscellaneous, SettingsViewNavigation.miscellaneous.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.miscellaneous)
@@ -196,9 +210,10 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Advanced",
                     icon: "wrench.and.screwdriver",
-                    bottom: true
+                    bottom: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.advanced, SettingsViewNavigation.advanced.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.advanced)
@@ -209,9 +224,10 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Manage Subscription",
                     icon: "crown",
-                    top: true
+                    top: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.manageSubscription, SettingsViewNavigation.manageSubscription.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.manageSubscription)
@@ -221,9 +237,10 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "About",
-                    icon: "questionmark.circle"
+                    icon: "questionmark.circle",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(SettingsViewNavigation.about, SettingsViewNavigation.about.navigationBarTitle)
                     } else {
                         navigationManager.append(SettingsViewNavigation.about)
@@ -233,7 +250,8 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "Privacy Policy",
-                    icon: "hand.raised.circle"
+                    icon: "hand.raised.circle",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
                     navigationManager.openLink("https://foxanastudio.com/infinity-privacy")
                 }
@@ -241,7 +259,8 @@ struct SettingsView: View {
                 
                 PreferenceEntryWithBackground(
                     title: "Terms of Use",
-                    icon: "doc.text"
+                    icon: "doc.text",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
                     navigationManager.openLink("https://www.apple.com/legal/internet-services/itunes/dev/stdeula")
                 }
@@ -250,7 +269,8 @@ struct SettingsView: View {
                 PreferenceEntryWithBackground(
                     title: "Reddit User Agreement",
                     icon: "text.document",
-                    bottom: true
+                    bottom: true,
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
                     navigationManager.openLink("https://www.redditinc.com/policies/user-agreement")
                 }

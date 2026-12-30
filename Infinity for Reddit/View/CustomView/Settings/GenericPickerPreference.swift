@@ -12,6 +12,7 @@ struct GenericPickerPreference: View {
     let items: [String]
     let title: String
     var icon: String? = nil
+    let isInAdaptiveLayout: Bool
     
     var body: some View {
         Menu {
@@ -50,7 +51,7 @@ struct GenericPickerPreference: View {
                     .primaryIcon()
             }
             .padding(16)
-            .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+            .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
         }
         .compositingGroup()
     }

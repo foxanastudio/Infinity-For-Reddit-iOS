@@ -13,12 +13,20 @@ struct TogglePreference: View {
     let title: String
     let subtitle: String?
     let icon: String?
+    let isInAdaptiveLayout: Bool
     
-    init(isEnabled: Binding<Bool>, title: String, subtitle: String? = nil, icon: String? = nil) {
+    init(
+        isEnabled: Binding<Bool>,
+        title: String,
+        subtitle: String? = nil,
+        icon: String? = nil,
+        isInAdaptiveLayout: Bool
+    ) {
         self._isEnabled = isEnabled
         self.title = title
         self.subtitle = subtitle
         self.icon = icon
+        self.isInAdaptiveLayout = isInAdaptiveLayout
     }
     
     var body: some View {
@@ -55,6 +63,6 @@ struct TogglePreference: View {
             .contentShape(Rectangle())
             .padding(.horizontal, 16)
         }
-        .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
     }
 }

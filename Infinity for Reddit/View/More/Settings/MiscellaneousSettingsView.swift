@@ -12,11 +12,17 @@ import GRDB
 struct MiscellaneousSettingsView: View {
     @AppStorage(MiscellaneousUserDefaultsUtils.saveLastSeenPostInFrontPageKey, store: .miscellaneous) private var saveLastSeenPostInFrontPage: Bool = false
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             List {
-                TogglePreference(isEnabled: $saveLastSeenPostInFrontPage, title: "Save Last Seen Post in Front Page")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $saveLastSeenPostInFrontPage,
+                    title: "Save Last Seen Post in Front Page",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
             }
             .themedList()
         }

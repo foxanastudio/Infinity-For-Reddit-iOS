@@ -16,6 +16,7 @@ struct SliderPreference: View {
     let title: String
     var subtitle: String? = nil
     var icon: String? = nil
+    let isInAdaptiveLayout: Bool
     
     var body: some View {
         HStack(spacing: 0) {
@@ -47,6 +48,6 @@ struct SliderPreference: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
-        .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
     }
 }

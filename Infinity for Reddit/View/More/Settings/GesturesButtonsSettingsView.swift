@@ -21,20 +21,24 @@ struct GestureButtonsSettingsView: View {
     @AppStorage(GesturesButtonsUserDefaultsUtils.commentTapActionKey, store: .gesturesButtons) private var commentTapAction: Int = CommentTapAction.toggleToolbar.rawValue
     @AppStorage(GesturesButtonsUserDefaultsUtils.commentLongPressActionKey, store: .gesturesButtons) private var commentLongPressAction: Int = CommentTapAction.expandCollapseComment.rawValue
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             List {
                 TogglePreference(
                     isEnabled: $hideNavigationBarOnScrollDown,
                     title: "Hide Navigation Bar on Scroll Down",
-                    subtitle: "Only applies to some pages"
+                    subtitle: "Only applies to some pages",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 )
                 .listPlainItemNoInsets()
                 
                 if #available(iOS 26.0, *) {
                     TogglePreference(
                         isEnabled: $minimizeTabBarOnScrollDown,
-                        title: "Minimize Tab Bar on Scroll Down"
+                        title: "Minimize Tab Bar on Scroll Down",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     )
                     .listPlainItemNoInsets()
                 }
@@ -43,7 +47,8 @@ struct GestureButtonsSettingsView: View {
                     BarebonePickerPreference(
                         selected: $postLeftSwipeAction,
                         items: GesturesButtonsUserDefaultsUtils.swipeActions,
-                        title: "Post Left Swipe Action"
+                        title: "Post Left Swipe Action",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { swipeActionRawValue in
                         return (SwipeAction(rawValue: swipeActionRawValue) ?? .upvote).title
                     }
@@ -52,7 +57,8 @@ struct GestureButtonsSettingsView: View {
                     BarebonePickerPreference(
                         selected: $postRightSwipeAction,
                         items: GesturesButtonsUserDefaultsUtils.swipeActions,
-                        title: "Post Right Swipe Action"
+                        title: "Post Right Swipe Action",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { swipeActionRawValue in
                         return (SwipeAction(rawValue: swipeActionRawValue) ?? .downvote).title
                     }
@@ -61,7 +67,8 @@ struct GestureButtonsSettingsView: View {
                     BarebonePickerPreference(
                         selected: $postDetailsLeftSwipeAction,
                         items: GesturesButtonsUserDefaultsUtils.swipeActions,
-                        title: "Post Details Left Swipe Action"
+                        title: "Post Details Left Swipe Action",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { swipeActionRawValue in
                         return (SwipeAction(rawValue: swipeActionRawValue) ?? .upvote).title
                     }
@@ -70,7 +77,8 @@ struct GestureButtonsSettingsView: View {
                     BarebonePickerPreference(
                         selected: $postDetailsRightSwipeAction,
                         items: GesturesButtonsUserDefaultsUtils.swipeActions,
-                        title: "Post Details Right Swipe Action"
+                        title: "Post Details Right Swipe Action",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { swipeActionRawValue in
                         return (SwipeAction(rawValue: swipeActionRawValue) ?? .downvote).title
                     }
@@ -79,7 +87,8 @@ struct GestureButtonsSettingsView: View {
                     BarebonePickerPreference(
                         selected: $commentLeftSwipeAction,
                         items: GesturesButtonsUserDefaultsUtils.swipeActions,
-                        title: "Comment Left Swipe Action"
+                        title: "Comment Left Swipe Action",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { swipeActionRawValue in
                         return (SwipeAction(rawValue: swipeActionRawValue) ?? .upvote).title
                     }
@@ -88,7 +97,8 @@ struct GestureButtonsSettingsView: View {
                     BarebonePickerPreference(
                         selected: $commentRightSwipeAction,
                         items: GesturesButtonsUserDefaultsUtils.swipeActions,
-                        title: "Comment Right Swipe Action"
+                        title: "Comment Right Swipe Action",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { swipeActionRawValue in
                         return (SwipeAction(rawValue: swipeActionRawValue) ?? .downvote).title
                     }
@@ -99,7 +109,8 @@ struct GestureButtonsSettingsView: View {
                     BarebonePickerPreference(
                         selected: $commentTapAction,
                         items: GesturesButtonsUserDefaultsUtils.commentTapActions,
-                        title: "Comment Tap Action"
+                        title: "Comment Tap Action",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { tapActionRawValue in
                         return (CommentTapAction(rawValue: tapActionRawValue) ?? .toggleToolbar).title
                     }
@@ -108,7 +119,8 @@ struct GestureButtonsSettingsView: View {
                     BarebonePickerPreference(
                         selected: $commentLongPressAction,
                         items: GesturesButtonsUserDefaultsUtils.commentTapActions,
-                        title: "Comment Long Press Action"
+                        title: "Comment Long Press Action",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { longPressActionRawValue in
                         return (CommentTapAction(rawValue: longPressActionRawValue) ?? .expandCollapseComment).title
                     }

@@ -21,18 +21,22 @@ struct ProxySettingsView: View {
     
     @FocusState private var focusedField: FieldType?
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             ScrollView {
                 VStack(spacing: 0) {
                     InfoPreference(
                         title: "Restart the app to see the changes",
-                        icon: "info.circle"
+                        icon: "info.circle",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     )
                     
                     TogglePreference(
                         isEnabled: $enableProxy,
-                        title: "Proxy"
+                        title: "Proxy",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     )
                     .transition(.opacity)
                     
@@ -40,7 +44,8 @@ struct ProxySettingsView: View {
                         BarebonePickerPreference(
                             selected: $proxyType,
                             items: ProxyUserDefaultsUtils.proxyTypes,
-                            title: "Proxy Type"
+                            title: "Proxy Type",
+                            isInAdaptiveLayout: isInAdaptiveLayout
                         ) { index in
                             ProxyUserDefaultsUtils.proxyTypesText[index]
                         }
@@ -48,7 +53,8 @@ struct ProxySettingsView: View {
                         
                         PreferenceEntry(
                             title: "Hostname",
-                            subtitle: proxyHost
+                            subtitle: proxyHost,
+                            isInAdaptiveLayout: isInAdaptiveLayout
                         ){
                             proxyHostString = proxyHost
                             withAnimation(.linear(duration: 0.2)) {
@@ -58,7 +64,8 @@ struct ProxySettingsView: View {
                         
                         PreferenceEntry(
                             title: "Port",
-                            subtitle: proxyPort
+                            subtitle: proxyPort,
+                            isInAdaptiveLayout: isInAdaptiveLayout
                         ){
                             proxyPortString = proxyPort
                             withAnimation(.linear(duration: 0.2)) {

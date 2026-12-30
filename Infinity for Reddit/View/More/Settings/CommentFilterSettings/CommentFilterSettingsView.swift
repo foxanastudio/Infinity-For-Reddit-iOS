@@ -10,8 +10,9 @@ import Swinject
 import GRDB
 
 struct CommentFilterSettingsView: View {
-    @EnvironmentObject var navigationManager: NavigationManager
-    @EnvironmentObject var navigationBarMenuManager: NavigationBarMenuManager
+    @EnvironmentObject private var navigationManager: NavigationManager
+    @EnvironmentObject private var navigationBarMenuManager: NavigationBarMenuManager
+    @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
     
     @StateObject var commentFilterViewModel: CommentFilterViewModel
     @State private var selectedCommentFilter: CommentFilter?
@@ -20,7 +21,13 @@ struct CommentFilterSettingsView: View {
     @State private var showCommentFilterOptionSheet: Bool = false
     @State private var showSelectFieldToAddToCommentFitlerSheet: Bool = false
     
-    init(commentToBeAdded: Comment?) {
+    let isInAdaptiveLayout: Bool
+    
+    init(
+        commentToBeAdded: Comment?,
+        isInAdaptiveLayout: Bool
+    ) {
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         _commentFilterViewModel = StateObject(
             wrappedValue: CommentFilterViewModel(
                 commentToBeAdded: commentToBeAdded,
@@ -33,7 +40,11 @@ struct CommentFilterSettingsView: View {
         RootView {
             if commentFilterViewModel.commentFilters.isEmpty {
                 VStack(spacing: 0) {
-                    InfoPreference(title: "Restart the app to see the changes", icon: "info.circle")
+                    InfoPreference(
+                        title: "Restart the app to see the changes",
+                        icon: "info.circle",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
                     
                     VStack(alignment: .center, spacing: 8) {
                         Spacer()
@@ -50,7 +61,7 @@ struct CommentFilterSettingsView: View {
                     .contentShape(Rectangle())
                     .onTapGesture {
                         if commentFilterViewModel.commentToBeAdded == nil {
-                            navigationManager.append(SettingsViewNavigation.createOrEditCommentFilter())
+                            navigateToCreateOrEditCommentFilterView()
                         } else {
                             showSelectFieldToAddToCommentFitlerSheet = true
                         }
@@ -59,8 +70,12 @@ struct CommentFilterSettingsView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List {
-                    InfoPreference(title: "Restart the app to see the changes", icon: "info.circle")
-                        .listPlainItemNoInsets()
+                    InfoPreference(
+                        title: "Restart the app to see the changes",
+                        icon: "info.circle",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                     
                     ForEach(commentFilterViewModel.commentFilters, id: \.identityForView) { commentFilter in
                         CommentFilterItemView(commentFilter: commentFilter) {
@@ -76,7 +91,7 @@ struct CommentFilterSettingsView: View {
                             .tint(.red)
                         }
                         .listPlainItemNoInsets()
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                     }
                 }
                 .themedList()
@@ -87,7 +102,7 @@ struct CommentFilterSettingsView: View {
         .toolbar {
             Button("", systemImage: "plus") {
                 if commentFilterViewModel.commentToBeAdded == nil {
-                    navigationManager.append(SettingsViewNavigation.createOrEditCommentFilter())
+                    navigateToCreateOrEditCommentFilterView()
                 } else {
                     showSelectFieldToAddToCommentFitlerSheet = true
                 }
@@ -98,14 +113,21 @@ struct CommentFilterSettingsView: View {
                 onEditSelected: {
                     if let commentFilter = selectedCommentFilter {
                         if commentFilterViewModel.commentToBeAdded == nil {
-                            navigationManager.append(SettingsViewNavigation.createOrEditCommentFilter(commentFilter: commentFilter))
+                            navigateToCreateOrEditCommentFilterView(commentFilter: commentFilter)
                         } else {
                             showSelectFieldToAddToCommentFitlerSheet = true
                         }
                     }
                 }, onApplyToSelected: {
                     if let commentFilter = selectedCommentFilter, let id = commentFilter.id {
-                        navigationManager.append(SettingsViewNavigation.commentFilterUsageListing(commentFilterId: id))
+                        if isInAdaptiveLayout {
+                            adaptiveNavigationSplitViewNavigationState.append(
+                                SettingsViewNavigation.commentFilterUsageListing(commentFilterId: id),
+                                SettingsViewNavigation.commentFilterUsageListing(commentFilterId: id).navigationBarTitle
+                            )
+                        } else {
+                            navigationManager.append(SettingsViewNavigation.commentFilterUsageListing(commentFilterId: id))
+                        }
                     }
                 }, onDeleteSelected: {
                     if let commentFilter = selectedCommentFilter, let id = commentFilter.id {
@@ -117,13 +139,38 @@ struct CommentFilterSettingsView: View {
         .wrapContentSheet(isPresented: $showSelectFieldToAddToCommentFitlerSheet) {
             if let commentToBeAdded = commentFilterViewModel.commentToBeAdded {
                 SelectFieldToAddToCommentFilterSheet { selectedFieldsToAddToCommentFilter in
-                    navigationManager.append(
-                        SettingsViewNavigation.createOrEditCommentFilter(
-                            commentFilter: selectedCommentFilter, commentToBeAdded: commentToBeAdded, selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter
-                        )
+                    navigateToCreateOrEditCommentFilterView(
+                        commentFilter: selectedCommentFilter,
+                        commentToBeAdded: commentToBeAdded,
+                        selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter
                     )
                 }
             }
+        }
+    }
+    
+    func navigateToCreateOrEditCommentFilterView(
+        commentFilter: CommentFilter? = nil,
+        commentToBeAdded: Comment? = nil,
+        selectedFieldsToAddToCommentFilter: [SelectedFieldToAddToCommentFilter]? = nil
+    ) {
+        if isInAdaptiveLayout {
+            adaptiveNavigationSplitViewNavigationState.append(
+                SettingsViewNavigation.createOrEditCommentFilter(
+                    commentFilter: selectedCommentFilter,
+                    commentToBeAdded: commentToBeAdded,
+                    selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter
+                ),
+                SettingsViewNavigation.createOrEditCommentFilter().navigationBarTitle
+            )
+        } else {
+            navigationManager.append(
+                SettingsViewNavigation.createOrEditCommentFilter(
+                    commentFilter: selectedCommentFilter,
+                    commentToBeAdded: commentToBeAdded,
+                    selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter
+                )
+            )
         }
     }
 }

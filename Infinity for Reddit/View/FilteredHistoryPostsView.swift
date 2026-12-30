@@ -51,7 +51,8 @@ struct FilteredHistoryPostsView: View {
         .sheet(isPresented: $showCustomizePostFilterSheet) {
             CustomizePostFilterView(
                 filteredHistoryPostsViewModel.postFilter,
-                showInSheet: true
+                showInSheet: true,
+                isInAdaptiveLayout: false
             ) { postFilter in
                 printInDebugOnly(postFilter)
                 filteredHistoryPostsViewModel.postFilter = postFilter

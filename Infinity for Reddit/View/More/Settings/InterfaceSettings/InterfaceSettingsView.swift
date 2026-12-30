@@ -24,16 +24,17 @@ struct InterfaceSettingsView: View {
     @State private var nameOfHomeTabPostFeed: String = ""
     @State private var showHomeTabPostFeedSelectionSheet: Bool = false
     
-    let isInAdaptiveView: Bool
+    let isInAdaptiveLayout: Bool
     
     var body: some View {
         RootView {
             List {
                 PreferenceEntry(
                     title: "Font",
-                    icon: "textformat.size"
+                    icon: "textformat.size",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.font, InterfaceSettingsViewNavigation.font.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.font)
@@ -44,7 +45,8 @@ struct InterfaceSettingsView: View {
                 PreferenceEntry(
                     title: "Home Tab Post Feed",
                     subtitle: homeTabPostFeed,
-                    icon: "house"
+                    icon: "house",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
                     showHomeTabPostFeedSelectionSheet = true
                 }
@@ -54,7 +56,8 @@ struct InterfaceSettingsView: View {
                     selected: $defaultSearchResultTab,
                     items: InterfaceUserDefaultsUtils.defaultSearchResultTabs,
                     title: "Default Search Result Tab",
-                    icon: "magnifyingglass"
+                    icon: "magnifyingglass",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) { tab in
                     if InterfaceUserDefaultsUtils.defaultSearchResultTabsText.indices.contains(tab) {
                         InterfaceUserDefaultsUtils.defaultSearchResultTabsText[tab]
@@ -66,9 +69,10 @@ struct InterfaceSettingsView: View {
                 
                 PreferenceEntry(
                     title: "Time Format",
-                    icon: "clock"
+                    icon: "clock",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.timeFormat, InterfaceSettingsViewNavigation.timeFormat.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.timeFormat)
@@ -77,9 +81,10 @@ struct InterfaceSettingsView: View {
                 .listPlainItemNoInsets()
                 
                 PreferenceEntry(
-                    title: "Post"
+                    title: "Post",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.post, InterfaceSettingsViewNavigation.post.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.post)
@@ -88,9 +93,10 @@ struct InterfaceSettingsView: View {
                 .listPlainItemNoInsets()
                 
                 PreferenceEntry(
-                    title: "Post Details"
+                    title: "Post Details",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.postDetails, InterfaceSettingsViewNavigation.postDetails.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.postDetails)
@@ -100,9 +106,10 @@ struct InterfaceSettingsView: View {
                 
                 PreferenceEntry(
                     title: "Comment",
-                    icon: "text.bubble"
+                    icon: "text.bubble",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) {
-                    if isInAdaptiveView {
+                    if isInAdaptiveLayout {
                         adaptiveNavigationSplitViewNavigationState.append(InterfaceSettingsViewNavigation.comment, InterfaceSettingsViewNavigation.comment.navigationBarTitle)
                     } else {
                         navigationManager.append(InterfaceSettingsViewNavigation.comment)
@@ -114,7 +121,8 @@ struct InterfaceSettingsView: View {
                     selected: $lazyModeInterval,
                     items: InterfaceUserDefaultsUtils.lazyModeIntervals,
                     title: "Lazy Mode Interval",
-                    icon: "magnifyingglass"
+                    icon: "magnifyingglass",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) { interval in
                     if let index = InterfaceUserDefaultsUtils.lazyModeIntervals.firstIndex(of: interval) {
                         if InterfaceUserDefaultsUtils.lazyModeIntervals.indices.contains(index) {
@@ -128,21 +136,30 @@ struct InterfaceSettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                if !isInAdaptiveView {
+                if !isInAdaptiveLayout {
                     TogglePreference(
                         isEnabled: $useAdaptiveDetailLayoutIphoneDuo,
                         title: "Use Adaptive Detail Layout When Available",
-                        subtitle: "Designed for iPhone Duo. May result in a less optimal layout on other iPhone models."
+                        subtitle: "Designed for iPhone Duo. May result in a less optimal layout on other iPhone models.",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     )
                     .listPlainItemNoInsets()
                 }
                 
                 CustomListSection("Post and Comment") {
-                    TogglePreference(isEnabled: $voteButtonsOnTheRight, title: "Vote Buttons on the Right")
-                        .listPlainItemNoInsets()
+                    TogglePreference(
+                        isEnabled: $voteButtonsOnTheRight,
+                        title: "Vote Buttons on the Right",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                     
-                    TogglePreference(isEnabled: $showAbsoluteNumberOfVotes, title: "Show Absolute Number of Votes")
-                        .listPlainItemNoInsets()
+                    TogglePreference(
+                        isEnabled: $showAbsoluteNumberOfVotes,
+                        title: "Show Absolute Number of Votes",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                 }
             }
             .themedList()

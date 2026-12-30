@@ -10,6 +10,8 @@ import SwiftUI
 struct AcknowledgementView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     
+    let isInAdaptiveLayout: Bool
+    
     private let acknowledgements: [Acknowledgement] = [
         Acknowledgement(
             name: "Alamofire",
@@ -104,7 +106,8 @@ struct AcknowledgementView: View {
                 ForEach(acknowledgements, id: \.name) { item in
                     PreferenceEntry(
                         title: item.name,
-                        subtitle: item.description
+                        subtitle: item.description,
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
                         navigationManager.openLink(item.url)
                     }

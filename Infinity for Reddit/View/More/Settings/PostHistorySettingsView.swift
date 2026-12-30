@@ -39,16 +39,26 @@ struct PostHistorySettingsView: View {
     
     @FocusState private var focusedField: FieldType?
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             VStack(spacing: 0) {
                 ScrollViewReader { proxy in
                     List {
-                        TogglePreference(isEnabled: $saveReadPosts, title: "Save Read Posts")
-                            .listPlainItemNoInsets()
+                        TogglePreference(
+                            isEnabled: $saveReadPosts,
+                            title: "Save Read Posts",
+                            isInAdaptiveLayout: isInAdaptiveLayout
+                        )
+                        .listPlainItemNoInsets()
                         
-                        TogglePreference(isEnabled: $limitHistorySize, title: "Limit History Size")
-                            .listPlainItemNoInsets()
+                        TogglePreference(
+                            isEnabled: $limitHistorySize,
+                            title: "Limit History Size",
+                            isInAdaptiveLayout: isInAdaptiveLayout
+                        )
+                        .listPlainItemNoInsets()
                         
                         if limitHistorySize {
                             CustomTextField(
@@ -65,30 +75,54 @@ struct PostHistorySettingsView: View {
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
                             .listPlainItemNoInsets()
-                            .limitedWidth()
+                            .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                             .transition(.move(edge: .trailing).combined(with: .opacity))
                             .id(FieldType.historyLimit)
                         }
                         
                         if saveReadPosts {
-                            TogglePreference(isEnabled: $markPostsAsReadAfterVoting, title: "Mark Posts as Read After Voting")
-                                .listPlainItemNoInsets()
+                            TogglePreference(
+                                isEnabled: $markPostsAsReadAfterVoting,
+                                title: "Mark Posts as Read After Voting",
+                                isInAdaptiveLayout: isInAdaptiveLayout
+                            )
+                            .listPlainItemNoInsets()
 
-                            TogglePreference(isEnabled: $markPostsAsReadOnScroll, title: "Mark Posts as Read on Scroll")
-                                .listPlainItemNoInsets()
+                            TogglePreference(
+                                isEnabled: $markPostsAsReadOnScroll,
+                                title: "Mark Posts as Read on Scroll",
+                                isInAdaptiveLayout: isInAdaptiveLayout
+                            )
+                            .listPlainItemNoInsets()
 
-                            TogglePreference(isEnabled: $hideReadPostsAutomatically, title: "Hide Read Posts Automatically")
-                                .listPlainItemNoInsets()
+                            TogglePreference(
+                                isEnabled: $hideReadPostsAutomatically,
+                                title: "Hide Read Posts Automatically",
+                                isInAdaptiveLayout: isInAdaptiveLayout
+                            )
+                            .listPlainItemNoInsets()
                             
                             if hideReadPostsAutomatically {
-                                TogglePreference(isEnabled: $hideReadPostsAutomaticallyInSubreddits, title: "Hide Read Posts Automatically in Subreddits")
-                                    .listPlainItemNoInsets()
+                                TogglePreference(
+                                    isEnabled: $hideReadPostsAutomaticallyInSubreddits,
+                                    title: "Hide Read Posts Automatically in Subreddits",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
+                                .listPlainItemNoInsets()
                                 
-                                TogglePreference(isEnabled: $hideReadPostsAutomaticallyInUsers, title: "Hide Read Posts Automatically in Users")
-                                    .listPlainItemNoInsets()
+                                TogglePreference(
+                                    isEnabled: $hideReadPostsAutomaticallyInUsers,
+                                    title: "Hide Read Posts Automatically in Users",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
+                                .listPlainItemNoInsets()
                                 
-                                TogglePreference(isEnabled: $hideReadPostsAutomaticallyInSearch, title: "Hide Read Posts Automatically in Search")
-                                    .listPlainItemNoInsets()
+                                TogglePreference(
+                                    isEnabled: $hideReadPostsAutomaticallyInSearch,
+                                    title: "Hide Read Posts Automatically in Search",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
+                                .listPlainItemNoInsets()
                             }
                         }
                     }

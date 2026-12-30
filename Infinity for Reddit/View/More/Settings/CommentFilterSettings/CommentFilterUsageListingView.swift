@@ -13,7 +13,13 @@ struct CommentFilterUsageListingView: View {
     @State private var showCommentFilterUsageSheet: Bool = false
     @State private var showSelectSubredditsSheet: Bool = false
     
-    init(commentFilterId: Int) {
+    let isInAdaptiveLayout: Bool
+    
+    init(
+        commentFilterId: Int,
+        isInAdaptiveLayout: Bool
+    ) {
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         _commentFilterUsageListingViewModel = StateObject(
             wrappedValue: CommentFilterUsageListingViewModel(
                 commentFilterId: commentFilterId,
@@ -68,6 +74,7 @@ struct CommentFilterUsageListingView: View {
                             .tint(.red)
                         }
                         .listPlainItemNoInsets()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                     }
                 }
                 .themedList()

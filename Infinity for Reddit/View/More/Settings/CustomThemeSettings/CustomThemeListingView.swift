@@ -17,10 +17,10 @@ struct CustomThemeListingView: View {
     
     @State private var showShareSheet: Bool = false
     
-    let isInAdaptiveView: Bool
+    let isInAdaptiveLayout: Bool
     
-    init(isInAdaptiveView: Bool) {
-        self.isInAdaptiveView = isInAdaptiveView
+    init(isInAdaptiveLayout: Bool) {
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         _customThemeListingViewModel = StateObject(
             wrappedValue: CustomThemeListingViewModel(
                 customThemeListingRepository: CustomThemeListingRepository()
@@ -32,8 +32,12 @@ struct CustomThemeListingView: View {
         RootView {
             List {
                 ForEach(customThemeListingViewModel.customThemes, id: \.self.id) { customTheme in
-                    ThemeListItem(themeName: customTheme.name, primaryColor: Color(hex: customTheme.colorPrimary)) {
-                        if isInAdaptiveView {
+                    ThemeListItem(
+                        themeName: customTheme.name,
+                        primaryColor: Color(hex: customTheme.colorPrimary),
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    ) {
+                        if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customTheme.id), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customTheme.id))

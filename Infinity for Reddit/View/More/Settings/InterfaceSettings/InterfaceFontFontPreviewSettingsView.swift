@@ -10,6 +10,8 @@ import SwiftUI
 struct InterfaceFontFontPreviewSettingsView: View {
     @AppStorage(InterfaceFontUserDefaultsUtils.fontScaleKey, store: .interfaceFont) private var fontScale: Int = 2
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             List {
@@ -38,6 +40,7 @@ struct InterfaceFontFontPreviewSettingsView: View {
                         .padding(.horizontal, 16)
                         .padding(.vertical, 16)
                         .listPlainItemNoInsets()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                     }
                 }
             }

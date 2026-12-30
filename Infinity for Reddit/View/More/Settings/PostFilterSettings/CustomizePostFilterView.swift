@@ -20,10 +20,17 @@ struct CustomizePostFilterView: View {
     @FocusState private var focusedField: FieldType?
     
     private let showInSheet: Bool
+    private let isInAdaptiveLayout: Bool
     private let onApplyPostFilter: ((PostFilter) -> Void)?
     
-    init(_ postFilter: PostFilter?, showInSheet: Bool = false, onApplyPostFilter: ((PostFilter) -> Void)? = nil) {
+    init(
+        _ postFilter: PostFilter?,
+        showInSheet: Bool = false,
+        isInAdaptiveLayout: Bool,
+        onApplyPostFilter: ((PostFilter) -> Void)? = nil
+    ) {
         self.showInSheet = showInSheet
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         self.onApplyPostFilter = onApplyPostFilter
         _customizePostFilterViewModel = StateObject(
             wrappedValue: CustomizePostFilterViewModel(
@@ -33,8 +40,16 @@ struct CustomizePostFilterView: View {
         )
     }
     
-    init(_ postFilter: PostFilter?, postToBeAdded: Post?, subredditToBeAdded: String?, userToBeAdded: String?, selectedFieldsToAddToPostFilter: [SelectedFieldToAddToPostFilter]?) {
+    init(
+        _ postFilter: PostFilter?,
+        postToBeAdded: Post?,
+        subredditToBeAdded: String?,
+        userToBeAdded: String?,
+        selectedFieldsToAddToPostFilter: [SelectedFieldToAddToPostFilter]?,
+        isInAdaptiveLayout: Bool
+    ) {
         self.showInSheet = false
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         self.onApplyPostFilter = nil
         _customizePostFilterViewModel = StateObject(
             wrappedValue: CustomizePostFilterViewModel(
@@ -102,7 +117,7 @@ struct CustomizePostFilterView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 16)
                         .padding(.bottom, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 0) {
@@ -113,22 +128,52 @@ struct CustomizePostFilterView: View {
                                     .padding(.bottom, 8)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                 
-                                TogglePreference(isEnabled: $customizePostFilterViewModel.showText, title: "Text", icon: "text.page")
+                                TogglePreference(
+                                    isEnabled: $customizePostFilterViewModel.showText,
+                                    title: "Text",
+                                    icon: "text.page",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
                                 
-                                TogglePreference(isEnabled: $customizePostFilterViewModel.showLink, title: "Link", icon: "link")
+                                TogglePreference(
+                                    isEnabled: $customizePostFilterViewModel.showLink,
+                                    title: "Link",
+                                    icon: "link",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
                                 
-                                TogglePreference(isEnabled: $customizePostFilterViewModel.showImage, title: "Image", icon: "photo")
+                                TogglePreference(
+                                    isEnabled: $customizePostFilterViewModel.showImage,
+                                    title: "Image",
+                                    icon: "photo",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
                                 
-                                TogglePreference(isEnabled: $customizePostFilterViewModel.showGif, title: "Gif", icon: "photo")
+                                TogglePreference(
+                                    isEnabled: $customizePostFilterViewModel.showGif,
+                                    title: "Gif",
+                                    icon: "photo",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
                                 
-                                TogglePreference(isEnabled: $customizePostFilterViewModel.showVideo, title: "Video", icon: "video")
+                                TogglePreference(
+                                    isEnabled: $customizePostFilterViewModel.showVideo,
+                                    title: "Video",
+                                    icon: "video",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
                                 
-                                TogglePreference(isEnabled: $customizePostFilterViewModel.showGallery, title: "Gallery", icon: "square.stack")
+                                TogglePreference(
+                                    isEnabled: $customizePostFilterViewModel.showGallery,
+                                    title: "Gallery",
+                                    icon: "square.stack",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
                             }
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 0) {
@@ -139,14 +184,24 @@ struct CustomizePostFilterView: View {
                                     .padding(.bottom, 8)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                 
-                                TogglePreference(isEnabled: $customizePostFilterViewModel.onlySensitive, title: "Only Sensitive Content", icon: "figure.child.and.lock")
+                                TogglePreference(
+                                    isEnabled: $customizePostFilterViewModel.onlySensitive,
+                                    title: "Only Sensitive Content",
+                                    icon: "figure.child.and.lock",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
                                 
-                                TogglePreference(isEnabled: $customizePostFilterViewModel.onlySpoiler, title: "Only Spoiler", icon: "exclamationmark.triangle.fill")
+                                TogglePreference(
+                                    isEnabled: $customizePostFilterViewModel.onlySpoiler,
+                                    title: "Only Spoiler",
+                                    icon: "exclamationmark.triangle.fill",
+                                    isInAdaptiveLayout: isInAdaptiveLayout
+                                )
                             }
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -178,7 +233,7 @@ struct CustomizePostFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -210,7 +265,7 @@ struct CustomizePostFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -268,7 +323,7 @@ struct CustomizePostFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -326,7 +381,7 @@ struct CustomizePostFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -358,7 +413,7 @@ struct CustomizePostFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -390,7 +445,7 @@ struct CustomizePostFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -464,7 +519,7 @@ struct CustomizePostFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -539,7 +594,7 @@ struct CustomizePostFilterView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 8)
                         .padding(.bottom, 16)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                     }
                     .themedList()
                     .onChange(of: focusedField) { oldField, newField in

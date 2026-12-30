@@ -20,7 +20,7 @@ struct CustomThemeSettingsView: View {
     
     @State private var showCreateThemeSheet: Bool = false
     
-    let isInAdaptiveView: Bool
+    let isInAdaptiveLayout: Bool
     
     var body: some View {
         RootView {
@@ -29,14 +29,16 @@ struct CustomThemeSettingsView: View {
                     selectedIndex: $theme,
                     items: CustomThemeUserDefaultsUtils.themeOptions,
                     title: "Theme",
-                    icon: "paintbrush.fill"
+                    icon: "paintbrush.fill",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 )
                 .listPlainItemNoInsets()
                 
                 TogglePreference(
                     isEnabled: $amoledDark,
                     title: "Amoled Dark",
-                    icon: "moon.fill"
+                    icon: "moon.fill",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 )
                 .listPlainItemNoInsets()
 
@@ -44,9 +46,10 @@ struct CustomThemeSettingsView: View {
                     PreferenceEntry(
                         title: "Light Theme",
                         subtitle: customThemeViewModel.currentLightCustomTheme?.name ?? "Indigo",
-                        icon: "sun.max"
+                        icon: "sun.max",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
-                        if isInAdaptiveView {
+                        if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"))
@@ -57,9 +60,10 @@ struct CustomThemeSettingsView: View {
                     PreferenceEntry(
                         title: "Dark Theme",
                         subtitle: customThemeViewModel.currentDarkCustomTheme?.name ?? "Indigo Dark",
-                        icon: "moon"
+                        icon: "moon",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
-                        if isInAdaptiveView {
+                        if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"))
@@ -70,9 +74,10 @@ struct CustomThemeSettingsView: View {
                     PreferenceEntry(
                         title: "Amoled Theme",
                         subtitle: customThemeViewModel.currentAmoledCustomTheme?.name ?? "Indigo Amoled",
-                        icon: "moon"
+                        icon: "moon",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
-                        if isInAdaptiveView {
+                        if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"))
@@ -82,9 +87,10 @@ struct CustomThemeSettingsView: View {
                     
                     PreferenceEntry(
                         title: "Manage Themes",
-                        icon: "pencil"
+                        icon: "pencil",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
-                        if isInAdaptiveView {
+                        if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customThemeListing, CustomThemeSettingsViewNavigation.customThemeListing.navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customThemeListing)
@@ -95,8 +101,12 @@ struct CustomThemeSettingsView: View {
                 
                 CustomListSection("Predefined Themes") {
                     ForEach(CustomTheme.predefinedCustomThemes, id: \.self.name) { customTheme in
-                        ThemeListItem(themeName: customTheme.name, primaryColor: Color(hex: customTheme.colorPrimary)) {
-                            if isInAdaptiveView {
+                        ThemeListItem(
+                            themeName: customTheme.name,
+                            primaryColor: Color(hex: customTheme.colorPrimary),
+                            isInAdaptiveLayout: isInAdaptiveLayout
+                        ) {
+                            if isInAdaptiveLayout {
                                 adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(predefindCustomThemeName: customTheme.name), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                             } else {
                                 navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(predefindCustomThemeName: customTheme.name))
@@ -127,19 +137,19 @@ struct CustomThemeSettingsView: View {
         }
         .wrapContentSheet(isPresented: $showCreateThemeSheet) {
             CreateThemeSheet(onCreateLightTheme: {
-                if isInAdaptiveView {
+                if isInAdaptiveLayout {
                     adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                 } else {
                     navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentLightCustomTheme?.id, predefindCustomThemeName: "Indigo"))
                 }
             }, onCreateDarkTheme: {
-                if isInAdaptiveView {
+                if isInAdaptiveLayout {
                     adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                 } else {
                     navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentDarkCustomTheme?.id, predefindCustomThemeName: "Indigo Dark"))
                 }
             }, onCreateAmoledTheme: {
-                if isInAdaptiveView {
+                if isInAdaptiveLayout {
                     adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                 } else {
                     navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(customThemeId: customThemeViewModel.currentAmoledCustomTheme?.id, predefindCustomThemeName: "Indigo Amoled"))
@@ -148,7 +158,7 @@ struct CustomThemeSettingsView: View {
                 if let clipboardText = UIPasteboard.general.string {
                     do {
                         let customTheme = try CustomTheme.fromJSON(clipboardText)
-                        if isInAdaptiveView {
+                        if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(importedCustomTheme: customTheme), CustomThemeSettingsViewNavigation.customizeCustomTheme().navigationBarTitle)
                         } else {
                             navigationManager.append(CustomThemeSettingsViewNavigation.customizeCustomTheme(importedCustomTheme: customTheme))

@@ -10,6 +10,8 @@ import SwiftUI
 struct CreditsView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     
+    let isInAdaptiveLayout: Bool
+    
     private let credits: [Credit] = [
         Credit(
             name: "App Icon Foreground",
@@ -49,7 +51,8 @@ struct CreditsView: View {
                 ForEach(credits, id: \.name) { item in
                     PreferenceEntry(
                         title: item.name,
-                        subtitle: item.description
+                        subtitle: item.description,
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
                         navigationManager.openLink(item.url)
                     }

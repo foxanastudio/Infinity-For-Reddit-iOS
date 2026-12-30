@@ -18,7 +18,15 @@ struct CustomizeCommentFilterView: View {
     
     @FocusState private var focusedField: FieldType?
     
-    init(_ commentFilter: CommentFilter?, commentToBeAdded: Comment? = nil, selectedFieldsToAddToCommentFilter: [SelectedFieldToAddToCommentFilter]? = nil) {
+    let isInAdaptiveLayout: Bool
+    
+    init(
+        _ commentFilter: CommentFilter?,
+        commentToBeAdded: Comment? = nil,
+        selectedFieldsToAddToCommentFilter: [SelectedFieldToAddToCommentFilter]? = nil,
+        isInAdaptiveLayout: Bool
+    ) {
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         _customizeCommentFilterViewModel = StateObject(
             wrappedValue: CustomizeCommentFilterViewModel(
                 commentFilter: commentFilter,
@@ -54,7 +62,7 @@ struct CustomizeCommentFilterView: View {
                         .padding(.horizontal, 16)
                         .padding(.top, 16)
                         .padding(.bottom, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -77,7 +85,7 @@ struct CustomizeCommentFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -97,7 +105,7 @@ struct CustomizeCommentFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -130,7 +138,7 @@ struct CustomizeCommentFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         
                         FilledCardView {
                             VStack(spacing: 16) {
@@ -202,7 +210,7 @@ struct CustomizeCommentFilterView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                     }
                     .themedList()
                     .onChange(of: focusedField) { oldField, newField in

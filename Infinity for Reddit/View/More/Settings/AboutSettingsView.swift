@@ -11,16 +11,17 @@ struct AboutSettingsView: View {
     @EnvironmentObject var navigationManager: NavigationManager
     @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
     
-    let isInAdaptiveView: Bool
+    let isInAdaptiveLayout: Bool
     
     var body: some View {
         RootView {
             ScrollView {
                 VStack(spacing: 0) {
                     PreferenceEntry(
-                        title: "Acknowledgement"
+                        title: "Acknowledgement",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
-                        if isInAdaptiveView {
+                        if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(AboutSettingsViewNavigation.acknowledgement, AboutSettingsViewNavigation.acknowledgement.navigationBarTitle)
                         } else {
                             navigationManager.append(AboutSettingsViewNavigation.acknowledgement)
@@ -28,9 +29,10 @@ struct AboutSettingsView: View {
                     }
                     
                     PreferenceEntry(
-                        title: "Credits"
+                        title: "Credits",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
-                        if isInAdaptiveView {
+                        if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(AboutSettingsViewNavigation.credits, AboutSettingsViewNavigation.credits.navigationBarTitle)
                         } else {
                             navigationManager.append(AboutSettingsViewNavigation.credits)
@@ -39,21 +41,24 @@ struct AboutSettingsView: View {
                     
                     PreferenceEntry(
                         title: "Open Source",
-                        subtitle: "If you enjoy this app, consider starring it on GitHub."
+                        subtitle: "If you enjoy this app, consider starring it on GitHub.",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
                         navigationManager.openLink("https://github.com/foxanastudio/Infinity-For-Reddit-iOS")
                     }
                     
                     PreferenceEntry(
                         title: "Rate Us",
-                        subtitle: "Love the app? A 5-star rating would totally make our day!"
+                        subtitle: "Love the app? A 5-star rating would totally make our day!",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
                         navigationManager.openLink("itms-apps://apps.apple.com/us/app/infinity-for-reddit/id6759064642")
                     }
                     
                     PreferenceEntry(
                         title: "Email",
-                        subtitle: "support@foxanastudio.com"
+                        subtitle: "support@foxanastudio.com",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
                         if let url = URL(string: "mailto:support@foxanastudio.com") {
                             UIApplication.shared.open(url)
@@ -62,14 +67,16 @@ struct AboutSettingsView: View {
                     
                     PreferenceEntry(
                         title: "Developer Reddit Account",
-                        subtitle: "u/Hostilenemy"
+                        subtitle: "u/Hostilenemy",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
                         navigationManager.append(AppNavigation.userDetails(username: "Hostilenemy"))
                     }
                     
                     PreferenceEntry(
                         title: "Subreddit",
-                        subtitle: "r/Infinity_For_Reddit"
+                        subtitle: "r/Infinity_For_Reddit",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) {
                         navigationManager.append(AppNavigation.subredditDetails(subredditName: "Infinity_For_Reddit"))
                     }
@@ -79,13 +86,15 @@ struct AboutSettingsView: View {
                     ) {
                         PreferenceEntry(
                             title: "Share this app with friends!",
-                            subtitle: "Let them join the fun!"
+                            subtitle: "Let them join the fun!",
+                            isInAdaptiveLayout: isInAdaptiveLayout
                         )
                     }
                     
                     PreferenceEntry(
                         title: "Infinity For Reddit",
-                        subtitle: "Version \(Bundle.main.appVersion)"
+                        subtitle: "Version \(Bundle.main.appVersion)",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     )
                 }
             }

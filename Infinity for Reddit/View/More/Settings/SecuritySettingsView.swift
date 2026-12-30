@@ -19,17 +19,24 @@ struct SecuritySettingsView: View {
     @State private var authenticated: Bool = false
     @State private var showSettings: Bool = false
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             if showSettings {
                 List {
-                    TogglePreference(isEnabled: $appLock, title: "App Lock")
-                        .listPlainItemNoInsets()
+                    TogglePreference(
+                        isEnabled: $appLock,
+                        title: "App Lock",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                     
                     BarebonePickerPreference(
                         selected: $appLockTimeout,
                         items: SecurityUserDefaultsUtils.appLockTimeouts,
-                        title: "App Lock Timeout"
+                        title: "App Lock Timeout",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { timeout in
                         SecurityUserDefaultsUtils.appLockTimeoutsText[SecurityUserDefaultsUtils.appLockTimeouts.firstIndex(of: timeout) ?? 4]
                     }

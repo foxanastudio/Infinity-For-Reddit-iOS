@@ -22,28 +22,45 @@ struct ContentSensitivityFilterSettingsView: View {
     
     @State private var activeAlert: ActiveAlert?
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             List {
                 if !accountViewModel.account.isAnonymous() && !disableSensitiveContentForever {
-                    PreferenceEntry(title: "Reddit Settings") {
+                    PreferenceEntry(
+                        title: "Reddit Settings",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    ) {
                         navigationManager.openLink("https://www.reddit.com/settings/preferences")
                     }
                     .listPlainItemNoInsets()
                     
-                    TogglePreference(isEnabled: $blurSensitiveImages, title: "Blur Sensitive Images")
-                        .listPlainItemNoInsets()
+                    TogglePreference(
+                        isEnabled: $blurSensitiveImages,
+                        title: "Blur Sensitive Images",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                     
 //                    TogglePreference(isEnabled: $doNotBlurSensitiveImagesInSensitiveSubreddits, title: "Don't Blur Senstive Images in Sensitive Subreddits")
 //                        .listPlainItemNoInsets()
                 }
                 
-                TogglePreference(isEnabled: $spoilerContent, title: "Spoiler Content")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $spoilerContent,
+                    title: "Spoiler Content",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
                 if spoilerContent {
-                    TogglePreference(isEnabled: $blurSpoilerImages, title: "Blur Spoiler Images")
-                        .listPlainItemNoInsets()
+                    TogglePreference(
+                        isEnabled: $blurSpoilerImages,
+                        title: "Blur Spoiler Images",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                 }
                 
 //                if !accountViewModel.account.isAnonymous() || disableSensitiveContentForever {

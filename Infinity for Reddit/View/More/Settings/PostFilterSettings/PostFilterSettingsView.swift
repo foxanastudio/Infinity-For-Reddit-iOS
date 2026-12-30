@@ -10,8 +10,9 @@ import Swinject
 import GRDB
 
 struct PostFilterSettingsView: View {
-    @EnvironmentObject var navigationManager: NavigationManager
-    @EnvironmentObject var navigationBarMenuManager: NavigationBarMenuManager
+    @EnvironmentObject private var navigationManager: NavigationManager
+    @EnvironmentObject private var navigationBarMenuManager: NavigationBarMenuManager
+    @EnvironmentObject private var adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState
     
     @StateObject var postFilterViewModel: PostFilterViewModel
     @State private var selectedPostFilter: PostFilter?
@@ -19,7 +20,15 @@ struct PostFilterSettingsView: View {
     @State private var showPostFilterOptionSheet: Bool = false
     @State private var showSelectFieldToAddToPostFitlerSheet: Bool = false
     
-    init(postToBeAdded: Post?, subredditToBeAdded: String?, userToBeAdded: String?) {
+    let isInAdaptiveLayout: Bool
+    
+    init(
+        postToBeAdded: Post?,
+        subredditToBeAdded: String?,
+        userToBeAdded: String?,
+        isInAdaptiveLayout: Bool
+    ) {
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         _postFilterViewModel = StateObject(
             wrappedValue: PostFilterViewModel(
                 postToBeAdded: postToBeAdded,
@@ -34,7 +43,11 @@ struct PostFilterSettingsView: View {
         RootView {
             if postFilterViewModel.postFilters.isEmpty {
                 VStack(spacing: 0) {
-                    InfoPreference(title: "Restart the app to see the changes", icon: "info.circle")
+                    InfoPreference(
+                        title: "Restart the app to see the changes",
+                        icon: "info.circle",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
                     
                     VStack(alignment: .center, spacing: 8) {
                         Spacer()
@@ -52,7 +65,7 @@ struct PostFilterSettingsView: View {
                     .contentShape(Rectangle())
                     .onTapGesture {
                         if postFilterViewModel.postToBeAdded == nil && postFilterViewModel.subredditToBeAdded == nil && postFilterViewModel.userToBeAdded == nil {
-                            navigationManager.append(SettingsViewNavigation.createOrEditPostFilter())
+                            navigateToCreatePostFilterView()
                         } else {
                             showSelectFieldToAddToPostFitlerSheet = true
                         }
@@ -61,8 +74,12 @@ struct PostFilterSettingsView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 List {
-                    InfoPreference(title: "Restart the app to see the changes", icon: "info.circle")
-                        .listPlainItemNoInsets()
+                    InfoPreference(
+                        title: "Restart the app to see the changes",
+                        icon: "info.circle",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                     
                     ForEach(postFilterViewModel.postFilters, id: \.identityForView) { postFilter in
                         PostFilterItemView(postFilter: postFilter) {
@@ -78,7 +95,7 @@ struct PostFilterSettingsView: View {
                             .tint(.red)
                         }
                         .listPlainItemNoInsets()
-                        .limitedWidth()
+                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                     }
                 }
                 .themedList()
@@ -89,7 +106,7 @@ struct PostFilterSettingsView: View {
         .toolbar {
             Button("", systemImage: "plus") {
                 if postFilterViewModel.postToBeAdded == nil && postFilterViewModel.subredditToBeAdded == nil && postFilterViewModel.userToBeAdded == nil {
-                    navigationManager.append(SettingsViewNavigation.createOrEditPostFilter())
+                    navigateToCreatePostFilterView()
                 } else {
                     showSelectFieldToAddToPostFitlerSheet = true
                 }
@@ -100,14 +117,21 @@ struct PostFilterSettingsView: View {
                 onEditSelected: {
                     if let postFilter = selectedPostFilter {
                         if postFilterViewModel.postToBeAdded == nil && postFilterViewModel.subredditToBeAdded == nil && postFilterViewModel.userToBeAdded == nil {
-                            navigationManager.append(SettingsViewNavigation.createOrEditPostFilter(postFilter: postFilter))
+                            navigateToCreatePostFilterView(postFilter: postFilter)
                         } else {
                             showSelectFieldToAddToPostFitlerSheet = true
                         }
                     }
                 }, onApplyToSelected: {
                     if let postFilter = selectedPostFilter, let id = postFilter.id {
-                        navigationManager.append(SettingsViewNavigation.postFilterUsageListing(postFilterId: id))
+                        if isInAdaptiveLayout {
+                            adaptiveNavigationSplitViewNavigationState.append(
+                                SettingsViewNavigation.postFilterUsageListing(postFilterId: id),
+                                SettingsViewNavigation.postFilterUsageListing(postFilterId: id).navigationBarTitle
+                            )
+                        } else {
+                            navigationManager.append(SettingsViewNavigation.postFilterUsageListing(postFilterId: id))
+                        }
                     }
                 }, onDeleteSelected: {
                     if let postFilter = selectedPostFilter, let id = postFilter.id {
@@ -119,29 +143,60 @@ struct PostFilterSettingsView: View {
         .wrapContentSheet(isPresented: $showSelectFieldToAddToPostFitlerSheet) {
             if let postToBeAdded = postFilterViewModel.postToBeAdded {
                 SelectFieldToAddToPostFilterSheet { selectedFieldsToAddToPostFilter in
-                    navigationManager.append(
-                        SettingsViewNavigation.createOrEditPostFilter(
-                            postFilter: selectedPostFilter, postToBeAdded: postToBeAdded, selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter
-                        )
+                    navigateToCreatePostFilterView(
+                        postFilter: selectedPostFilter,
+                        postToBeAdded: postToBeAdded,
+                        selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter
                     )
                 }
             } else if let subredditToBeAdded = postFilterViewModel.subredditToBeAdded {
                 SelectFieldToAddToPostFilterSheet(fields: [SelectedFieldToAddToPostFilter.excludeSubreddit, SelectedFieldToAddToPostFilter.containSubreddit]) { selectedFieldsToAddToPostFilter in
-                    navigationManager.append(
-                        SettingsViewNavigation.createOrEditPostFilter(
-                            postFilter: selectedPostFilter, subredditToBeAdded: subredditToBeAdded, selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter
-                        )
+                    navigateToCreatePostFilterView(
+                        postFilter: selectedPostFilter,
+                        subredditToBeAdded: subredditToBeAdded,
+                        selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter
                     )
                 }
             } else if let userToBeAdded = postFilterViewModel.userToBeAdded {
                 SelectFieldToAddToPostFilterSheet(fields: [SelectedFieldToAddToPostFilter.excludeUser, SelectedFieldToAddToPostFilter.containUser]) { selectedFieldsToAddToPostFilter in
-                    navigationManager.append(
-                        SettingsViewNavigation.createOrEditPostFilter(
-                            postFilter: selectedPostFilter, userToBeAdded: userToBeAdded, selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter
-                        )
+                    navigateToCreatePostFilterView(
+                        postFilter: selectedPostFilter,
+                        userToBeAdded: userToBeAdded,
+                        selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter
                     )
                 }
             }
+        }
+    }
+    
+    func navigateToCreatePostFilterView(
+        postFilter: PostFilter? = nil,
+        postToBeAdded: Post? = nil,
+        subredditToBeAdded: String? = nil,
+        userToBeAdded: String? = nil,
+        selectedFieldsToAddToPostFilter: [SelectedFieldToAddToPostFilter]? = nil
+    ) {
+        if isInAdaptiveLayout {
+            adaptiveNavigationSplitViewNavigationState.append(
+                SettingsViewNavigation.createOrEditPostFilter(
+                    postFilter: postFilter,
+                    postToBeAdded: postToBeAdded,
+                    subredditToBeAdded: subredditToBeAdded,
+                    userToBeAdded: userToBeAdded,
+                    selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter
+                ),
+                SettingsViewNavigation.createOrEditPostFilter().navigationBarTitle
+            )
+        } else {
+            navigationManager.append(
+                SettingsViewNavigation.createOrEditPostFilter(
+                    postFilter: postFilter,
+                    postToBeAdded: postToBeAdded,
+                    subredditToBeAdded: subredditToBeAdded,
+                    userToBeAdded: userToBeAdded,
+                    selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter
+                )
+            )
         }
     }
 }

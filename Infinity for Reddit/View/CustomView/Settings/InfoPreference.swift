@@ -10,6 +10,7 @@ import SwiftUI
 struct InfoPreference: View {
     var title: String
     var icon: String? = nil
+    let isInAdaptiveLayout: Bool
     
     var body: some View {
         VStack(spacing: 0) {
@@ -33,6 +34,6 @@ struct InfoPreference: View {
             
             CustomDivider()
         }
-        .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
     }
 }

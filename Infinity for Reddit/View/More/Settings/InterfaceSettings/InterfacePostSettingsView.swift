@@ -20,13 +20,16 @@ struct InterfacePostSettingsView: View {
     @AppStorage(InterfacePostUserDefaultsUtils.hideTextPostContentKey, store: .interfacePost) private var hideTextPostContent: Bool = false
     @AppStorage(InterfacePostUserDefaultsUtils.limitMediaHeightKey, store: .interfacePost) private var limitMediaHeight: Bool = false
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             List {
                 BarebonePickerPreference(
                     selected: $defaultPostLayout,
                     items: InterfacePostUserDefaultsUtils.defaultPostLayouts,
-                    title: "Default Post Layout"
+                    title: "Default Post Layout",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) { layout in
                     InterfacePostUserDefaultsUtils.defaultPostLayoutsText[layout]
                 }
@@ -35,32 +38,61 @@ struct InterfacePostSettingsView: View {
                 BarebonePickerPreference(
                     selected: $defaultLinkPostLayout,
                     items: InterfacePostUserDefaultsUtils.defaultLinkPostLayouts,
-                    title: "Default Link Post Layout"
+                    title: "Default Link Post Layout",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) { layout in
                     InterfacePostUserDefaultsUtils.defaultLinkPostLayoutsText[layout]
                 }
                 .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hidePostType, title: "Hide Post Type")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hidePostType,
+                    title: "Hide Post Type",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hidePostFlair, title: "Hide Post Flair")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hidePostFlair,
+                    title: "Hide Post Flair",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hideSubredditAndUserPrefix, title: "Hide Subreddit and User Prefix")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hideSubredditAndUserPrefix,
+                    title: "Hide Subreddit and User Prefix",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hideNVotes, title: "Hide the Number of Votes")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hideNVotes,
+                    title: "Hide the Number of Votes",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hideNComments, title: "Hide the Number of Comments")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hideNComments,
+                    title: "Hide the Number of Comments",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hideTextPostContent, title: "Hide Text Post Content")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hideTextPostContent,
+                    title: "Hide Text Post Content",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $limitMediaHeight, title: "Limit Media Height")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $limitMediaHeight,
+                    title: "Limit Media Height",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
             }
             .themedList()
         }

@@ -20,41 +20,72 @@ struct InterfacePostDetailsSettingsView: View {
     @AppStorage(InterfacePostDetailsUserDefaultsUtils.hideFloatingControlsKey, store: .interfacePostDetails) private var hideFloatingControls: Bool = false
     @AppStorage(InterfacePostDetailsUserDefaultsUtils.markdownEmbeddedMediaTypeKey, store: .interfacePostDetails) private var markdownEmbeddedMediaType: Int = 15
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             List {
                 TogglePreference(
                     isEnabled: $separatePostAndComments,
                     title: "Separate Post and Comments",
-                    subtitle: "When enabled, post and comments appear in separate columns if there’s enough space."
+                    subtitle: "When enabled, post and comments appear in separate columns if there’s enough space.",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 )
                 .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hidePostType, title: "Hide Post Type")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hidePostType,
+                    title: "Hide Post Type",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hidePostFlair, title: "Hide Post Flair")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hidePostFlair,
+                    title: "Hide Post Flair",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hideUpvoteRatio, title: "Hide Upvote Ratio")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hideUpvoteRatio,
+                    title: "Hide Upvote Ratio",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hideSubredditAndUserPrefix, title: "Hide Subreddit and User Prefix")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hideSubredditAndUserPrefix,
+                    title: "Hide Subreddit and User Prefix",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ).listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hideNVotes, title: "Hide the Number of Votes")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hideNVotes,
+                    title: "Hide the Number of Votes",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hideNComments, title: "Hide the Number of Comments")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hideNComments,
+                    title: "Hide the Number of Comments",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $hideFloatingControls, title: "Hide Floating Controls")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $hideFloatingControls,
+                    title: "Hide Floating Controls",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
                 BarebonePickerPreference(
                     selected: $markdownEmbeddedMediaType,
                     items: InterfacePostDetailsUserDefaultsUtils.markdownEmbeddedMediaTypes,
-                    title: "Markdown Embedded Media Type"
+                    title: "Markdown Embedded Media Type",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) { layout in
                     InterfacePostDetailsUserDefaultsUtils.markdownEmbeddedMediaTypesText[InterfacePostDetailsUserDefaultsUtils.markdownEmbeddedMediaTypes.firstIndex(of: layout) ?? 0]
                 }

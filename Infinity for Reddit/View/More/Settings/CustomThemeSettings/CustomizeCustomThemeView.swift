@@ -15,7 +15,15 @@ struct CustomizeCustomThemeView: View {
     @State var showColorPicker: Bool = false
     @FocusState private var focusedField: FieldType?
     
-    init(customThemeId: Int?, predefindCustomThemeName: String?, importedCustomTheme: CustomTheme?) {
+    let isInAdaptiveLayout: Bool
+    
+    init(
+        customThemeId: Int?,
+        predefindCustomThemeName: String?,
+        importedCustomTheme: CustomTheme?,
+        isInAdaptiveLayout: Bool
+    ) {
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         _customizeCustomThemeViewModel = StateObject(
             wrappedValue: CustomizeCustomThemeViewModel(
                 customThemeId: customThemeId,
@@ -57,7 +65,7 @@ struct CustomizeCustomThemeView: View {
                                 
                                 CustomDivider()
                             }
-                            .limitedWidth()
+                            .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                             
                             ForEach(customizeCustomThemeViewModel.customThemeFields, id: \.self) { fieldName in
                                 if customizeCustomThemeViewModel.customThemeFieldsBoolType.contains(fieldName) {
@@ -67,7 +75,7 @@ struct CustomizeCustomThemeView: View {
                                             title: customizeCustomThemeViewModel.customThemeSettingsItems[fieldName]?.title ?? "",
                                             isEnabled: binding
                                         )
-                                        .limitedWidth()
+                                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                                     }
                                 } else {
                                     if let colorIntBinding = getColorIntBinding(for: fieldName), let colorBinding = getColorBinding(for: fieldName) {
@@ -78,7 +86,7 @@ struct CustomizeCustomThemeView: View {
                                             title: customizeCustomThemeViewModel.customThemeSettingsItems[fieldName]?.title ?? "",
                                             description: customizeCustomThemeViewModel.customThemeSettingsItems[fieldName]?.description ?? ""
                                         )
-                                        .limitedWidth()
+                                        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                                     }
                                 }
                             }

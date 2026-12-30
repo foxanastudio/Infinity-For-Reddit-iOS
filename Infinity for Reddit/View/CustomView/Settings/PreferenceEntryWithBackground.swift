@@ -13,6 +13,7 @@ struct PreferenceEntryWithBackground: View {
     let icon: String?
     let top: Bool
     let bottom: Bool
+    let isInAdaptiveLayout: Bool
     let action: () -> Void
     
     private let largeRadius: CGFloat = 16
@@ -26,6 +27,7 @@ struct PreferenceEntryWithBackground: View {
         icon: String? = nil,
         top: Bool = false,
         bottom: Bool = false,
+        isInAdaptiveLayout: Bool,
         action: @escaping () -> Void
     ) {
         self.title = title
@@ -38,6 +40,7 @@ struct PreferenceEntryWithBackground: View {
             self.bottom = false
         }
         self.backgroundShape = RoundedCorner(topLeft: top ? largeRadius : smallRadius, topRight: top ? largeRadius : smallRadius, bottomLeft: bottom ? largeRadius : smallRadius, bottomRight: bottom ? largeRadius : smallRadius)
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         self.action = action
     }
     
@@ -80,6 +83,6 @@ struct PreferenceEntryWithBackground: View {
         }
         .padding(.top, top ? 16 : 2)
         .padding(.horizontal, 16)
-        .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+        .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
     }
 }

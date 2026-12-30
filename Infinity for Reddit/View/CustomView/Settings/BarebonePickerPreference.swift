@@ -12,6 +12,7 @@ struct BarebonePickerPreference<T: Hashable>: View {
     let items: [T]
     let title: String
     var icon: String? = nil
+    let isInAdaptiveLayout: Bool
     var labelProvider: (T) -> String
     
     var body: some View {
@@ -49,7 +50,7 @@ struct BarebonePickerPreference<T: Hashable>: View {
                     .primaryIcon()
             }
             .padding(16)
-            .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
+            .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
         }
         .compositingGroup()
     }

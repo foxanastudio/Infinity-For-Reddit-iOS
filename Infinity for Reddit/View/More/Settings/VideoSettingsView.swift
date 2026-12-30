@@ -19,25 +19,40 @@ struct VideoSettingsView: View {
     @AppStorage(VideoUserDefaultsUtils.syncMuteAcrossFeedKey, store: .video) private var syncMuteAcrossFeed: Bool = false
     @AppStorage(VideoUserDefaultsUtils.autoplaySensitiveVideoKey, store: .video) private var autoplaySensitiveVideo: Bool = true
     
+    let isInAdaptiveLayout: Bool
+    
     var body: some View {
         RootView {
             List {
-                TogglePreference(isEnabled: $muteVideo, title: "Mute Video")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $muteVideo,
+                    title: "Mute Video",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $muteSensitiveVideo, title: "Mute Sensitive Video")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $muteSensitiveVideo,
+                    title: "Mute Sensitive Video",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
 //                TogglePreference(isEnabled: $switchToLandscapeInVideoPlayer, title: "Switch to Landscape in Video Player")
 //                    .listPlainItemNoInsets()
                 
-                TogglePreference(isEnabled: $loopVideo, title: "Loop Video")
-                    .listPlainItemNoInsets()
+                TogglePreference(
+                    isEnabled: $loopVideo,
+                    title: "Loop Video",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                )
+                .listPlainItemNoInsets()
                 
                 BarebonePickerPreference(
                     selected: $defaultPlaybackSpeed,
                     items: VideoUserDefaultsUtils.playbackSpeeds,
-                    title: "Default Playback Speed"
+                    title: "Default Playback Speed",
+                    isInAdaptiveLayout: isInAdaptiveLayout
                 ) { speed in
                     "\(speed)x"
                 }
@@ -60,20 +75,33 @@ struct VideoSettingsView: View {
                     BarebonePickerPreference(
                         selected: $videoAutoplay,
                         items: VideoUserDefaultsUtils.videoAutoplayOptions,
-                        title: "Video Autoplay"
+                        title: "Video Autoplay",
+                        isInAdaptiveLayout: isInAdaptiveLayout
                     ) { option in
                         VideoUserDefaultsUtils.videoAutoplayOptionsText[option]
                     }
                     .listPlainItemNoInsets()
                     
-                    TogglePreference(isEnabled: $muteAutoplayingVideo, title: "Mute Autoplaying Video")
-                        .listPlainItemNoInsets()
+                    TogglePreference(
+                        isEnabled: $muteAutoplayingVideo,
+                        title: "Mute Autoplaying Video",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                     
-                    TogglePreference(isEnabled: $syncMuteAcrossFeed, title: "Sync Mute Across Feed")
-                        .listPlainItemNoInsets()
+                    TogglePreference(
+                        isEnabled: $syncMuteAcrossFeed,
+                        title: "Sync Mute Across Feed",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                     
-                    TogglePreference(isEnabled: $autoplaySensitiveVideo, title: "Autoplay Sensitive Video")
-                        .listPlainItemNoInsets()
+                    TogglePreference(
+                        isEnabled: $autoplaySensitiveVideo,
+                        title: "Autoplay Sensitive Video",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    )
+                    .listPlainItemNoInsets()
                 }
             }
             .themedList()
