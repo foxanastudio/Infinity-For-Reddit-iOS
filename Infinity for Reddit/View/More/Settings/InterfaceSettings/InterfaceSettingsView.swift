@@ -137,7 +137,10 @@ struct InterfaceSettingsView: View {
                 .listPlainItemNoInsets()
                 
                 if !isIpad() {
-                    CustomListSection("iPhone Duo") {
+                    CustomListSection(
+                        "iPhone Duo",
+                        isInAdaptiveLayout: isInAdaptiveLayout
+                    ) {
                         TogglePreference(
                             isEnabled: $useAdaptiveDetailLayoutIphoneDuo,
                             title: "Use Adaptive Detail Layout When Available",
@@ -148,7 +151,10 @@ struct InterfaceSettingsView: View {
                     }
                 }
                 
-                CustomListSection("Post and Comment") {
+                CustomListSection(
+                    "Post and Comment",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ) {
                     TogglePreference(
                         isEnabled: $voteButtonsOnTheRight,
                         title: "Vote Buttons on the Right",

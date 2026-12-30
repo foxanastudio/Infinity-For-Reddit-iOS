@@ -23,7 +23,10 @@ struct MoreView: View {
     var body: some View {
         RootView {
             List {
-                CustomListSection("Reddit") {
+                CustomListSection(
+                    "Reddit",
+                    isInAdaptiveLayout: false
+                ) {
                     SimpleTouchItemRow(text: "Popular", icon: "flame") {
                         navigationManager.append(MoreViewNavigation.popular)
                     }
@@ -72,7 +75,10 @@ struct MoreView: View {
                     .limitedWidth()
                 }
                 
-                CustomListSection("Account") {
+                CustomListSection(
+                    "Account",
+                    isInAdaptiveLayout: false
+                ) {
                     if !accountViewModel.account.isAnonymous() {
                         SimpleTouchItemRow(text: "Profile", icon: "person.crop.circle") {
                             navigationManager.append(AppNavigation.userDetails(username: accountViewModel.account.username))
@@ -113,7 +119,10 @@ struct MoreView: View {
                 }
                 
                 if accountViewModel.account.isMod {
-                    CustomListSection("Moderating") {
+                    CustomListSection(
+                        "Moderating",
+                        isInAdaptiveLayout: false
+                    ) {
                         SimpleTouchItemRow(text: "Mod Mail", icon: "envelope.badge.shield.half.filled") {
                             navigationManager.append(MoreViewNavigation.modmail)
                         }
@@ -122,7 +131,10 @@ struct MoreView: View {
                     }
                 }
                 
-                CustomListSection("Preferences") {
+                CustomListSection(
+                    "Preferences",
+                    isInAdaptiveLayout: false
+                ) {
                     SimpleTouchItemRow(text: "Reminders", icon: "bell") {
                         navigationManager.append(MoreViewNavigation.reminders)
                     }

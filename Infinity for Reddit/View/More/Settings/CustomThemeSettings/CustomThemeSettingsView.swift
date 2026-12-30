@@ -42,7 +42,10 @@ struct CustomThemeSettingsView: View {
                 )
                 .listPlainItemNoInsets()
 
-                CustomListSection("Customization") {
+                CustomListSection(
+                    "Customization",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ) {
                     PreferenceEntry(
                         title: "Light Theme",
                         subtitle: customThemeViewModel.currentLightCustomTheme?.name ?? "Indigo",
@@ -99,7 +102,10 @@ struct CustomThemeSettingsView: View {
                     .listPlainItemNoInsets()
                 }
                 
-                CustomListSection("Predefined Themes") {
+                CustomListSection(
+                    "Predefined Themes",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ) {
                     ForEach(CustomTheme.predefinedCustomThemes, id: \.self.name) { customTheme in
                         ThemeListItem(
                             themeName: customTheme.name,

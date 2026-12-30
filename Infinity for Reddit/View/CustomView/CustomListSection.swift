@@ -14,15 +14,18 @@ struct CustomListSection<Content: View>: View {
     
     let title: String
     let padding: CGFloat
+    let isInAdaptiveLayout: Bool
     var content: Content
     
     init(
         _ title: String,
         padding: CGFloat = 16,
+        isInAdaptiveLayout: Bool,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
         self.padding = padding
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         self.content = content()
     }
     
@@ -32,7 +35,7 @@ struct CustomListSection<Content: View>: View {
         } header: {
             Text(title)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-                .padding(.horizontal, max(0, (currentWidth - 500) / 2) + 16)
+                .padding(.horizontal, max(0, isInAdaptiveLayout ? 0 : (currentWidth - 500) / 2) + 16)
                 .background(
                     GeometryReader { proxy in
                         Color(hex: customThemeViewModel.currentCustomTheme.backgroundColor)

@@ -32,7 +32,10 @@ struct MyCustomFeedListingMultiSelectionView: View {
             } else {
                 List {
                     if !subscriptionListingViewModel.favoriteMyCustomFeeds.isEmpty {
-                        CustomListSection("Favorite") {
+                        CustomListSection(
+                            "Favorite",
+                            isInAdaptiveLayout: false
+                        ) {
                             ForEach(subscriptionListingViewModel.favoriteMyCustomFeeds, id: \.path) { customFeed in
                                 SubscriptionItemMultiSelectionView(
                                     text: customFeed.displayName,
@@ -46,7 +49,10 @@ struct MyCustomFeedListingMultiSelectionView: View {
                         }
                     }
                     
-                    CustomListSection("All") {
+                    CustomListSection(
+                        "All",
+                        isInAdaptiveLayout: false
+                    ) {
                         ForEach(subscriptionListingViewModel.myCustomFeeds, id: \.path) { customFeed in
                             SubscriptionItemMultiSelectionView(
                                 text: customFeed.displayName,

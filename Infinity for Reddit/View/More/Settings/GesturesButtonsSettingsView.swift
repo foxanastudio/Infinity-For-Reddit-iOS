@@ -43,7 +43,10 @@ struct GestureButtonsSettingsView: View {
                     .listPlainItemNoInsets()
                 }
                 
-                CustomListSection("Swipe Actions") {
+                CustomListSection(
+                    "Swipe Actions",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ) {
                     BarebonePickerPreference(
                         selected: $postLeftSwipeAction,
                         items: GesturesButtonsUserDefaultsUtils.swipeActions,
@@ -105,7 +108,10 @@ struct GestureButtonsSettingsView: View {
                     .listPlainItemNoInsets()
                 }
                 
-                CustomListSection("Comment Gestures") {
+                CustomListSection(
+                    "Comment Gestures",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ) {
                     BarebonePickerPreference(
                         selected: $commentTapAction,
                         items: GesturesButtonsUserDefaultsUtils.commentTapActions,

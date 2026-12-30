@@ -43,7 +43,10 @@ struct InterfaceFontSettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                CustomListSection("Font") {
+                CustomListSection(
+                    "Font",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ) {
                     BarebonePickerPreference(
                         selected: $fontFamily,
                         items: InterfaceFontUserDefaultsUtils.fontFamilies,
@@ -76,7 +79,10 @@ struct InterfaceFontSettingsView: View {
                     .listPlainItemNoInsets()
                 }
                 
-                CustomListSection("Title") {
+                CustomListSection(
+                    "Title",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ) {
                     BarebonePickerPreference(
                         selected: $postTitleFontFamily,
                         items: InterfaceFontUserDefaultsUtils.fontFamilies,
@@ -109,7 +115,10 @@ struct InterfaceFontSettingsView: View {
                     .listPlainItemNoInsets()
                 }
                 
-                CustomListSection("Content") {
+                CustomListSection(
+                    "Content",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ) {
                     BarebonePickerPreference(
                         selected: $contentFontFamily,
                         items: InterfaceFontUserDefaultsUtils.fontFamilies,

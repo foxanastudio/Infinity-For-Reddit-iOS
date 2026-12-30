@@ -71,7 +71,10 @@ struct VideoSettingsView: View {
 //                }
 //                .listPlainItemNoInsets()
                 
-                CustomListSection("Video Autoplay") {
+                CustomListSection(
+                    "Video Autoplay",
+                    isInAdaptiveLayout: isInAdaptiveLayout
+                ) {
                     BarebonePickerPreference(
                         selected: $videoAutoplay,
                         items: VideoUserDefaultsUtils.videoAutoplayOptions,
