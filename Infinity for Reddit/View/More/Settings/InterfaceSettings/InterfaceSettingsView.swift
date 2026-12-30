@@ -136,14 +136,16 @@ struct InterfaceSettingsView: View {
                 }
                 .listPlainItemNoInsets()
                 
-                if !isInAdaptiveLayout {
-                    TogglePreference(
-                        isEnabled: $useAdaptiveDetailLayoutIphoneDuo,
-                        title: "Use Adaptive Detail Layout When Available",
-                        subtitle: "Designed for iPhone Duo. May result in a less optimal layout on other iPhone models.",
-                        isInAdaptiveLayout: isInAdaptiveLayout
-                    )
-                    .listPlainItemNoInsets()
+                if !isIpad() {
+                    CustomListSection("iPhone Duo") {
+                        TogglePreference(
+                            isEnabled: $useAdaptiveDetailLayoutIphoneDuo,
+                            title: "Use Adaptive Detail Layout When Available",
+                            subtitle: "Designed for iPhone Duo. May result in a less optimal layout on other iPhone models. Changes apply when opening a new page.",
+                            isInAdaptiveLayout: isInAdaptiveLayout
+                        )
+                        .listPlainItemNoInsets()
+                    }
                 }
                 
                 CustomListSection("Post and Comment") {

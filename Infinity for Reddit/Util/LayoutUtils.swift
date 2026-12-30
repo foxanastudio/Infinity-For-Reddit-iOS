@@ -8,6 +8,10 @@
 import UIKit
 import SwiftUI
 
+func isIpad() -> Bool {
+    return UIDevice.current.userInterfaceIdiom == .pad
+}
+
 func shouldShowAdaptiveLayout() -> Bool {
     return UIDevice.current.userInterfaceIdiom == .pad || InterfaceUserDefaultsUtils.useAdaptiveDetailLayoutIphoneDuo
 }
