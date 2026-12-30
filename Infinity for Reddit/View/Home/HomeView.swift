@@ -272,7 +272,7 @@ struct HomeView: View {
                 accountViewModel.pendingInboxFullname = nil
             }
             
-            if InternalStateUserDefaultsUtils.currentBuildNumber <= Bundle.main.buildNumber {
+            if InternalStateUserDefaultsUtils.currentBuildNumber < Bundle.main.buildNumber {
                 showChangelogsSheet = true
                 InternalStateUserDefaultsUtils.setCurrentBuildNumber()
             }
