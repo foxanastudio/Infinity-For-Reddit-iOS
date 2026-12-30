@@ -63,39 +63,9 @@ struct SettingsAdaptiveView: View {
                                     isInAdaptiveLayout: true
                                 )
                                 .environmentObject(navigationManager)
-                            case .createOrEditPostFilter(let postFilter, let postToBeAdded, let subredditToBeAdded, let userToBeAdded, let selectedFieldsToAddToPostFilter):
-                                CustomizePostFilterView(
-                                    postFilter,
-                                    postToBeAdded: postToBeAdded,
-                                    subredditToBeAdded: subredditToBeAdded,
-                                    userToBeAdded: userToBeAdded,
-                                    selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter,
-                                    isInAdaptiveLayout: true
-                                )
-                                    .environmentObject(navigationManager)
-                            case .postFilterUsageListing(let postFilterId):
-                                PostFilterUsageListingView(
-                                    postFilterId: postFilterId,
-                                    isInAdaptiveLayout: true
-                                )
-                                .environmentObject(navigationManager)
                             case .commentFilter(let commentToBeAdded):
                                 CommentFilterSettingsView(
                                     commentToBeAdded: commentToBeAdded,
-                                    isInAdaptiveLayout: true
-                                )
-                                .environmentObject(navigationManager)
-                            case .createOrEditCommentFilter(let commentFilter, let commentToBeAdded, let selectedFieldsToAddToCommentFilter):
-                                CustomizeCommentFilterView(
-                                    commentFilter,
-                                    commentToBeAdded: commentToBeAdded,
-                                    selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter,
-                                    isInAdaptiveLayout: true
-                                )
-                                .environmentObject(navigationManager)
-                            case .commentFilterUsageListing(let commentFilterId):
-                                CommentFilterUsageListingView(
-                                    commentFilterId: commentFilterId,
                                     isInAdaptiveLayout: true
                                 )
                                 .environmentObject(navigationManager)
@@ -155,6 +125,44 @@ struct SettingsAdaptiveView: View {
                             switch destination {
                             case .fontPreview:
                                 InterfaceFontFontPreviewSettingsView(isInAdaptiveLayout: true)
+                            }
+                        } else if let destination = destination as? PostFilterSettingsViewNavigation {
+                            switch destination {
+                            case .createOrEditPostFilter(let postFilter, let postToBeAdded, let subredditToBeAdded, let userToBeAdded, let selectedFieldsToAddToPostFilter):
+                                CustomizePostFilterView(
+                                    postFilter,
+                                    postToBeAdded: postToBeAdded,
+                                    subredditToBeAdded: subredditToBeAdded,
+                                    userToBeAdded: userToBeAdded,
+                                    selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter,
+                                    isInAdaptiveLayout: true,
+                                    adaptiveNavigationSplitViewNavigationState: adaptiveNavigationSplitViewNavigationState
+                                )
+                                .environmentObject(navigationManager)
+                            case .postFilterUsageListing(let postFilterId):
+                                PostFilterUsageListingView(
+                                    postFilterId: postFilterId,
+                                    isInAdaptiveLayout: true
+                                )
+                                .environmentObject(navigationManager)
+                            }
+                        } else if let destination = destination as? CommentFilterSettingsViewNavigation {
+                            switch destination {
+                            case .createOrEditCommentFilter(let commentFilter, let commentToBeAdded, let selectedFieldsToAddToCommentFilter):
+                                CustomizeCommentFilterView(
+                                    commentFilter,
+                                    commentToBeAdded: commentToBeAdded,
+                                    selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter,
+                                    isInAdaptiveLayout: true,
+                                    adaptiveNavigationSplitViewNavigationState: adaptiveNavigationSplitViewNavigationState
+                                )
+                                .environmentObject(navigationManager)
+                            case .commentFilterUsageListing(let commentFilterId):
+                                CommentFilterUsageListingView(
+                                    commentFilterId: commentFilterId,
+                                    isInAdaptiveLayout: true
+                                )
+                                .environmentObject(navigationManager)
                             }
                         }
                     },

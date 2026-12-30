@@ -126,11 +126,11 @@ struct PostFilterSettingsView: View {
                     if let postFilter = selectedPostFilter, let id = postFilter.id {
                         if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(
-                                SettingsViewNavigation.postFilterUsageListing(postFilterId: id),
-                                SettingsViewNavigation.postFilterUsageListing(postFilterId: id).navigationBarTitle
+                                PostFilterSettingsViewNavigation.postFilterUsageListing(postFilterId: id),
+                                PostFilterSettingsViewNavigation.postFilterUsageListing(postFilterId: id).navigationBarTitle
                             )
                         } else {
-                            navigationManager.append(SettingsViewNavigation.postFilterUsageListing(postFilterId: id))
+                            navigationManager.append(PostFilterSettingsViewNavigation.postFilterUsageListing(postFilterId: id))
                         }
                     }
                 }, onDeleteSelected: {
@@ -178,18 +178,18 @@ struct PostFilterSettingsView: View {
     ) {
         if isInAdaptiveLayout {
             adaptiveNavigationSplitViewNavigationState.append(
-                SettingsViewNavigation.createOrEditPostFilter(
+                PostFilterSettingsViewNavigation.createOrEditPostFilter(
                     postFilter: postFilter,
                     postToBeAdded: postToBeAdded,
                     subredditToBeAdded: subredditToBeAdded,
                     userToBeAdded: userToBeAdded,
                     selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter
                 ),
-                SettingsViewNavigation.createOrEditPostFilter().navigationBarTitle
+                PostFilterSettingsViewNavigation.createOrEditPostFilter().navigationBarTitle
             )
         } else {
             navigationManager.append(
-                SettingsViewNavigation.createOrEditPostFilter(
+                PostFilterSettingsViewNavigation.createOrEditPostFilter(
                     postFilter: postFilter,
                     postToBeAdded: postToBeAdded,
                     subredditToBeAdded: subredditToBeAdded,

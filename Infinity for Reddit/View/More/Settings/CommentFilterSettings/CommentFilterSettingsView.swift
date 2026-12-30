@@ -122,11 +122,11 @@ struct CommentFilterSettingsView: View {
                     if let commentFilter = selectedCommentFilter, let id = commentFilter.id {
                         if isInAdaptiveLayout {
                             adaptiveNavigationSplitViewNavigationState.append(
-                                SettingsViewNavigation.commentFilterUsageListing(commentFilterId: id),
-                                SettingsViewNavigation.commentFilterUsageListing(commentFilterId: id).navigationBarTitle
+                                CommentFilterSettingsViewNavigation.commentFilterUsageListing(commentFilterId: id),
+                                CommentFilterSettingsViewNavigation.commentFilterUsageListing(commentFilterId: id).navigationBarTitle
                             )
                         } else {
-                            navigationManager.append(SettingsViewNavigation.commentFilterUsageListing(commentFilterId: id))
+                            navigationManager.append(CommentFilterSettingsViewNavigation.commentFilterUsageListing(commentFilterId: id))
                         }
                     }
                 }, onDeleteSelected: {
@@ -156,16 +156,16 @@ struct CommentFilterSettingsView: View {
     ) {
         if isInAdaptiveLayout {
             adaptiveNavigationSplitViewNavigationState.append(
-                SettingsViewNavigation.createOrEditCommentFilter(
+                CommentFilterSettingsViewNavigation.createOrEditCommentFilter(
                     commentFilter: selectedCommentFilter,
                     commentToBeAdded: commentToBeAdded,
                     selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter
                 ),
-                SettingsViewNavigation.createOrEditCommentFilter().navigationBarTitle
+                CommentFilterSettingsViewNavigation.createOrEditCommentFilter().navigationBarTitle
             )
         } else {
             navigationManager.append(
-                SettingsViewNavigation.createOrEditCommentFilter(
+                CommentFilterSettingsViewNavigation.createOrEditCommentFilter(
                     commentFilter: selectedCommentFilter,
                     commentToBeAdded: commentToBeAdded,
                     selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter

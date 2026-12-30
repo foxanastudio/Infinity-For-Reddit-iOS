@@ -18,15 +18,18 @@ struct CustomizeCommentFilterView: View {
     
     @FocusState private var focusedField: FieldType?
     
-    let isInAdaptiveLayout: Bool
+    private let isInAdaptiveLayout: Bool
+    private let adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState?
     
     init(
         _ commentFilter: CommentFilter?,
         commentToBeAdded: Comment? = nil,
         selectedFieldsToAddToCommentFilter: [SelectedFieldToAddToCommentFilter]? = nil,
-        isInAdaptiveLayout: Bool
+        isInAdaptiveLayout: Bool,
+        adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState? = nil
     ) {
         self.isInAdaptiveLayout = isInAdaptiveLayout
+        self.adaptiveNavigationSplitViewNavigationState = adaptiveNavigationSplitViewNavigationState
         _customizeCommentFilterViewModel = StateObject(
             wrappedValue: CustomizeCommentFilterViewModel(
                 commentFilter: commentFilter,
@@ -235,7 +238,11 @@ struct CustomizeCommentFilterView: View {
             }
         }
         .onChange(of: customizeCommentFilterViewModel.savedCommentFilterFlag) {
-            dismiss()
+            guard isInAdaptiveLayout, let adaptiveNavigationSplitViewNavigationState else {
+                dismiss()
+                return
+            }
+            adaptiveNavigationSplitViewNavigationState.goBack()
         }
         .sheet(isPresented: $showUserSelectionSheet) {
             NavigationStack {

@@ -21,16 +21,19 @@ struct CustomizePostFilterView: View {
     
     private let showInSheet: Bool
     private let isInAdaptiveLayout: Bool
+    private let adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState?
     private let onApplyPostFilter: ((PostFilter) -> Void)?
     
     init(
         _ postFilter: PostFilter?,
         showInSheet: Bool = false,
         isInAdaptiveLayout: Bool,
+        adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState? = nil,
         onApplyPostFilter: ((PostFilter) -> Void)? = nil
     ) {
         self.showInSheet = showInSheet
         self.isInAdaptiveLayout = isInAdaptiveLayout
+        self.adaptiveNavigationSplitViewNavigationState = adaptiveNavigationSplitViewNavigationState
         self.onApplyPostFilter = onApplyPostFilter
         _customizePostFilterViewModel = StateObject(
             wrappedValue: CustomizePostFilterViewModel(
@@ -46,10 +49,12 @@ struct CustomizePostFilterView: View {
         subredditToBeAdded: String?,
         userToBeAdded: String?,
         selectedFieldsToAddToPostFilter: [SelectedFieldToAddToPostFilter]?,
-        isInAdaptiveLayout: Bool
+        isInAdaptiveLayout: Bool,
+        adaptiveNavigationSplitViewNavigationState: AdaptiveNavigationSplitViewNavigationState? = nil
     ) {
         self.showInSheet = false
         self.isInAdaptiveLayout = isInAdaptiveLayout
+        self.adaptiveNavigationSplitViewNavigationState = adaptiveNavigationSplitViewNavigationState
         self.onApplyPostFilter = nil
         _customizePostFilterViewModel = StateObject(
             wrappedValue: CustomizePostFilterViewModel(
@@ -633,7 +638,11 @@ struct CustomizePostFilterView: View {
             if let onApplyPostFilter {
                 onApplyPostFilter(customizePostFilterViewModel.getPostFilter())
             } else {
-                dismiss()
+                guard isInAdaptiveLayout, let adaptiveNavigationSplitViewNavigationState else {
+                    dismiss()
+                    return
+                }
+                adaptiveNavigationSplitViewNavigationState.goBack()
             }
         }
         .showErrorUsingSnackbar(customizePostFilterViewModel.$error)

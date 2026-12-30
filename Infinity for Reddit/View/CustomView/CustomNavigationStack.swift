@@ -296,43 +296,13 @@ struct CustomNavigationStack<Content: View>: View {
                             userToBeAdded: userToBeAdded,
                             isInAdaptiveLayout: false
                         )
-                            .environmentObject(navigationManager)
-                    case .createOrEditPostFilter(let postFilter, let postToBeAdded, let subredditToBeAdded, let userToBeAdded, let selectedFieldsToAddToPostFilter):
-                        CustomizePostFilterView(
-                            postFilter,
-                            postToBeAdded: postToBeAdded,
-                            subredditToBeAdded: subredditToBeAdded,
-                            userToBeAdded: userToBeAdded,
-                            selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter,
-                            isInAdaptiveLayout: false
-                        )
-                            .environmentObject(navigationManager)
-                    case .postFilterUsageListing(let postFilterId):
-                        PostFilterUsageListingView(
-                            postFilterId: postFilterId,
-                            isInAdaptiveLayout: false
-                        )
-                            .environmentObject(navigationManager)
+                        .environmentObject(navigationManager)
                     case .commentFilter(let commentToBeAdded):
                         CommentFilterSettingsView(
                             commentToBeAdded: commentToBeAdded,
                             isInAdaptiveLayout: false
                         )
-                            .environmentObject(navigationManager)
-                    case .createOrEditCommentFilter(let commentFilter, let commentToBeAdded, let selectedFieldsToAddToCommentFilter):
-                        CustomizeCommentFilterView(
-                            commentFilter,
-                            commentToBeAdded: commentToBeAdded,
-                            selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter,
-                            isInAdaptiveLayout: false
-                        )
-                            .environmentObject(navigationManager)
-                    case .commentFilterUsageListing(let commentFilterId):
-                        CommentFilterUsageListingView(
-                            commentFilterId: commentFilterId,
-                            isInAdaptiveLayout: false
-                        )
-                            .environmentObject(navigationManager)
+                        .environmentObject(navigationManager)
                     case .sortType:
                         SortTypeSettingsView(isInAdaptiveLayout: false)
                     case .miscellaneous:
@@ -393,6 +363,44 @@ struct CustomNavigationStack<Content: View>: View {
                     switch destination {
                     case .fontPreview:
                         InterfaceFontFontPreviewSettingsView(isInAdaptiveLayout: false)
+                    }
+                }
+                .navigationDestination(for: PostFilterSettingsViewNavigation.self) { destination in
+                    switch destination {
+                    case .createOrEditPostFilter(let postFilter, let postToBeAdded, let subredditToBeAdded, let userToBeAdded, let selectedFieldsToAddToPostFilter):
+                        CustomizePostFilterView(
+                            postFilter,
+                            postToBeAdded: postToBeAdded,
+                            subredditToBeAdded: subredditToBeAdded,
+                            userToBeAdded: userToBeAdded,
+                            selectedFieldsToAddToPostFilter: selectedFieldsToAddToPostFilter,
+                            isInAdaptiveLayout: false
+                        )
+                        .environmentObject(navigationManager)
+                    case .postFilterUsageListing(let postFilterId):
+                        PostFilterUsageListingView(
+                            postFilterId: postFilterId,
+                            isInAdaptiveLayout: false
+                        )
+                        .environmentObject(navigationManager)
+                    }
+                }
+                .navigationDestination(for: CommentFilterSettingsViewNavigation.self) { destination in
+                    switch destination {
+                    case .createOrEditCommentFilter(let commentFilter, let commentToBeAdded, let selectedFieldsToAddToCommentFilter):
+                        CustomizeCommentFilterView(
+                            commentFilter,
+                            commentToBeAdded: commentToBeAdded,
+                            selectedFieldsToAddToCommentFilter: selectedFieldsToAddToCommentFilter,
+                            isInAdaptiveLayout: false
+                        )
+                        .environmentObject(navigationManager)
+                    case .commentFilterUsageListing(let commentFilterId):
+                        CommentFilterUsageListingView(
+                            commentFilterId: commentFilterId,
+                            isInAdaptiveLayout: false
+                        )
+                        .environmentObject(navigationManager)
                     }
                 }
                 .environmentObject(navigationManager)
@@ -466,30 +474,30 @@ struct CustomNavigationStack<Content: View>: View {
         }
     }
     
-//    var homeTabNavigationBarTitle: String {
-//        let nameOfHomeTabPostFeed = InterfaceUserDefaultsUtils.nameOfHomeTabPostFeed
-//        switch InterfaceUserDefaultsUtils.homeTabPostFeedType {
-//        case HomeTabPostFeedType.subreddit.rawValue:
-//            if !nameOfHomeTabPostFeed.isEmpty {
-//                if nameOfHomeTabPostFeed == "popular" || nameOfHomeTabPostFeed == "all" {
-//                    return nameOfHomeTabPostFeed.capitalizedFirst
-//                }
-//                
-//                return "r/\(nameOfHomeTabPostFeed)"
-//            }
-//            return HomeTabPostFeedType.frontPage.description
-//        case HomeTabPostFeedType.user.rawValue:
-//            if !nameOfHomeTabPostFeed.isEmpty {
-//                return "u/\(nameOfHomeTabPostFeed)"
-//            }
-//            return HomeTabPostFeedType.frontPage.description
-//        case HomeTabPostFeedType.customFeed.rawValue:
-//            if !nameOfHomeTabPostFeed.isEmpty {
-//                return "Custom feed: \(nameOfHomeTabPostFeed)"
-//            }
-//            return HomeTabPostFeedType.frontPage.description
-//        default:
-//            return HomeTabPostFeedType.frontPage.description
-//        }
-//    }
+    //    var homeTabNavigationBarTitle: String {
+    //        let nameOfHomeTabPostFeed = InterfaceUserDefaultsUtils.nameOfHomeTabPostFeed
+    //        switch InterfaceUserDefaultsUtils.homeTabPostFeedType {
+    //        case HomeTabPostFeedType.subreddit.rawValue:
+    //            if !nameOfHomeTabPostFeed.isEmpty {
+    //                if nameOfHomeTabPostFeed == "popular" || nameOfHomeTabPostFeed == "all" {
+    //                    return nameOfHomeTabPostFeed.capitalizedFirst
+    //                }
+    //
+    //                return "r/\(nameOfHomeTabPostFeed)"
+    //            }
+    //            return HomeTabPostFeedType.frontPage.description
+    //        case HomeTabPostFeedType.user.rawValue:
+    //            if !nameOfHomeTabPostFeed.isEmpty {
+    //                return "u/\(nameOfHomeTabPostFeed)"
+    //            }
+    //            return HomeTabPostFeedType.frontPage.description
+    //        case HomeTabPostFeedType.customFeed.rawValue:
+    //            if !nameOfHomeTabPostFeed.isEmpty {
+    //                return "Custom feed: \(nameOfHomeTabPostFeed)"
+    //            }
+    //            return HomeTabPostFeedType.frontPage.description
+    //        default:
+    //            return HomeTabPostFeedType.frontPage.description
+    //        }
+    //    }
 }
