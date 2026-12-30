@@ -38,7 +38,7 @@ struct CommentFilterUsageListingView: View {
                         SwiftUI.Image(systemName: "plus.circle")
                             .primaryIcon()
                         
-                        Text("Click here to apply your comment filter somewhere. Leave it empty to apply everywhere.")
+                        Text("Click here to apply your comment filter somewhere.")
                             .primaryText()
                         
                         Spacer()

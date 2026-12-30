@@ -59,10 +59,6 @@ struct CommentFilterUsageSheet: View {
                         .fontWeight(.bold)
                         .padding(16)
                     
-                    RowText("Leave it blank to apply this comment filter to all the subreddits / users / multireddits")
-                        .primaryText()
-                        .padding(16)
-                    
                     HStack(spacing: 16) {
                         CustomTextField(selectedType.textFieldPlaceholder,
                                         text: $nameOfUsage,
