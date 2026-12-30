@@ -45,21 +45,21 @@ struct CustomNavigationStack<Content: View>: View {
                         .environmentObject(commentSubmissionShareableViewModel)
                         .environmentObject(postEditingShareableViewModel)
                         .navigationBarBackButtonHidden(true)
-                    case .postDetails(let postDetailsInput, let videoPlaybackTime, let isInListDetailView):
+                    case .postDetails(let postDetailsInput, let videoPlaybackTime, let isInAdaptiveLayout):
                         PostDetailsView(
                             postDetailsInput: postDetailsInput,
                             videoPlaybackTime: videoPlaybackTime,
-                            isInListDetailView: isInListDetailView,
+                            isInAdaptiveLayout: isInAdaptiveLayout,
                             isPresented: true
                         )
                         .environmentObject(navigationManager)
                         .environmentObject(commentSubmissionShareableViewModel)
                         .environmentObject(postEditingShareableViewModel)
-                    case .postDetailsWithId(let postId, let commentId, let isContinueThread, let isInListDetailView):
+                    case .postDetailsWithId(let postId, let commentId, let isContinueThread, let isInAdaptiveLayout):
                         PostDetailsView(
                             postDetailsInput: PostDetailsInput.postAndCommentId(postId: postId, commentId: commentId),
                             isContinueThread: isContinueThread,
-                            isInListDetailView: isInListDetailView,
+                            isInAdaptiveLayout: isInAdaptiveLayout,
                             isPresented: true
                         )
                         .environmentObject(navigationManager)
@@ -97,7 +97,7 @@ struct CustomNavigationStack<Content: View>: View {
                             .environmentObject(commentSubmissionShareableViewModel)
                             .environmentObject(postEditingShareableViewModel)
                     case .inboxConversation(let inbox):
-                        InboxConversationView(inbox: inbox, isInListDetailView: false)
+                        InboxConversationView(inbox: inbox, isInAdaptiveLayout: false)
                             .environmentObject(navigationManager)
                     case .modMailConversation(let conversation):
                         ModMailConversationView(conversation: conversation)

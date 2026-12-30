@@ -60,7 +60,7 @@ struct PostListingView: View {
     private var onStopLazyMode: (() -> Void)?
     private var onScroll: (() -> Void)?
     private let isPresented: Bool
-    private let isInListDetailView: Bool
+    private let isInAdaptiveLayout: Bool
     private let onSelectPost: ((Post, Double) -> Void)?
     
     init(postListingMetadata: PostListingMetadata,
@@ -72,7 +72,7 @@ struct PostListingView: View {
          onStopLazyMode: (() -> Void)?,
          onScroll: (() -> Void)?,
          isPresented: Bool,
-         isInListDetailView: Bool,
+         isInAdaptiveLayout: Bool,
          onSelectPost: ((Post, Double) -> Void)?
     ) {
         self.postListingMetadata = postListingMetadata
@@ -86,7 +86,7 @@ struct PostListingView: View {
         self.onStopLazyMode = onStopLazyMode
         self.onScroll = onScroll
         self.isPresented = isPresented
-        self.isInListDetailView = isInListDetailView
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         self.onSelectPost = onSelectPost
         
         _postListingViewModel = StateObject(
@@ -174,7 +174,7 @@ struct PostListingView: View {
                                     },
                                     onSelectPost: onSelectPost
                                 )
-                                .limitedWidth(isInListDetailView: isInListDetailView)
+                                .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                                 .id(ObjectIdentifier(post))
                                 .listPlainItemNoInsets()
                                 .onAppear {
@@ -607,7 +607,7 @@ struct PostListingView: View {
                 })
             }
             
-            navigationBarMenuKey = navigationBarMenuManager.push(options, sectionName: isInListDetailView ? "Post Listing" : nil)
+            navigationBarMenuKey = navigationBarMenuManager.push(options, sectionName: isInAdaptiveLayout ? "Post Listing" : nil)
         } else {
             guard let navigationBarMenuKey else {
                 return

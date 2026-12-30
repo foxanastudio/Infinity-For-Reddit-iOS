@@ -41,7 +41,7 @@ struct PreferenceEntry: View {
                 }
                 .padding(.horizontal, 16)
             }
-            .limitedWidth(isInListDetailView: shouldShowAdaptiveLayout())
+            .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
         } else {
             HStack(spacing: 0) {
                 if let icon = icon {
@@ -66,7 +66,7 @@ struct PreferenceEntry: View {
                 .padding(.vertical, 16)
             }
             .padding(.horizontal, 16)
-            .limitedWidth(isInListDetailView: shouldShowAdaptiveLayout())
+            .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
         }
     }
 }

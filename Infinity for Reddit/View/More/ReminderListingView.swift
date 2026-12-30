@@ -46,7 +46,7 @@ struct ReminderListingView: View {
                                     postId: reminder.postId, commentId: reminder.commentId.isEmpty ? nil : reminder.commentId
                                 ),
                                 videoPlaybackTime: 0,
-                                isInListDetailView: false
+                                isInAdaptiveLayout: false
                             )
                         )
                     }

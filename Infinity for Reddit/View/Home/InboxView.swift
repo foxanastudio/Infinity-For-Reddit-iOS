@@ -40,7 +40,7 @@ struct InboxView: View {
                             messageWhere: MessageWhere.inbox,
                             hasReadAllMessages: $hasReadAllMessages,
                             isPresented: selectedOption == 0,
-                            isInListDetailView: false
+                            isInAdaptiveLayout: false
                         )
                         .opacity(selectedOption == 0 ? 1 : 0)
                         .allowsHitTesting(selectedOption == 0)

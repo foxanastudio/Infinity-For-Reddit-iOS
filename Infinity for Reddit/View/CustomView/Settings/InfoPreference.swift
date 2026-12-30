@@ -33,6 +33,6 @@ struct InfoPreference: View {
             
             CustomDivider()
         }
-        .limitedWidth(isInListDetailView: shouldShowAdaptiveLayout())
+        .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
     }
 }

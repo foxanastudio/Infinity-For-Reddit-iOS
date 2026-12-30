@@ -71,7 +71,7 @@ struct PostDetailsView: View {
     
     //private let isFromSubredditPostListing: Bool
     private let playbackTimeToSeekToInitially: Double
-    private let isInListDetailView: Bool
+    private let isInAdaptiveLayout: Bool
     private let thingModerationRepository: ThingModerationRepositoryProtocol
     private let isPresented: Bool
     
@@ -80,12 +80,12 @@ struct PostDetailsView: View {
         //isFromSubredditPostListing: Bool,
         isContinueThread: Bool = false,
         videoPlaybackTime: Double = 0,
-        isInListDetailView: Bool,
+        isInAdaptiveLayout: Bool,
         isPresented: Bool
     ) {
         //self.isFromSubredditPostListing = isFromSubredditPostListing
         self.playbackTimeToSeekToInitially = videoPlaybackTime
-        self.isInListDetailView = isInListDetailView
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         let thingModerationRepository = ThingModerationRepository()
         self.thingModerationRepository = thingModerationRepository
         self.isPresented = isPresented
@@ -366,7 +366,7 @@ struct PostDetailsView: View {
                                                                             postId: postId,
                                                                             commentId: commentMore.parentFullname.substring(from: 3),
                                                                             isContinueThread: true,
-                                                                            isInListDetailView: false
+                                                                            isInAdaptiveLayout: false
                                                                         )
                                                                     )
                                                                 }
@@ -1082,7 +1082,7 @@ struct PostDetailsView: View {
     }
     
     private var needToSeparatePostAndComments: Bool {
-        guard !isInListDetailView, let geometryProxy else {
+        guard !isInAdaptiveLayout, let geometryProxy else {
             return false
         }
         return geometryProxy.size.width > 500 && separatePostAndComments
@@ -1260,7 +1260,7 @@ struct PostDetailsView: View {
                 }
             ])
             
-            navigationBarMenuKey = navigationBarMenuManager.push(menuItems, sectionName: isInListDetailView ? "Post" : nil)
+            navigationBarMenuKey = navigationBarMenuManager.push(menuItems, sectionName: isInAdaptiveLayout ? "Post" : nil)
         } else {
             guard let navigationBarMenuKey else {
                 return

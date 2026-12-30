@@ -78,7 +78,7 @@ struct PostListingAdaptiveView: View {
                             onStopLazyMode: onStopLazyMode,
                             onScroll: onScroll,
                             isPresented: isPresented,
-                            isInListDetailView: true,
+                            isInAdaptiveLayout: true,
                             onSelectPost: { post, videoPlaybackTime in
                                 self.videoPlaybackTime = videoPlaybackTime
                                 self.selectedPost = post
@@ -89,7 +89,7 @@ struct PostListingAdaptiveView: View {
                         PostDetailsView(
                             postDetailsInput: .post(post),
                             videoPlaybackTime: videoPlaybackTime,
-                            isInListDetailView: true,
+                            isInAdaptiveLayout: true,
                             isPresented: isPresented
                         )
                     },
@@ -117,7 +117,7 @@ struct PostListingAdaptiveView: View {
                 onStopLazyMode: onStopLazyMode,
                 onScroll: onScroll,
                 isPresented: isPresented,
-                isInListDetailView: false,
+                isInAdaptiveLayout: false,
                 onSelectPost: nil
             )
         }

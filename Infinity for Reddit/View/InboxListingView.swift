@@ -18,14 +18,14 @@ struct InboxListingView: View {
     @Binding private var hasReadAllMessages: Bool
     
     private let isPresented: Bool
-    private let isInListDetailView: Bool
+    private let isInAdaptiveLayout: Bool
     private let onSelectMessage: ((Inbox) -> Void)?
     
     init(
         messageWhere: MessageWhere,
         hasReadAllMessages: Binding<Bool>,
         isPresented: Bool,
-        isInListDetailView: Bool,
+        isInAdaptiveLayout: Bool,
         onSelectMessage: ((Inbox) -> Void)? = nil
     ) {
         self._hasReadAllMessages = hasReadAllMessages
@@ -36,7 +36,7 @@ struct InboxListingView: View {
             )
         )
         self.isPresented = isPresented
-        self.isInListDetailView = isInListDetailView
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         self.onSelectMessage = onSelectMessage
     }
     
@@ -74,7 +74,7 @@ struct InboxListingView: View {
                                     inboxListingViewModel.markAsRead(inbox: inboxToMarkAsRead)
                                 }
                             }
-                            .limitedWidth(isInListDetailView: isInListDetailView)
+                            .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                         } else {
                             InboxNotificationItemView(inbox: inbox, hasReadAllMessages: hasReadAllMessages) {
                                 navigationManager.openLink(inbox.context)
@@ -141,7 +141,7 @@ struct InboxListingView: View {
                     hasReadAllMessages = false
                     inboxListingViewModel.refreshInboxes()
                 }
-            ], sectionName: isInListDetailView ? inboxListingViewModel.messageWhere.rawValue.capitalizedFirst : nil)
+            ], sectionName: isInAdaptiveLayout ? inboxListingViewModel.messageWhere.rawValue.capitalizedFirst : nil)
         } else {
             guard let navigationBarMenuKey else {
                 return

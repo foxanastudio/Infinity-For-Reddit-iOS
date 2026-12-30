@@ -23,10 +23,10 @@ struct InboxConversationView: View {
     @State private var navigationBarMenuKey: UUID?
     @FocusState private var focusedField: FieldType?
     
-    private let isInListDetailView: Bool
+    private let isInAdaptiveLayout: Bool
     
-    init(inbox: Inbox, isInListDetailView: Bool) {
-        self.isInListDetailView = isInListDetailView
+    init(inbox: Inbox, isInAdaptiveLayout: Bool) {
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         
         _inboxConversationViewModel = StateObject(
             wrappedValue: InboxConversationViewModel(
@@ -123,7 +123,7 @@ struct InboxConversationView: View {
             $0.addTitleToInlineNavigationBar(inboxConversationViewModel.recipient!)
         }
         .toolbar {
-            if !isInListDetailView {
+            if !isInAdaptiveLayout {
                 NavigationBarMenu()
             }
         }
@@ -138,7 +138,7 @@ struct InboxConversationView: View {
                     }
                     navigationManager.append(AppNavigation.userDetails(username: recipient))
                 }
-            ], sectionName: isInListDetailView ? "Chat" : nil)
+            ], sectionName: isInAdaptiveLayout ? "Chat" : nil)
         }
         .onDisappear {
             guard let navigationBarMenuKey else { return }

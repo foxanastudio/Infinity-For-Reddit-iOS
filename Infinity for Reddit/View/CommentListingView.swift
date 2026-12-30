@@ -114,7 +114,7 @@ struct CommentListingView: View {
                                     AppNavigation.postDetailsWithId(
                                         postId: String(comment.linkId.dropFirst(3)),
                                         commentId: comment.id,
-                                        isInListDetailView: false
+                                        isInAdaptiveLayout: false
                                     )
                                 )
                             }

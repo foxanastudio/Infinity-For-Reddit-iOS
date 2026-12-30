@@ -34,7 +34,7 @@ struct InboxListingAdaptiveView: View {
                         messageWhere: messageWhere,
                         hasReadAllMessages: $hasReadAllMessages,
                         isPresented: isPresented,
-                        isInListDetailView: true
+                        isInAdaptiveLayout: true
                     ) { inbox in
                         selectedInbox = inbox
                     }
@@ -42,7 +42,7 @@ struct InboxListingAdaptiveView: View {
                     .addTitleToInlineNavigationBar("Popular")
                 },
                 detail: { inbox, isCompact, onBack in
-                    InboxConversationView(inbox: inbox, isInListDetailView: true)
+                    InboxConversationView(inbox: inbox, isInAdaptiveLayout: true)
                 },
                 emptyDetailView: {
                     ContentUnavailableView(
@@ -57,7 +57,7 @@ struct InboxListingAdaptiveView: View {
                 messageWhere: messageWhere,
                 hasReadAllMessages: $hasReadAllMessages,
                 isPresented: isPresented,
-                isInListDetailView: false
+                isInAdaptiveLayout: false
             )
         }
     }

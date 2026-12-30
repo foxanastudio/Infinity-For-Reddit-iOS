@@ -171,7 +171,7 @@ struct CrosspostView: View {
                 navigationManager.replaceCurrentScreen(
                     AppNavigation.postDetailsWithId(
                         postId: id,
-                        isInListDetailView: false
+                        isInAdaptiveLayout: false
                     )
                 )
             }

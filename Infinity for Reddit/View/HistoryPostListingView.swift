@@ -47,7 +47,7 @@ struct HistoryPostListingView: View {
     private let handleNavigationBarMenu: Bool
     private let showFilterPostsOption: Bool
     private var pauseLazyModeExternalFlag: Bool = false
-    private let isInListDetailView: Bool
+    private let isInAdaptiveLayout: Bool
     private let onSelectPost: ((Post, Double) -> Void)?
     
     init(historyPostListingMetadata: HistoryPostListingMetadata,
@@ -55,14 +55,14 @@ struct HistoryPostListingView: View {
          handleNavigationBarMenu: Bool,
          showFilterPostsOption: Bool,
          pauseLazyModeExternalFlag: Bool,
-         isInListDetailView: Bool,
+         isInAdaptiveLayout: Bool,
          onSelectPost: ((Post, Double) -> Void)?
     ) {
         self.historyPostListingMetadata = historyPostListingMetadata
         self.handleNavigationBarMenu = handleNavigationBarMenu
         self.showFilterPostsOption = showFilterPostsOption
         self.pauseLazyModeExternalFlag = pauseLazyModeExternalFlag
-        self.isInListDetailView = isInListDetailView
+        self.isInAdaptiveLayout = isInAdaptiveLayout
         self.onSelectPost = onSelectPost
         
         _historyPostListingViewModel = StateObject(
@@ -137,7 +137,7 @@ struct HistoryPostListingView: View {
                                     },
                                     onSelectPost: onSelectPost
                                 )
-                                .limitedWidth(isInListDetailView: isInListDetailView)
+                                .limitedWidth(isInAdaptiveLayout: isInAdaptiveLayout)
                                 .id(ObjectIdentifier(post))
                                 .listPlainItemNoInsets()
                                 .onAppear {
@@ -457,7 +457,7 @@ struct HistoryPostListingView: View {
             })
         }
         
-        navigationBarMenuKey = navigationBarMenuManager.push(options, sectionName: isInListDetailView ? "Post Listing" : nil)
+        navigationBarMenuKey = navigationBarMenuManager.push(options, sectionName: isInAdaptiveLayout ? "Post Listing" : nil)
     }
     
     private func onPostTypeClicked(post: Post) {

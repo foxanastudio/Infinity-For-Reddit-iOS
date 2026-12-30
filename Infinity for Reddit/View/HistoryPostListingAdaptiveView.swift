@@ -43,7 +43,7 @@ struct HistoryPostListingAdaptiveView: View {
                             handleNavigationBarMenu: handleHistoryPostListingNavigationBarMenu,
                             showFilterPostsOption: showFilterPostsOption,
                             pauseLazyModeExternalFlag: pauseLazyModeExternalFlag,
-                            isInListDetailView: true,
+                            isInAdaptiveLayout: true,
                             onSelectPost: { post, videoPlaybackTime in
                                 self.videoPlaybackTime = videoPlaybackTime
                                 self.selectedPost = post
@@ -54,7 +54,7 @@ struct HistoryPostListingAdaptiveView: View {
                         PostDetailsView(
                             postDetailsInput: .post(post),
                             videoPlaybackTime: videoPlaybackTime,
-                            isInListDetailView: true,
+                            isInAdaptiveLayout: true,
                             isPresented: isPresented
                         )
                     },
@@ -78,7 +78,7 @@ struct HistoryPostListingAdaptiveView: View {
                 handleNavigationBarMenu: handleHistoryPostListingNavigationBarMenu,
                 showFilterPostsOption: showFilterPostsOption,
                 pauseLazyModeExternalFlag: pauseLazyModeExternalFlag,
-                isInListDetailView: false,
+                isInAdaptiveLayout: false,
                 onSelectPost: nil
             )
         }

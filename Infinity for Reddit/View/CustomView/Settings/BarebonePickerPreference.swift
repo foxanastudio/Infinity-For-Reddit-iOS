@@ -49,7 +49,7 @@ struct BarebonePickerPreference<T: Hashable>: View {
                     .primaryIcon()
             }
             .padding(16)
-            .limitedWidth(isInListDetailView: shouldShowAdaptiveLayout())
+            .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
         }
         .compositingGroup()
     }

@@ -137,7 +137,7 @@ struct PostView: View {
                     postDetailsInput: .post(post),
                     //isFromSubredditPostListing: isSubredditPostListing,
                     videoPlaybackTime: videoPlaybackTime,
-                    isInListDetailView: false
+                    isInAdaptiveLayout: false
                 )
             )
         }

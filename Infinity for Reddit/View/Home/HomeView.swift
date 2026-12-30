@@ -397,7 +397,7 @@ struct HomeView: View {
                         postDetailsInput: .postAndCommentId(
                             postId: postId, commentId: commentId.isEmpty ? nil : commentId),
                         videoPlaybackTime: 0,
-                        isInListDetailView: false
+                        isInAdaptiveLayout: false
                     )
                 )
             }

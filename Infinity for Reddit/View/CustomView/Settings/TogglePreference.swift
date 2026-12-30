@@ -55,6 +55,6 @@ struct TogglePreference: View {
             .contentShape(Rectangle())
             .padding(.horizontal, 16)
         }
-        .limitedWidth(isInListDetailView: shouldShowAdaptiveLayout())
+        .limitedWidth(isInAdaptiveLayout: shouldShowAdaptiveLayout())
     }
 }
