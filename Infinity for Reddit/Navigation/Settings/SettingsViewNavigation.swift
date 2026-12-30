@@ -52,14 +52,14 @@ enum SettingsViewNavigation: Hashable {
             "Content Sensitivity Filter"
         case .postFilter:
             "Post Filter"
-        case .createOrEditPostFilter:
-            ""
+        case .createOrEditPostFilter(let postFilter, _, _, _, _):
+            postFilter == nil ? "Create Post Filter" : "Edit Post Filter"
         case .postFilterUsageListing:
             "Post Filter Usage"
         case .commentFilter:
             "Comment Filter"
-        case .createOrEditCommentFilter:
-            ""
+        case .createOrEditCommentFilter(let commentFilter, _, _):
+            commentFilter == nil ? "Create Comment Filter" : "Edit Comment Filter"
         case .commentFilterUsageListing:
             "Comment Filter Usage"
         case .sortType:
